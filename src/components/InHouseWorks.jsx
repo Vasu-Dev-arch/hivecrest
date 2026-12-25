@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -19,6 +19,23 @@ const platformIcons = {
 
 export default function InHouseWorks() {
   const [activeId, setActiveId] = useState(inHouseProducts[0].id);
+
+  useEffect(() => {
+    const handlePlatformSelect = (event) => {
+      const nextId = event.detail?.id;
+      if (nextId && inHouseProducts.some((item) => item.id === nextId)) {
+        setActiveId(nextId);
+      }
+    };
+
+    window.addEventListener("hivecrest:select-platform", handlePlatformSelect);
+    return () => {
+      window.removeEventListener(
+        "hivecrest:select-platform",
+        handlePlatformSelect
+      );
+    };
+  }, []);
 
   const activeProduct =
     inHouseProducts.find((item) => item.id === activeId) || inHouseProducts[0];
