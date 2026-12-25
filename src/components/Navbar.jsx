@@ -1,50 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Layers, Menu, X } from "lucide-react";
+import { Layers, Lock, Menu, X } from "lucide-react";
 import { companyInfo } from "@/data/siteContent";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Vision & Mission", href: "#vision" },
-  { label: "In-House Platforms", href: "#works" },
-  { label: "GJ Global Suite", href: "#collaboration" },
+  { label: "Vision", href: "#about" },
+  { label: "Platforms", href: "#works" },
+  { label: "GJ Global", href: "#collaboration" },
   { label: "Founder", href: "#founder" },
 ];
+
+const employeeLoginUrl =
+  "https://elamanitech-management-system.intern2-b0a.workers.dev/";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-200/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[72px] items-center justify-between gap-6">
-          {/* Brand Lockup */}
+    <header className="sticky top-0 z-50 bg-[#F9F8F5]/90 backdrop-blur-md border-b border-stone-200/90 h-[68px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div className="flex h-full items-center justify-between gap-6">
+          {/* Left: Architectural Wordmark Lockup */}
           <a
             href="#"
-            className="flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50 rounded-md"
+            className="flex items-center gap-3 shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
           >
             {!logoFailed ? (
               <img
                 src={companyInfo.assets.logo}
                 alt={`${companyInfo.name} logo`}
                 onError={() => setLogoFailed(true)}
-                className="h-9 w-9 object-contain shrink-0"
+                className="h-8 w-8 object-contain shrink-0"
               />
             ) : (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-amber-50 border border-amber-200 text-amber-700">
-                <Layers className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-amber-50 border border-amber-200 text-amber-800">
+                <Layers className="h-4 w-4" aria-hidden="true" />
               </div>
             )}
-            <div className="leading-none">
-              <span className="block text-[15px] font-bold tracking-tight text-slate-900 leading-tight">
-                {companyInfo.shortName}
+            <div className="flex items-center gap-3">
+              <span className="text-[16px] font-bold tracking-tight text-[#111214] leading-none">
+                Hivecrest
               </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-800/80 mt-0.5">
-                {companyInfo.entitySuffix}
+              <span
+                className="h-4 w-px bg-stone-300 hidden sm:block"
+                aria-hidden="true"
+              />
+              <span className="text-xs font-mono uppercase tracking-[0.12em] text-stone-500 hidden sm:block leading-none">
+                Technologies
               </span>
             </div>
           </a>
@@ -58,21 +73,33 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative py-1 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-amber-600/80 after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50 rounded-sm"
+                className="text-[13px] font-medium text-stone-600 hover:text-[#111214] transition-colors whitespace-nowrap rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Right CTA & Mobile Toggle */}
+          {/* Right Actions */}
           <div className="flex items-center gap-3">
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.12)] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
-            >
-              Get in Touch
-            </a>
+            <div className="hidden lg:flex items-center gap-3">
+              <a
+                href={employeeLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] font-medium text-stone-600 hover:text-[#111214] px-3 py-2 rounded-md hover:bg-stone-200/60 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
+              >
+                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Employee Login</span>
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center bg-[#111214] hover:bg-stone-800 text-[#F9F8F5] text-[13px] font-medium px-4 py-2 rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
+              >
+                Get in Touch
+              </a>
+            </div>
 
             <button
               type="button"
@@ -82,7 +109,7 @@ export default function Navbar() {
               aria-label={
                 mobileOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white p-2 text-slate-700 hover:bg-stone-50 hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
+              className="lg:hidden inline-flex items-center justify-center rounded-md border border-stone-200 bg-white p-2 text-stone-700 hover:bg-stone-100 hover:text-[#111214] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -94,21 +121,21 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Accessible Mobile Drawer (below lg) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { duration: 0.2, ease: "easeOut" }
+                : { duration: 0.18, ease: "easeOut" }
             }
-            className="lg:hidden border-t border-stone-200/90 bg-white"
+            className="lg:hidden border-b border-stone-200/90 bg-[#F9F8F5]"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1">
               {navLinks.map((link) => (
@@ -116,16 +143,27 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-stone-50 hover:text-slate-900 transition-colors"
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/60 hover:text-[#111214] transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="pt-3 mt-2 border-t border-stone-200/90">
+
+              <div className="pt-3 mt-2 border-t border-stone-200 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={employeeLoginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex w-full sm:flex-1 items-center justify-center gap-1.5 border border-stone-300 bg-white hover:bg-stone-100 text-[#111214] h-10 px-4 rounded-md text-sm font-medium transition-colors"
+                >
+                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Employee Login</span>
+                </a>
                 <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center bg-slate-900 hover:bg-slate-800 text-white rounded-lg px-4 py-2.5 text-sm font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.12)] transition-colors"
+                  className="inline-flex w-full sm:flex-1 items-center justify-center bg-[#111214] hover:bg-stone-800 text-[#F9F8F5] h-10 px-4 rounded-md text-sm font-medium transition-colors"
                 >
                   Get in Touch
                 </a>

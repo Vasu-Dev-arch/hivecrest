@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { companyInfo, founderMessage } from "@/data/siteContent";
 
 function getInitials(fullName) {
@@ -14,89 +15,172 @@ function getInitials(fullName) {
 }
 
 export default function FounderSection() {
-  const [imgFailed, setImgFailed] = useState(false);
-  const showPortrait = Boolean(founderMessage.portraitUrl) && !imgFailed;
+  const [status, setStatus] = useState(
+    founderMessage.portraitUrl ? "loading" : "error"
+  );
+  const [letterOpen, setLetterOpen] = useState(false);
+  const imgRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (
+      founderMessage.portraitUrl &&
+      imgRef.current &&
+      imgRef.current.complete &&
+      imgRef.current.naturalWidth > 0
+    ) {
+      setStatus("loaded");
+    }
+  }, []);
+
   const initials = getInitials(founderMessage.name);
 
   return (
     <section
       id="founder"
-      className="scroll-mt-16 bg-white border-t border-slate-200 py-16 lg:py-24"
+      className="scroll-mt-16 bg-[#F2EFE9] py-20 lg:py-24 border-b border-stone-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Portrait & Caption */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="lg:col-span-4"
-          >
-            <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-              {showPortrait ? (
-                <img
-                  src={founderMessage.portraitUrl}
-                  alt={founderMessage.name}
-                  onError={() => setImgFailed(true)}
-                  className="w-full aspect-[4/5] object-cover object-top"
-                />
-              ) : (
-                <div className="aspect-[4/5] bg-slate-100 flex flex-col items-center justify-center p-6 text-center">
-                  <div className="bg-white border border-slate-200 rounded-full w-20 h-20 flex items-center justify-center shadow-xs">
-                    <span className="text-2xl font-bold tracking-tight text-slate-900">
-                      {initials}
-                    </span>
-                  </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-amber-700">
-                    {founderMessage.role}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {companyInfo.shortName}
-                  </p>
-                </div>
-              )}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left: Bulletproof Portrait / Editorial Monogram Frame */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.3, ease: "easeOut" }
+          }
+          className="md:col-span-4"
+        >
+          {founderMessage.portraitUrl && (
+            <img
+              ref={imgRef}
+              src={founderMessage.portraitUrl}
+              alt={founderMessage.name}
+              onLoad={() => setStatus("loaded")}
+              onError={() => setStatus("error")}
+              className={
+                status === "loaded"
+                  ? "w-full aspect-[4/5] object-cover object-top rounded-xl border border-stone-300 shadow-[0_12px_30px_rgba(17,18,20,0.08)]"
+                  : "hidden"
+              }
+            />
+          )}
 
-              <div className="p-5 bg-white border-t border-slate-200">
-                <h3 className="text-lg font-bold text-slate-900">
+          {status !== "loaded" && (
+            <div className="aspect-[4/5] bg-[#111214] rounded-xl p-6 flex flex-col justify-between border border-stone-800 text-stone-100 shadow-[0_12px_30px_rgba(17,18,20,0.12)]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-400/90">
+                Founder &amp; CEO
+              </p>
+
+              <div className="my-auto flex items-center justify-center">
+                <span className="font-serif italic text-6xl text-stone-100/90 tracking-tight select-none">
+                  {initials}
+                </span>
+              </div>
+
+              <div>
+                <div
+                  className="w-8 h-px bg-amber-400/60 mb-3"
+                  aria-hidden="true"
+                />
+                <p className="text-sm font-medium text-white">
                   {founderMessage.name}
-                </h3>
-                <p className="text-sm font-medium text-amber-700 mt-0.5">
-                  {founderMessage.role}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">
-                  {companyInfo.name}
+                <p className="text-xs text-stone-400 mt-0.5">
+                  {companyInfo.shortName}
                 </p>
               </div>
             </div>
-          </motion.div>
+          )}
+        </motion.div>
 
-          {/* Right Column: Editorial Pull-Quote & Message */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.3, delay: 0.06, ease: "easeOut" }}
-            className="lg:col-span-8"
+        {/* Right: Pull-Quote & Click-to-Read Full Letter */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.3, delay: 0.05, ease: "easeOut" }
+          }
+          className="md:col-span-8"
+        >
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-800">
+            Leadership Note
+          </p>
+
+          <blockquote className="mt-4 font-serif italic text-3xl sm:text-4xl leading-[1.18] text-[#111214]">
+            &ldquo;{founderMessage.quote}&rdquo;
+          </blockquote>
+
+          <p className="mt-4 text-sm font-semibold text-[#111214]">
+            {founderMessage.name}{" "}
+            <span className="text-stone-500 font-normal">
+              &mdash; {founderMessage.role}
+            </span>
+          </p>
+
+          <button
+            type="button"
+            aria-expanded={letterOpen}
+            aria-controls="founder-full-letter"
+            onClick={() => setLetterOpen((prev) => !prev)}
+            className="mt-6 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] bg-white hover:bg-stone-100 text-[#111214] border border-stone-300 px-4 py-2.5 rounded-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-700">
-              FOUNDER&apos;S MESSAGE
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-2">
-              Leadership &amp; Purpose
-            </h2>
+            <span>
+              {letterOpen ? "Hide Full Message" : "Read Founder's Full Message"}
+            </span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                letterOpen ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
 
-            <blockquote className="mt-6 border-l-4 border-amber-600 pl-5 py-1 text-xl sm:text-2xl font-semibold text-slate-900 leading-snug">
-              &ldquo;{founderMessage.quote}&rdquo;
-            </blockquote>
+          <AnimatePresence initial={false}>
+            {letterOpen && (
+              <motion.div
+                id="founder-full-letter"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, height: 0 }
+                }
+                animate={{ opacity: 1, height: "auto" }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.25, ease: "easeOut" }
+                }
+                className="overflow-hidden"
+              >
+                <div className="mt-6 pt-6 border-t border-stone-300/80 space-y-4 text-[15px] leading-relaxed text-stone-700">
+                  {founderMessage.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                  ))}
 
-            <div className="mt-6 space-y-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              {founderMessage.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setLetterOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-stone-600 hover:text-[#111214] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50 rounded-sm"
+                    >
+                      <span>Close Message</span>
+                      <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
