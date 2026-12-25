@@ -1,30 +1,25 @@
-import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { companyInfo } from "@/data/siteContent";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
+const spaceGrotesk = Space_Grotesk({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-display",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: ["400"],
-  style: ["normal", "italic"],
+const inter = Inter({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
+  variable: "--font-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -38,9 +33,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans bg-[#F9F8F5] text-[#111214] antialiased selection:bg-amber-200/70 selection:text-[#111214] overflow-x-hidden">
+      <body className="font-sans bg-white text-[#0E0F12] antialiased selection:bg-amber-100 selection:text-[#0E0F12] overflow-x-hidden">
         {children}
       </body>
     </html>

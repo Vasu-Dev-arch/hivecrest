@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   BellRing,
   Building2,
   Car,
-  ChevronRight,
   GraduationCap,
   ShoppingBag,
   Users,
   Wrench,
+  X,
 } from "lucide-react";
 import { gjGlobalPortfolio } from "@/data/siteContent";
 
@@ -35,10 +36,8 @@ const domainIcons = {
   "hospitality-guest-services": BellRing,
 };
 
-function SpotlightVisual({ product }) {
-  const [imgStatus, setImgStatus] = useState(
-    product.image ? "loading" : "fallback"
-  );
+function ModalStageVisual({ product }) {
+  const [status, setStatus] = useState(product.image ? "loading" : "fallback");
   const imgRef = useRef(null);
   const DomainIcon = domainIcons[product.domainId] || Building2;
 
@@ -49,20 +48,16 @@ function SpotlightVisual({ product }) {
       imgRef.current.complete &&
       imgRef.current.naturalWidth > 0
     ) {
-      setImgStatus("loaded");
+      setStatus("loaded");
     }
   }, [product.image]);
 
-  const titleParts = product.name.split(/\s*[–—-]\s*/);
-  const displayTitle = titleParts[0] || product.name;
-  const displaySubtitle = titleParts[1] || product.domainName;
-
-  const showRealImage = Boolean(product.image) && imgStatus === "loaded";
+  const showImage = Boolean(product.image) && status === "loaded";
 
   return (
     <div
-      className={`aspect-[16/10] border-b border-stone-200 relative flex items-center justify-center overflow-hidden ${
-        showRealImage ? "bg-[#F2EFE9] p-6" : "bg-[#111214] p-6 sm:p-8"
+      className={`border-b border-zinc-200 p-6 sm:p-8 flex items-center justify-center min-h-[230px] ${
+        showImage ? "bg-[#F5F6F8]" : "bg-[#0E0F12] bg-fine-grid"
       }`}
     >
       {product.image && (
@@ -70,44 +65,27 @@ function SpotlightVisual({ product }) {
           ref={imgRef}
           src={product.image}
           alt={product.name}
-          onLoad={() => setImgStatus("loaded")}
-          onError={() => setImgStatus("error")}
+          onLoad={() => setStatus("loaded")}
+          onError={() => setStatus("error")}
           className={
-            showRealImage
-              ? "max-h-full max-w-full object-contain rounded-lg shadow-sm border border-stone-200/80"
+            showImage
+              ? "max-h-[300px] w-auto max-w-full object-contain rounded-lg shadow-sm border border-zinc-200/80"
               : "hidden"
           }
         />
       )}
 
-      {!showRealImage && (
-        <div className="relative w-full h-full flex flex-col justify-between text-stone-100">
-          {/* Corner Monospace Coordinates */}
-          <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-400">
-            <span>GJ GLOBAL / {product.shortDomain.toUpperCase()}</span>
-            <span className="text-amber-400/80">SPEC</span>
+      {!showImage && (
+        <div className="w-full max-w-md border border-white/10 bg-[#14161A] rounded-xl p-6 text-center flex flex-col items-center gap-3 text-white">
+          <div className="h-11 w-11 rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400 flex items-center justify-center">
+            <DomainIcon className="h-5 w-5" aria-hidden="true" />
           </div>
-
-          {/* Centered Architectural Emblem + Editorial Title */}
-          <div className="flex flex-col items-center text-center gap-4 my-auto py-4">
-            <div className="h-14 w-14 rounded-xl border border-amber-400/25 bg-amber-500/10 text-amber-300 flex items-center justify-center">
-              <DomainIcon className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="font-serif italic text-3xl sm:text-4xl text-stone-100 leading-tight">
-                {displayTitle}
-              </p>
-              <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-stone-400">
-                {displaySubtitle}
-              </p>
-            </div>
-          </div>
-
-          {/* Bottom Hairline Coordinate */}
-          <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-500 border-t border-white/10 pt-3">
-            <span>Partner Suite</span>
-            <span>{product.domainName}</span>
-          </div>
+          <p className="font-display text-lg font-semibold text-white leading-snug">
+            {product.name}
+          </p>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+            GJ Global Enterprise Portfolio &middot; {product.shortDomain}
+          </span>
         </div>
       )}
     </div>
@@ -115,6 +93,8 @@ function SpotlightVisual({ product }) {
 }
 
 export default function GjCollaboration() {
+  const [selectedDomain, setSelectedDomain] = useState("all");
+  const [modalProduct, setModalProduct] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
   const allProducts = useMemo(
@@ -131,11 +111,6 @@ export default function GjCollaboration() {
     []
   );
 
-  const [selectedDomain, setSelectedDomain] = useState("all");
-  const [activeProductId, setActiveProductId] = useState(
-    allProducts[0]?.id || ""
-  );
-
   const visibleProducts = useMemo(
     () =>
       selectedDomain === "all"
@@ -144,196 +119,235 @@ export default function GjCollaboration() {
     [allProducts, selectedDomain]
   );
 
-  const activeProduct =
-    visibleProducts.find((item) => item.id === activeProductId) ||
-    visibleProducts[0];
+  useEffect(() => {
+    if (!modalProduct) return undefined;
 
-  const handleFilterChange = (domainId) => {
-    setSelectedDomain(domainId);
-    const nextList =
-      domainId === "all"
-        ? allProducts
-        : allProducts.filter((item) => item.domainId === domainId);
-    if (nextList[0]) {
-      setActiveProductId(nextList[0].id);
-    }
-  };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setModalProduct(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modalProduct]);
 
   return (
-    <section
-      id="collaboration"
-      className="scroll-mt-16 bg-[#F9F8F5] py-20 lg:py-28 border-b border-stone-200"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.3, ease: "easeOut" }
-          }
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-stone-200"
-        >
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-800">
-              Development Collaboration &middot; GJ Global IT Ventures
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111214] mt-2">
-              Collaborative{" "}
-              <span className="font-serif italic font-normal">
-                Product Suite
-              </span>
-            </h2>
-          </div>
-
-          <p className="text-sm text-stone-600 leading-relaxed max-w-md">
-            {gjGlobalPortfolio.disclaimer}
-          </p>
-        </motion.div>
-
-        {/* Compact Domain Filter Bar */}
-        <div
-          role="group"
-          aria-label="Filter collaborative product suite by domain"
-          className="mt-6 flex flex-wrap gap-2"
-        >
-          <button
-            type="button"
-            onClick={() => handleFilterChange("all")}
-            aria-pressed={selectedDomain === "all"}
-            className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50 ${
-              selectedDomain === "all"
-                ? "bg-[#111214] text-[#F9F8F5] border border-[#111214]"
-                : "bg-white text-stone-600 border border-stone-200 hover:border-stone-400 hover:text-[#111214]"
-            }`}
+    <MotionConfig reducedMotion="user">
+      <section
+        id="collaboration"
+        className="scroll-mt-16 bg-[#F5F6F8] py-20 lg:py-28 border-b border-zinc-200"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
           >
-            All ({allProducts.length})
-          </button>
-
-          {gjGlobalPortfolio.domains.map((domain) => {
-            const isSelected = selectedDomain === domain.id;
-            const shortLabel = shortDomainLabels[domain.id] || domain.name;
-
-            return (
-              <button
-                key={domain.id}
-                type="button"
-                onClick={() => handleFilterChange(domain.id)}
-                aria-pressed={isSelected}
-                className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50 ${
-                  isSelected
-                    ? "bg-[#111214] text-[#F9F8F5] border border-[#111214]"
-                    : "bg-white text-stone-600 border border-stone-200 hover:border-stone-400 hover:text-[#111214]"
-                }`}
-              >
-                {shortLabel}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Interactive Master-Detail Split */}
-        <div className="mt-8 grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Compact Clickable Product Directory */}
-          <div className="lg:col-span-5">
-            <div
-              role="listbox"
-              aria-label="GJ Global products"
-              className="bg-white border border-stone-200 rounded-xl divide-y divide-stone-200 overflow-hidden"
-            >
-              {visibleProducts.map((product) => {
-                const isActive = product.id === activeProduct?.id;
-
-                return (
-                  <button
-                    key={product.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isActive}
-                    onClick={() => setActiveProductId(product.id)}
-                    className={`w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer border-l-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-600/50 ${
-                      isActive
-                        ? "bg-stone-100/90 border-l-amber-700 text-[#111214]"
-                        : "bg-white border-l-transparent text-stone-700 hover:bg-stone-50"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold truncate">
-                        {product.name}
-                      </p>
-                      <p className="font-mono text-[11px] text-stone-500 mt-0.5 truncate">
-                        {product.shortDomain}
-                      </p>
-                    </div>
-
-                    <ChevronRight
-                      className={`h-4 w-4 shrink-0 transition-transform ${
-                        isActive
-                          ? "text-amber-800 translate-x-0.5"
-                          : "text-stone-400"
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                );
-              })}
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700">
+                02 / Development Collaboration &middot; GJ Global IT Ventures
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-[#0E0F12]">
+                11 enterprise products across 7 domains.
+              </h2>
             </div>
+
+            <p className="text-sm text-zinc-600 leading-relaxed max-w-md">
+              {gjGlobalPortfolio.disclaimer}
+            </p>
+          </motion.div>
+
+          {/* Animated Domain Filter Tabs */}
+          <div
+            role="group"
+            aria-label="Filter GJ Global products by domain"
+            className="mt-8 flex flex-wrap gap-1.5"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedDomain("all")}
+              aria-pressed={selectedDomain === "all"}
+              className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                selectedDomain === "all"
+                  ? "bg-[#0E0F12] text-white"
+                  : "bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 hover:text-[#0E0F12]"
+              }`}
+            >
+              All ({allProducts.length})
+            </button>
+
+            {gjGlobalPortfolio.domains.map((domain) => {
+              const isSelected = selectedDomain === domain.id;
+              const shortLabel = shortDomainLabels[domain.id] || domain.name;
+              return (
+                <button
+                  key={domain.id}
+                  type="button"
+                  onClick={() => setSelectedDomain(domain.id)}
+                  aria-pressed={isSelected}
+                  className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#0E0F12] text-white"
+                      : "bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 hover:text-[#0E0F12]"
+                  }`}
+                >
+                  {shortLabel}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right Column: Sticky Live Product Spotlight Panel */}
-          <div className="lg:col-span-7 lg:sticky lg:top-24">
-            {activeProduct && (
-              <div className="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(17,18,20,0.05)]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeProduct.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: -4 }
-                    }
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { duration: 0.2, ease: "easeOut" }
-                    }
-                  >
-                    <SpotlightVisual product={activeProduct} />
+          {/* Compact 2-Column Architectural Index */}
+          <div className="mt-8 grid md:grid-cols-2 border-t border-l border-zinc-200 bg-white rounded-xl overflow-hidden">
+            {visibleProducts.map((product, index) => (
+              <button
+                key={product.id}
+                type="button"
+                onClick={() => setModalProduct(product)}
+                className="p-5 border-r border-b border-zinc-200 hover:bg-[#F5F6F8] transition-colors flex items-center justify-between gap-4 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E0F12]"
+              >
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <span className="font-mono text-xs text-zinc-400 group-hover:text-amber-600 transition-colors tabular-nums pt-0.5 shrink-0">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display font-semibold text-[15px] text-[#0E0F12] leading-snug">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                      {product.shortDomain}
+                    </p>
+                  </div>
+                </div>
 
-                    <div className="p-6 sm:p-7">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-amber-800">
-                        {activeProduct.domainName}
-                      </p>
-                      <h3 className="text-2xl font-semibold text-[#111214] mt-1.5 tracking-tight">
-                        {activeProduct.name}
-                      </h3>
-                      <p className="text-[15px] leading-relaxed text-stone-600 mt-3">
-                        {activeProduct.summary}
-                      </p>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 group-hover:text-[#0E0F12] transition-colors">
+                    Inspect
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-zinc-400 group-hover:text-[#0E0F12] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            ))}
 
-                      <div className="mt-5 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-stone-500">
-                        <span>Partner: GJ Global IT Ventures</span>
-                        <a
-                          href="#contact"
-                          className="inline-flex items-center gap-1.5 text-[#111214] hover:text-amber-800 font-medium transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600/50"
-                        >
-                          <span>Enquire</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+            {visibleProducts.length % 2 === 1 && (
+              <div
+                aria-hidden="true"
+                className="hidden md:flex items-center justify-between p-5 border-r border-b border-zinc-200 bg-[#F5F6F8]/40 text-xs font-mono text-zinc-400"
+              >
+                <span>GJ Global IT Ventures Partner Catalog</span>
+                <span>{visibleProducts.length} shown</span>
               </div>
             )}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Product Showcase Modal */}
+      <AnimatePresence>
+        {modalProduct && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={
+                prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }
+              }
+              onClick={() => setModalProduct(null)}
+              className="fixed inset-0 bg-[#0E0F12]/50"
+              aria-hidden="true"
+            />
+
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gj-product-modal-title"
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: 8 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.97, y: 6 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="relative z-10 max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 max-h-[90vh] flex flex-col"
+            >
+              <button
+                type="button"
+                onClick={() => setModalProduct(null)}
+                aria-label="Close product modal"
+                className="absolute top-4 right-4 z-20 h-9 w-9 rounded-md bg-white/95 border border-zinc-200 hover:bg-zinc-100 text-[#0E0F12] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <div className="overflow-y-auto">
+                <ModalStageVisual
+                  key={modalProduct.id}
+                  product={modalProduct}
+                />
+
+                <div className="p-6 sm:p-8">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700">
+                    {modalProduct.domainName}
+                  </p>
+                  <h3
+                    id="gj-product-modal-title"
+                    className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0E0F12]"
+                  >
+                    {modalProduct.name}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+                    {modalProduct.summary}
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span className="font-mono text-[11px] text-zinc-500">
+                      Partner: {gjGlobalPortfolio.partnerName}
+                    </span>
+                    <a
+                      href="#contact"
+                      onClick={() => {
+                        setModalProduct(null);
+                        setTimeout(() => {
+                          document.getElementById("contact")?.scrollIntoView({
+                            behavior: prefersReducedMotion ? "auto" : "smooth",
+                          });
+                        }, 80);
+                      }}
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md bg-[#0E0F12] hover:bg-zinc-800 text-white text-sm font-medium transition-colors"
+                    >
+                      <span>Enquire About Product</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
