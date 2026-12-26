@@ -1,37 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Layers, Lock, Menu, X } from "lucide-react";
-import { companyInfo } from "@/data/siteContent";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { brandAssets } from "@/data/brandAssets";
 import { platforms } from "@/data/platforms";
-
-const employeeLoginUrl =
-  "https://elamanitech-management-system.intern2-b0a.workers.dev/";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [logoStatus, setLogoStatus] = useState("loading");
   const [homeActive, setHomeActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   const dropdownRef = useRef(null);
-  const logoRef = useRef(null);
   const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    if (
-      logoRef.current &&
-      logoRef.current.complete &&
-      logoRef.current.naturalWidth > 0
-    ) {
-      setLogoStatus("loaded");
-    }
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -124,12 +110,14 @@ export default function Navbar() {
   }, [pathname]);
 
   const activeTab = pathname.startsWith("/products")
-    ? "platforms"
+    ? "solutions"
     : pathname === "/collaboration"
-    ? "collaboration"
+    ? "partners"
     : pathname === "/"
     ? homeActive === "works"
-      ? "platforms"
+      ? "solutions"
+      : homeActive === "about"
+      ? "vision"
       : homeActive
     : "";
 
@@ -146,7 +134,7 @@ export default function Navbar() {
     >
       <div className="mx-auto max-w-[1216px] px-5 md:px-8 h-full">
         <div className="flex h-full items-center justify-between gap-6">
-          {/* Left: Brand Lockup */}
+          {/* Left: Uniform Brand Lockup */}
           <Link
             href="/"
             onClick={() => {
@@ -156,33 +144,16 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2.5 shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
-            <img
-              ref={logoRef}
-              src={companyInfo.assets.logo}
-              alt={`${companyInfo.name} logo`}
-              onLoad={() => setLogoStatus("loaded")}
-              onError={() => setLogoStatus("error")}
-              className={
-                logoStatus === "error"
-                  ? "hidden"
-                  : "h-9 w-auto object-contain shrink-0"
-              }
+            <Image
+              src={brandAssets.logo.src}
+              width={brandAssets.logo.width}
+              height={brandAssets.logo.height}
+              alt={brandAssets.logo.alt}
+              className="h-9 w-auto object-contain"
+              priority
             />
-            {logoStatus === "error" && (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-stone border border-line text-gold">
-                <Layers className="h-4 w-4" aria-hidden="true" />
-              </div>
-            )}
-
-            <span className="font-display text-[15px] font-bold tracking-tight text-ink whitespace-nowrap">
-              {companyInfo.shortName}
-            </span>
-            <span
-              className="hidden sm:block h-4 w-px bg-line"
-              aria-hidden="true"
-            />
-            <span className="hidden sm:block font-mono text-[10px] tracking-[0.16em] text-body whitespace-nowrap">
-              PVT. LTD.
+            <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
+              Hivecrest Technologies
             </span>
           </Link>
 
@@ -191,23 +162,23 @@ export default function Navbar() {
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7 text-sm font-medium"
           >
-            {/* Platforms Dropdown */}
+            {/* Solutions Dropdown */}
             <div ref={dropdownRef} className="relative">
               <button
                 type="button"
                 aria-expanded={dropdownOpen}
                 aria-haspopup="true"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className={`${linkClass("platforms")} inline-flex items-center gap-1 cursor-pointer`}
+                className={`${linkClass("solutions")} inline-flex items-center gap-1 cursor-pointer`}
               >
-                <span>Platforms</span>
+                <span>Solutions</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-200 ${
                     dropdownOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
                 />
-                {activeTab === "platforms" && (
+                {activeTab === "solutions" && (
                   <span
                     className="absolute inset-x-0 bottom-0 h-[2px] bg-gold"
                     aria-hidden="true"
@@ -260,7 +231,7 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center justify-between rounded-md px-3.5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-gold-text hover:bg-stone/70 transition-colors"
                     >
-                      <span>All In-House Platforms</span>
+                      <span>All Solutions</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </motion.div>
@@ -270,11 +241,11 @@ export default function Navbar() {
 
             <Link
               href="/collaboration"
-              aria-current={activeTab === "collaboration" ? "page" : undefined}
-              className={linkClass("collaboration")}
+              aria-current={activeTab === "partners" ? "page" : undefined}
+              className={linkClass("partners")}
             >
-              <span>Collaboration</span>
-              {activeTab === "collaboration" && (
+              <span>Partners</span>
+              {activeTab === "partners" && (
                 <span
                   className="absolute inset-x-0 bottom-0 h-[2px] bg-gold"
                   aria-hidden="true"
@@ -284,11 +255,11 @@ export default function Navbar() {
 
             <Link
               href="/#about"
-              aria-current={activeTab === "about" ? "location" : undefined}
-              className={linkClass("about")}
+              aria-current={activeTab === "vision" ? "location" : undefined}
+              className={linkClass("vision")}
             >
-              <span>About</span>
-              {activeTab === "about" && (
+              <span>Vision</span>
+              {activeTab === "vision" && (
                 <span
                   className="absolute inset-x-0 bottom-0 h-[2px] bg-gold"
                   aria-hidden="true"
@@ -311,18 +282,8 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Right: Utility & Primary CTA */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <a
-              href={employeeLoginUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-body hover:bg-stone hover:text-ink transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              <Lock className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-              <span>Employee Login</span>
-            </a>
-
+          {/* Right: Single Clean CTA */}
+          <div className="hidden lg:flex items-center shrink-0">
             <Link
               href="/#contact"
               className="rounded-md bg-obsidian px-4 py-2.5 text-sm font-medium text-white hover:bg-raised transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
@@ -367,7 +328,7 @@ export default function Navbar() {
           >
             <div className="mx-auto max-w-[1216px] px-5 py-4 space-y-1">
               <p className="px-3 pt-1 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-gold-text">
-                Platforms
+                Solutions
               </p>
               {platforms.map((p) => (
                 <Link
@@ -395,7 +356,7 @@ export default function Navbar() {
                     : "text-body hover:bg-stone hover:text-ink"
                 }`}
               >
-                Collaboration
+                Partners
               </Link>
 
               <Link
@@ -403,7 +364,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-md px-3 py-2.5 text-sm font-medium text-body hover:bg-stone hover:text-ink transition-colors"
               >
-                About
+                Vision
               </Link>
 
               <Link
@@ -414,22 +375,11 @@ export default function Navbar() {
                 Contact
               </Link>
 
-              <div className="pt-3 mt-2 border-t border-line flex flex-col sm:flex-row gap-2.5">
-                <a
-                  href={employeeLoginUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full sm:flex-1 items-center justify-center gap-1.5 h-11 px-4 rounded-md border border-line text-body hover:bg-stone hover:text-ink text-sm font-medium transition-colors"
-                >
-                  <Lock className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
-                  <span>Employee Login</span>
-                </a>
-
+              <div className="pt-3 mt-2 border-t border-line">
                 <Link
                   href="/#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full sm:flex-1 items-center justify-center h-11 px-4 rounded-md bg-obsidian hover:bg-raised text-white text-sm font-medium transition-colors"
+                  className="inline-flex w-full items-center justify-center h-11 px-4 rounded-md bg-obsidian hover:bg-raised text-white text-sm font-medium transition-colors"
                 >
                   Get in Touch
                 </Link>

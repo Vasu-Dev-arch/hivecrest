@@ -1,14 +1,20 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Rise({ children, delay = 0, className = "" }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ y: 12 }}
+      initial={prefersReduced ? false : { y: 16 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={
+        prefersReduced
+          ? { duration: 0 }
+          : { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }
+      }
     >
       {children}
     </motion.div>

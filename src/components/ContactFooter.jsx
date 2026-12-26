@@ -1,23 +1,21 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Award,
-  Building2,
   Check,
   CheckCircle2,
   Clock,
   Copy,
-  Layers,
-  Lock,
   Mail,
   MapPin,
   Phone,
   RotateCcw,
   Send,
 } from "lucide-react";
+import { brandAssets } from "@/data/brandAssets";
 import { companyInfo } from "@/data/siteContent";
 import { getPlatform, platforms } from "@/data/platforms";
 
@@ -30,15 +28,12 @@ const areaOptions = [
 ];
 
 const footerNavLinks = [
-  { label: "In-House Products", href: "/#works" },
-  { label: "Collaboration", href: "/collaboration" },
+  { label: "Solutions", href: "/#works" },
+  { label: "Partners", href: "/collaboration" },
   { label: "Vision & Mission", href: "/#about" },
-  { label: "Founder", href: "/#founder" },
+  { label: "Founder's Desk", href: "/#founder" },
   { label: "Contact", href: "/#contact" },
 ];
-
-const employeeLoginUrl =
-  "https://elamanitech-management-system.intern2-b0a.workers.dev/";
 
 const initialFormState = {
   fullName: "",
@@ -47,43 +42,6 @@ const initialFormState = {
   interest: "Fleet Management System",
   message: "",
 };
-
-function FooterBadge({ label, badgeUrl, index }) {
-  const [status, setStatus] = useState("loading");
-  const imgRef = useRef(null);
-  const FallbackIcon = index === 0 ? Award : Building2;
-
-  useEffect(() => {
-    if (
-      imgRef.current &&
-      imgRef.current.complete &&
-      imgRef.current.naturalWidth > 0
-    ) {
-      setStatus("loaded");
-    }
-  }, []);
-
-  return (
-    <div className="flex items-center gap-2.5">
-      <div className="bg-white rounded-md px-2.5 py-1 flex items-center justify-center shrink-0 min-w-[4rem] h-10">
-        <img
-          ref={imgRef}
-          src={badgeUrl}
-          alt={label}
-          onLoad={() => setStatus("loaded")}
-          onError={() => setStatus("error")}
-          className={
-            status === "loaded" ? "h-8 w-auto object-contain" : "hidden"
-          }
-        />
-        {status !== "loaded" && (
-          <FallbackIcon className="h-4 w-4 text-gold" aria-hidden="true" />
-        )}
-      </div>
-      <span className="text-xs text-white/70 leading-snug">{label}</span>
-    </div>
-  );
-}
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
@@ -139,7 +97,7 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="rounded-[10px] border border-line bg-canvas p-6 sm:p-8">
+    <div className="rounded-[12px] border border-line bg-canvas p-6 sm:p-8">
       {!submittedData ? (
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
@@ -353,134 +311,153 @@ function ContactFormInner() {
 }
 
 export function SiteFooter() {
-  const [footerLogoFailed, setFooterLogoFailed] = useState(false);
-
   return (
-    <footer className="bg-obsidian text-white/70 border-t border-white/10 py-14">
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
-          {/* Brand & Recognition */}
-          <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-2.5">
-              {!footerLogoFailed ? (
-                <img
-                  src={companyInfo.assets.logo}
-                  alt={`${companyInfo.name} logo`}
-                  onError={() => setFooterLogoFailed(true)}
-                  className="h-9 w-auto object-contain shrink-0"
+    <footer className="relative z-10 -mt-6 rounded-t-[24px] bg-obsidian text-white/70">
+      {/* 1. Dedicated Recognition Strip (only place DPIIT & iTNT appear site-wide) */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto max-w-[1216px] px-5 py-8 md:px-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-24 items-center justify-center rounded-md bg-white px-2.5 py-1.5 shrink-0">
+                <Image
+                  src={brandAssets.dpiit.src}
+                  alt={brandAssets.dpiit.alt}
+                  width={brandAssets.dpiit.width}
+                  height={brandAssets.dpiit.height}
+                  className="h-9 w-auto object-contain"
                 />
-              ) : (
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-raised border border-white/10 text-gold-bright">
-                  <Layers className="h-4 w-4" aria-hidden="true" />
-                </div>
-              )}
-              <span className="font-display font-semibold text-[15px] tracking-tight text-white">
-                {companyInfo.name}
+              </div>
+              <span className="text-sm font-medium text-white">
+                DPIIT &ndash; Recognised Startup
               </span>
             </div>
 
-            <p className="text-sm text-white/70 leading-relaxed max-w-xs">
-              {companyInfo.tagline}
-            </p>
-
-            <div className="space-y-2.5 pt-1">
-              {companyInfo.credentials.map((credential, index) => (
-                <FooterBadge
-                  key={credential.label}
-                  label={credential.label}
-                  badgeUrl={credential.badgeUrl}
-                  index={index}
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-24 items-center justify-center rounded-md bg-white px-2.5 py-1.5 shrink-0">
+                <Image
+                  src={brandAssets.itnt.src}
+                  alt={brandAssets.itnt.alt}
+                  width={brandAssets.itnt.width}
+                  height={brandAssets.itnt.height}
+                  className="h-9 w-auto object-contain"
                 />
-              ))}
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {footerNavLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={employeeLoginUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white/70 hover:text-gold-bright transition-colors"
-                >
-                  <Lock className="h-3 w-3" aria-hidden="true" />
-                  <span>Employee Login</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Flagship Platforms */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
-              In-House Products
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {platforms.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className="text-white/70 hover:text-white transition-colors"
-                  >
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
-              Contact
-            </h3>
-            <div className="mt-4 space-y-2.5 text-sm text-white/70">
-              <p className="leading-relaxed">{companyInfo.contact.address}</p>
-              <p>
-                <a
-                  href={`mailto:${companyInfo.contact.email}`}
-                  className="hover:text-white transition-colors break-all"
-                >
-                  {companyInfo.contact.email}
-                </a>
-              </p>
-              <div className="space-y-1">
-                {companyInfo.contact.phones.map((phone) => (
-                  <p key={phone}>
-                    <a
-                      href={`tel:${phone.replace(/\s+/g, "")}`}
-                      className="hover:text-white transition-colors"
-                    >
-                      {phone}
-                    </a>
-                  </p>
-                ))}
               </div>
-              <p className="font-mono text-[11px] text-white/60 pt-1">
-                {companyInfo.contact.hours}
-              </p>
+              <span className="text-sm font-medium text-white">
+                Incubated at iTNT Hub
+              </span>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[11px] text-white/60">
-          <p>&copy; 2026 {companyInfo.name}.</p>
-          <p>Kumarapalayam, Namakkal-638007</p>
+      {/* 2. Main 4-Column Footer Body */}
+      <div className="mx-auto max-w-[1216px] px-5 py-14 md:px-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Brand */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2.5">
+            <Image
+              src={brandAssets.logo.src}
+              alt={brandAssets.logo.alt}
+              width={brandAssets.logo.width}
+              height={brandAssets.logo.height}
+              className="h-9 w-auto object-contain shrink-0"
+            />
+            <span className="font-display font-semibold text-[15px] tracking-tight text-white">
+              {companyInfo.name}
+            </span>
+          </div>
+          <p className="text-sm text-white/70 leading-relaxed max-w-xs">
+            {companyInfo.tagline}
+          </p>
+        </div>
+
+        {/* Navigation */}
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
+            Navigation
+          </h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {footerNavLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Flagship Platforms */}
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
+            In-House Products
+          </h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {platforms.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/products/${p.slug}`}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
+            Contact
+          </h3>
+          <div className="mt-4 space-y-2.5 text-sm text-white/70">
+            <p className="leading-relaxed">{companyInfo.contact.address}</p>
+            <p>
+              <a
+                href={`mailto:${companyInfo.contact.email}`}
+                className="hover:text-white transition-colors break-all"
+              >
+                {companyInfo.contact.email}
+              </a>
+            </p>
+            <div className="space-y-1">
+              {companyInfo.contact.phones.map((phone) => (
+                <p key={phone}>
+                  <a
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {phone}
+                  </a>
+                </p>
+              ))}
+            </div>
+            <p className="font-mono text-[11px] text-white/60 pt-1">
+              {companyInfo.contact.hours}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Bottom Bar */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-[1216px] px-5 py-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/60">
+          <p>&copy; 2026 {companyInfo.name}</p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/privacy"
+              className="hover:text-white transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -505,15 +482,12 @@ export default function ContactFooter() {
       {/* Contact Band */}
       <section
         id="contact"
-        className="bg-stone border-t border-line py-20 lg:py-28 scroll-mt-[72px]"
+        className="scroll-mt-[72px] border-t border-line bg-stone pt-20 pb-24 lg:pt-28 lg:pb-32"
       >
         <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 items-start">
           {/* Left Column */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-text">
-              Contact
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.035em] leading-[1.05] text-ink">
+            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
               Get in Touch
             </h2>
 
@@ -618,7 +592,7 @@ export default function ContactFooter() {
           <div className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="min-h-[420px] rounded-[10px] border border-line bg-canvas p-8" />
+                <div className="min-h-[420px] rounded-[12px] border border-line bg-canvas p-8" />
               }
             >
               <ContactFormInner />
@@ -627,7 +601,7 @@ export default function ContactFooter() {
         </div>
       </section>
 
-      {/* Solid Obsidian 4-Column Footer */}
+      {/* Solid Obsidian Overlapping Footer */}
       <SiteFooter />
     </>
   );

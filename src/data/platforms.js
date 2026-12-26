@@ -8,6 +8,7 @@ export const platforms = inHouseProducts.map((p) => ({
   overview: p.summary, // siteContent.js stores overview text in `summary`
   modules: p.modules, // [{ title, description }]
   value: p.businessValue, // string[]
+  visual: { type: "map" },
 }));
 
 export const getPlatform = (slug) => platforms.find((p) => p.slug === slug);

@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import PlatformIndex from "@/components/PlatformIndex";
-import GjCollaboration from "@/components/GjCollaboration";
+import OurSolutions from "@/components/OurSolutions";
+import PartnerSolutions from "@/components/PartnerSolutions";
 import AboutVision from "@/components/AboutVision";
 import FounderSection from "@/components/FounderSection";
 import ContactFooter from "@/components/ContactFooter";
@@ -13,8 +13,8 @@ export default function Home() {
 
       <main>
         <Hero />
-        <PlatformIndex />
-        <GjCollaboration />
+        <OurSolutions />
+        <PartnerSolutions />
         <AboutVision />
         <FounderSection />
         <ContactFooter />

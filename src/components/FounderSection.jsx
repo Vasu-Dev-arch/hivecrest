@@ -1,7 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { companyInfo, founderMessage } from "@/data/siteContent";
+import Image from "next/image";
+import { brandAssets } from "@/data/brandAssets";
+import { founderMessage } from "@/data/siteContent";
+import Rise from "@/components/Rise";
 
 function getInitials(fullName) {
   return fullName
@@ -13,91 +13,60 @@ function getInitials(fullName) {
 }
 
 export default function FounderSection() {
-  const [portraitStatus, setPortraitStatus] = useState(
-    founderMessage.portraitUrl ? "loading" : "error"
-  );
-  const imgRef = useRef(null);
-
-  useEffect(() => {
-    if (
-      founderMessage.portraitUrl &&
-      imgRef.current &&
-      imgRef.current.complete &&
-      imgRef.current.naturalWidth > 0
-    ) {
-      setPortraitStatus("loaded");
-    }
-  }, []);
-
+  const portrait = brandAssets.founderPortrait;
   const initials = getInitials(founderMessage.name);
 
   return (
     <section
       id="founder"
-      className="bg-canvas border-t border-line py-20 lg:py-28 scroll-mt-[72px]"
+      className="bg-canvas py-20 lg:py-28 scroll-mt-[72px]"
     >
       <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
-        {/* Left: Dedicated Portrait Slot */}
+        {/* Left Column: Heading, Portrait & Attribution */}
         <div className="lg:col-span-4">
-          <div className="aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-line bg-stone relative">
-            {/* To use a local founder portrait later, place the image at public/founder.jpg and update founderMessage.portraitUrl in src/data/siteContent.js */}
-            {founderMessage.portraitUrl && (
-              <img
-                ref={imgRef}
-                src={founderMessage.portraitUrl}
+          <Rise>
+            <h2 className="font-display text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
+              Founder&apos;s Desk
+            </h2>
+          </Rise>
+
+          <div className="mt-6 overflow-hidden rounded-[12px] border border-line bg-stone aspect-square">
+            {portrait ? (
+              <Image
+                src={portrait.src}
                 alt={founderMessage.name}
-                onLoad={() => setPortraitStatus("loaded")}
-                onError={() => setPortraitStatus("error")}
-                className={
-                  portraitStatus === "loaded"
-                    ? "w-full h-full object-cover object-top"
-                    : "hidden"
-                }
+                width={portrait.width}
+                height={portrait.height}
+                sizes="(min-width: 1024px) 360px, 100vw"
+                className="h-full w-full object-cover object-top"
               />
-            )}
-
-            {portraitStatus !== "loaded" && (
-              <div className="flex h-full w-full flex-col justify-between p-6 bg-stone">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-text">
-                  Founder&apos;s Portrait
-                </p>
-
-                <div>
-                  <p className="font-display text-2xl font-semibold text-ink">
-                    {initials}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-ink">
-                    {founderMessage.name}
-                  </p>
-                  <p className="text-xs text-body">{founderMessage.role}</p>
-                </div>
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-stone">
+                <span className="font-display text-3xl font-semibold text-ink">
+                  {initials}
+                </span>
               </div>
             )}
           </div>
+
+          <div className="mt-5">
+            <p className="font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+              {founderMessage.name}
+            </p>
+            <p className="mt-0.5 text-sm text-body">{founderMessage.role}</p>
+          </div>
         </div>
 
-        {/* Right: Direct Cardless Editorial Message */}
-        <div className="lg:col-start-6 lg:col-span-7">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-text">
-            Founder&apos;s Message
-          </p>
-
-          <blockquote className="mt-4 font-display text-2xl md:text-3xl font-semibold tracking-[-0.025em] leading-[1.2] text-ink">
-            &ldquo;{founderMessage.quote}&rdquo;
+        {/* Right Column: Direct Editorial Quote & Letter */}
+        <div className="lg:col-start-6 lg:col-span-7 lg:pt-14">
+          <blockquote className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.025em] leading-[1.22] text-ink">
+            {founderMessage.quote}
           </blockquote>
 
-          <div className="mt-7 space-y-4 text-base leading-7 text-body max-w-[65ch]">
+          <div className="mt-7 space-y-4 text-[17px] leading-7 font-normal text-body max-w-[65ch]">
             {founderMessage.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-line">
-            <p className="font-display text-base font-semibold text-ink">
-              {founderMessage.name}
-            </p>
-            <p className="text-sm text-gold-text">{founderMessage.role}</p>
-            <p className="text-xs text-body mt-0.5">{companyInfo.name}</p>
           </div>
         </div>
       </div>

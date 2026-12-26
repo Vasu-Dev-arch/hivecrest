@@ -1,52 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
-import { ArrowRight, Award, Building2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { companyInfo } from "@/data/siteContent";
 import HiveSphere from "@/components/HiveSphere";
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function RecognitionBadge({ label, badgeUrl, index }) {
-  const [status, setStatus] = useState("loading");
-  const imgRef = useRef(null);
-  const FallbackIcon = index === 0 ? Award : Building2;
-
-  useEffect(() => {
-    if (
-      imgRef.current &&
-      imgRef.current.complete &&
-      imgRef.current.naturalWidth > 0
-    ) {
-      setStatus("loaded");
-    }
-  }, []);
-
-  return (
-    <div className="flex items-center gap-3">
-      <img
-        ref={imgRef}
-        src={badgeUrl}
-        alt={label}
-        onLoad={() => setStatus("loaded")}
-        onError={() => setStatus("error")}
-        className={
-          status === "loaded"
-            ? "h-10 w-auto object-contain mix-blend-multiply shrink-0"
-            : "hidden"
-        }
-      />
-      {status !== "loaded" && (
-        <FallbackIcon
-          className="h-5 w-5 text-gold shrink-0"
-          aria-hidden="true"
-        />
-      )}
-      <span className="text-xs font-medium text-body">{label}</span>
-    </div>
-  );
-}
 
 const headlineLines = [
   "Turning your problems",
@@ -72,7 +32,7 @@ export default function Hero() {
       className="relative overflow-x-clip border-b border-line bg-canvas pt-14 pb-12 lg:pt-20 lg:pb-14"
     >
       <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-        {/* Left Column: Editorial Statement, CTAs & Official Recognition */}
+        {/* Left Column: Editorial Statement & CTAs */}
         <div className="lg:col-span-6 relative z-10">
           <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
             {headlineLines.map((line, i) => (
@@ -130,26 +90,6 @@ export default function Hero() {
             >
               Request Demo
             </a>
-          </motion.div>
-
-          <motion.div
-            className="mt-10 pt-6 border-t border-line flex flex-wrap items-center gap-x-8 gap-y-4"
-            initial={prefersReduced ? false : { y: 12, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={
-              prefersReduced
-                ? { duration: 0 }
-                : { duration: 0.45, delay: 0.52, ease: EASE }
-            }
-          >
-            {companyInfo.credentials.map((credential, index) => (
-              <RecognitionBadge
-                key={credential.label}
-                label={credential.label}
-                badgeUrl={credential.badgeUrl}
-                index={index}
-              />
-            ))}
           </motion.div>
         </div>
 
