@@ -317,44 +317,7 @@ function ContactFormInner() {
 export function SiteFooter() {
   return (
     <footer className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white/70">
-      {/* 1. Dedicated Recognition Strip (only place DPIIT & iTNT appear site-wide) */}
-      <div className="border-b border-white/10">
-        <div className="mx-auto max-w-[1216px] px-5 py-8 md:px-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="flex items-center justify-center rounded-md bg-white px-3 py-2 shrink-0">
-                <Image
-                  src={brandAssets.dpiit.src}
-                  alt={brandAssets.dpiit.alt}
-                  width={brandAssets.dpiit.width}
-                  height={brandAssets.dpiit.height}
-                  className="h-12 w-auto object-contain"
-                />
-              </div>
-              <span className="text-sm font-medium text-white">
-                DPIIT &ndash; Recognised Startup
-              </span>
-            </div>
-
-            <div className="flex items-center gap-3.5">
-              <div className="flex items-center justify-center rounded-md bg-white px-3 py-2 shrink-0">
-                <Image
-                  src={brandAssets.itnt.src}
-                  alt={brandAssets.itnt.alt}
-                  width={brandAssets.itnt.width}
-                  height={brandAssets.itnt.height}
-                  className="h-12 w-auto object-contain"
-                />
-              </div>
-              <span className="text-sm font-medium text-white">
-                Incubated at iTNT Hub
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main 4-Column Footer Body */}
+      {/* Main 4-Column Footer Body */}
       <div className="mx-auto max-w-[1216px] px-5 py-14 md:px-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-4">

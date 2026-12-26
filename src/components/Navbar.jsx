@@ -214,26 +214,26 @@ export default function Navbar() {
                           <span className="text-sm font-semibold text-ink">
                             {p.name}
                           </span>
-                          <span className="font-mono text-[11px] text-gold-text shrink-0">
+                          {/* <span className="font-mono text-[11px] text-gold-text shrink-0">
                             {p.modules.length} mod
-                          </span>
+                          </span> */}
                         </span>
-                        <span className="mt-0.5 block text-xs text-body line-clamp-1">
+                        {/* <span className="mt-0.5 block text-xs text-body line-clamp-1">
                           {p.tagline}
-                        </span>
+                        </span> */}
                       </Link>
                     ))}
 
-                    <div className="my-1 border-t border-line" />
+                    {/* <div className="my-1 border-t border-line" /> */}
 
-                    <Link
+                    {/* <Link
                       href="/#works"
                       onClick={() => setDropdownOpen(false)}
                       className="flex items-center justify-between rounded-md px-3.5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-gold-text hover:bg-stone/70 transition-colors"
                     >
                       <span>All Solutions</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                    </Link> */}
                   </motion.div>
                 )}
               </AnimatePresence>
