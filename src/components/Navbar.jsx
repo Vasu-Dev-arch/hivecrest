@@ -91,7 +91,16 @@ export default function Navbar() {
       }`}
     >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-          <div className="flex h-full items-center justify-between gap-6">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="flex h-full items-center justify-between gap-6"
+          >
             {/* Left: Logo + Brand */}
             <a
               href="#"
@@ -196,7 +205,7 @@ export default function Navbar() {
                 <Menu className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
-          </div>
+          </motion.div>
         </div>
 
         {/* Mobile Drawer */}

@@ -27,6 +27,9 @@ import {
   inHouseProducts,
 } from "@/data/siteContent";
 
+const EASE_EXPO = [0.16, 1, 0.3, 1];
+const EASE_LINE = [0.22, 1, 0.36, 1];
+
 const stageTabs = [
   { id: "fleet-management", num: "01", label: "Fleet", mod: "7 Mod" },
   { id: "service-desk", num: "02", label: "Service Desk", mod: "7 Mod" },
@@ -384,8 +387,9 @@ export default function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
   const heroRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -397,7 +401,15 @@ export default function Hero() {
   const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.98]);
   const stageOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
 
-  const autoPaused = isHovered || manualPaused || Boolean(prefersReducedMotion);
+  useEffect(() => {
+    if (prefersReduced) return undefined;
+    const bootTimer = setTimeout(() => setIntroComplete(true), 950);
+    return () => clearTimeout(bootTimer);
+  }, [prefersReduced]);
+
+  const introReady = introComplete || Boolean(prefersReduced);
+  const autoPaused =
+    !introReady || isHovered || manualPaused || Boolean(prefersReduced);
 
   useEffect(() => {
     if (autoPaused) return undefined;
@@ -412,9 +424,9 @@ export default function Hero() {
     companyInfo.about.match(/^[^.!?]+[.!?]/)?.[0]?.trim() || companyInfo.about;
 
   const headlineLines = [
-    "Turning your",
-    "problems into",
-    "remarkable solutions.",
+    "Turning your problems",
+    "into remarkable",
+    "solutions.",
   ];
 
   const totalPartnerProducts = gjGlobalPortfolio.domains.reduce(
@@ -437,93 +449,174 @@ export default function Hero() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Swiss Editorial Statement */}
             <motion.div
-              style={prefersReducedMotion ? undefined : { y: leftY }}
+              style={prefersReduced ? undefined : { y: leftY }}
               className="lg:col-span-6"
             >
+              {/* Beat 1: Eyebrow Hairline & Label */}
               <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#A8761A] flex items-center gap-3">
-                <span
-                  className="h-[2px] w-12 bg-gradient-to-r from-[#D4A642] to-[#12110F] shrink-0"
+                <motion.span
                   aria-hidden="true"
+                  initial={prefersReduced ? false : { scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.55, delay: 0.05, ease: EASE_LINE }
+                  }
+                  className="h-[2px] w-12 bg-gradient-to-r from-[#D4A642] to-[#12110F] origin-left shrink-0"
                 />
-                <span>ENTERPRISE SOFTWARE ENGINEERING</span>
+                <motion.span
+                  initial={prefersReduced ? false : { opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.45, delay: 0.14, ease: EASE_EXPO }
+                  }
+                >
+                  ENTERPRISE SOFTWARE ENGINEERING
+                </motion.span>
               </p>
 
-              {/* Animated Masked Headline */}
+              {/* Beat 2: Masked 3-Line Editorial Headline Curtain */}
               <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.04em] leading-[1.02] text-[#141210]">
                 {headlineLines.map((line, i) => (
-                  <span key={line} className="block overflow-hidden pb-0.5">
+                  <span
+                    key={line}
+                    className="block overflow-hidden pb-[0.06em] -mb-[0.06em]"
+                  >
                     <motion.span
                       className="block"
                       initial={
-                        prefersReducedMotion ? false : { y: "100%", opacity: 0 }
+                        prefersReduced ? false : { y: "110%", opacity: 0.01 }
                       }
                       animate={{ y: "0%", opacity: 1 }}
                       transition={
-                        prefersReducedMotion
+                        prefersReduced
                           ? { duration: 0 }
                           : {
-                              duration: 0.55,
-                              delay: i * 0.08,
-                              ease: [0.16, 1, 0.3, 1],
+                              duration: 0.65,
+                              delay: 0.12 + i * 0.09,
+                              ease: EASE_EXPO,
                             }
                       }
                     >
                       {line}
+                      {i < headlineLines.length - 1 ? " " : ""}
                     </motion.span>
                   </span>
                 ))}
               </h1>
 
-              <p className="mt-6 text-[16px] sm:text-[17px] text-[#57524A] leading-relaxed max-w-lg">
+              {/* Beat 4: 1-Sentence Value Proposition */}
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={
+                  prefersReduced
+                    ? { duration: 0 }
+                    : { duration: 0.55, delay: 0.42, ease: EASE_EXPO }
+                }
+                className="mt-6 text-[16px] sm:text-[17px] text-[#57524A] leading-relaxed max-w-lg"
+              >
                 {firstSentenceAbout}
-              </p>
+              </motion.p>
 
-              {/* Tactile CTA Row */}
+              {/* Beat 4: Tactile CTA Row (entrance on wrapper so hover/tap stay instantaneous) */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <motion.a
-                  href="#works"
-                  whileHover={prefersReducedMotion ? undefined : { y: -1 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                  className="group inline-flex items-center gap-2.5 bg-[#12110F] hover:bg-[#221F1A] text-white h-12 px-6 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.48, delay: 0.52, ease: EASE_EXPO }
+                  }
                 >
-                  <span>Explore Our Platforms</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </motion.a>
+                  <motion.a
+                    href="#works"
+                    whileHover={prefersReduced ? undefined : { y: -1 }}
+                    whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                    transition={{ duration: 0.16, ease: EASE_EXPO }}
+                    className="group inline-flex items-center gap-2.5 bg-[#12110F] hover:bg-[#221F1A] text-white h-12 px-6 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
+                  >
+                    <span>Explore Our Platforms</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </motion.a>
+                </motion.div>
 
-                <motion.a
-                  href="#contact"
-                  whileHover={prefersReducedMotion ? undefined : { y: -1 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                  className="group inline-flex items-center gap-2 h-12 px-5 rounded-md border border-[#E5DFD3] hover:border-[#A8761A] text-[#141210] bg-white/50 hover:bg-[#FBF6EA] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.48, delay: 0.6, ease: EASE_EXPO }
+                  }
                 >
-                  <span>Partner With Us</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#A8761A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </motion.a>
+                  <motion.a
+                    href="#contact"
+                    whileHover={prefersReduced ? undefined : { y: -1 }}
+                    whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                    transition={{ duration: 0.16, ease: EASE_EXPO }}
+                    className="group inline-flex items-center gap-2 h-12 px-5 rounded-md border border-[#E5DFD3] hover:border-[#A8761A] text-[#141210] bg-white/50 hover:bg-[#FBF6EA] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
+                  >
+                    <span>Partner With Us</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[#A8761A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </motion.a>
+                </motion.div>
               </div>
 
-              {/* Clean Official Recognition Strip */}
-              <div className="mt-10 pt-6 border-t border-[#E5DFD3] flex flex-wrap items-center gap-6">
-                {companyInfo.credentials.map((credential, index) => (
-                  <RecognitionBadge
-                    key={credential.label}
-                    label={credential.label}
-                    badgeUrl={credential.badgeUrl}
-                    index={index}
-                  />
-                ))}
+              {/* Beat 4: Self-Drawing Trust Divider & Staggered Recognition Strip */}
+              <div className="mt-10">
+                <motion.div
+                  aria-hidden="true"
+                  initial={prefersReduced ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.6, delay: 0.64, ease: EASE_LINE }
+                  }
+                  className="h-px w-full bg-[#E5DFD3] origin-left mb-5"
+                />
+                <div className="flex flex-wrap items-center gap-6">
+                  {companyInfo.credentials.map((credential, index) => (
+                    <motion.div
+                      key={credential.label}
+                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : {
+                              duration: 0.45,
+                              delay: 0.72 + index * 0.08,
+                              ease: EASE_EXPO,
+                            }
+                      }
+                    >
+                      <RecognitionBadge
+                        label={credential.label}
+                        badgeUrl={credential.badgeUrl}
+                        index={index}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
-            {/* Right Column: Kinetic Warm Obsidian Blueprint Stage */}
+            {/* Right Column: Outer scroll-linked wrapper (NO initial/animate here) */}
             <motion.div
               style={
-                prefersReducedMotion
+                prefersReduced
                   ? undefined
                   : { y: stageY, scale: stageScale, opacity: stageOpacity }
               }
@@ -531,8 +624,51 @@ export default function Hero() {
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
-              <div className="relative bg-[#12110F] text-white rounded-2xl border border-[#D4A642]/20 overflow-hidden shadow-[0_24px_60px_rgba(18,17,15,0.18)] bg-fine-grid">
-                {/* Razor-thin Top Brushed-Gold Progress Bar */}
+              {/* Beat 3: Inner Stage Bezel Landing Curtain */}
+              <motion.div
+                initial={
+                  prefersReduced
+                    ? false
+                    : {
+                        opacity: 0,
+                        y: 24,
+                        scale: 0.975,
+                        clipPath: "inset(6% 0% 0% 0% round 16px)",
+                      }
+                }
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  clipPath: "inset(0% 0% 0% 0% round 16px)",
+                }}
+                transition={
+                  prefersReduced
+                    ? { duration: 0 }
+                    : { duration: 0.72, delay: 0.26, ease: EASE_EXPO }
+                }
+                className="relative bg-[#12110F] text-white rounded-2xl border border-[#D4A642]/20 overflow-hidden shadow-[0_24px_60px_rgba(18,17,15,0.18)] bg-fine-grid"
+              >
+                {/* One-Time Brushed-Gold Rim Glint (plays once on load, never loops) */}
+                {!prefersReduced && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-px overflow-hidden z-20"
+                  >
+                    <motion.div
+                      initial={{ x: "-100%", opacity: 0 }}
+                      animate={{ x: "260%", opacity: [0, 1, 1, 0] }}
+                      transition={{
+                        duration: 0.95,
+                        delay: 0.58,
+                        ease: EASE_LINE,
+                      }}
+                      className="w-1/2 h-full bg-gradient-to-r from-transparent via-[#E2B959]/90 to-transparent"
+                    />
+                  </div>
+                )}
+
+                {/* Razor-thin Top Brushed-Gold Progress Bar (ignites after introComplete) */}
                 <div className="h-[2px] w-full bg-white/10 overflow-hidden">
                   {!autoPaused ? (
                     <motion.div
@@ -543,9 +679,9 @@ export default function Hero() {
                       style={{ transformOrigin: "left" }}
                       className="h-full w-full bg-[#E2B959]"
                     />
-                  ) : (
+                  ) : introReady ? (
                     <div className="h-full w-full bg-[#E2B959]/70" />
-                  )}
+                  ) : null}
                 </div>
 
                 {/* Interactive Top Switcher Bar */}
@@ -557,11 +693,24 @@ export default function Hero() {
                   {stageTabs.map((tab, idx) => {
                     const isActive = idx === activeIdx;
                     return (
-                      <button
+                      <motion.button
                         key={tab.id}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
+                        initial={
+                          prefersReduced ? false : { opacity: 0, y: -6 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={
+                          prefersReduced
+                            ? { duration: 0 }
+                            : {
+                                duration: 0.4,
+                                delay: 0.46 + idx * 0.06,
+                                ease: EASE_EXPO,
+                              }
+                        }
                         onClick={() => {
                           setActiveIdx(idx);
                           setManualPaused(true);
@@ -595,49 +744,54 @@ export default function Hero() {
                             {tab.mod}
                           </span>
                         </div>
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
 
                 {/* Animated Visual Blueprint Body */}
-                <div className="p-6 sm:p-8 min-h-[340px] flex flex-col justify-between">
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.5, delay: 0.55, ease: EASE_EXPO }
+                  }
+                  className="p-6 sm:p-8 min-h-[340px] flex flex-col justify-between"
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeProduct.id}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 8 }
-                      }
+                      initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: -6 }
+                        prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }
                       }
                       transition={
-                        prefersReducedMotion
+                        prefersReduced
                           ? { duration: 0 }
-                          : { duration: 0.25, ease: [0.16, 1, 0.3, 1] }
+                          : { duration: 0.25, ease: EASE_EXPO }
                       }
                     >
                       {activeProduct.id === "fleet-management" && (
                         <FleetBlueprint
-                          prefersReducedMotion={Boolean(prefersReducedMotion)}
+                          prefersReducedMotion={Boolean(prefersReduced)}
                         />
                       )}
                       {activeProduct.id === "service-desk" && (
                         <ServiceDeskBlueprint
-                          prefersReducedMotion={Boolean(prefersReducedMotion)}
+                          prefersReducedMotion={Boolean(prefersReduced)}
                         />
                       )}
                       {activeProduct.id === "hims" && (
                         <HimsBlueprint
-                          prefersReducedMotion={Boolean(prefersReducedMotion)}
+                          prefersReducedMotion={Boolean(prefersReduced)}
                         />
                       )}
                     </motion.div>
                   </AnimatePresence>
-                </div>
+                </motion.div>
 
                 {/* Stage Footer Bar */}
                 <div className="px-6 py-4 bg-[#1A1815] border-t border-white/10 flex items-center justify-between gap-4">
@@ -652,13 +806,22 @@ export default function Hero() {
                     Inspect Full Spec &rarr;
                   </button>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
 
-        {/* Bottom Ticker Rail */}
-        <div className="border-t border-[#E5DFD3] bg-[#F6F3EC]">
+        {/* Beat 5: Bottom Architectural Ticker Rail */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            prefersReduced
+              ? { duration: 0 }
+              : { duration: 0.5, delay: 0.82, ease: EASE_EXPO }
+          }
+          className="border-t border-[#E5DFD3] bg-[#F6F3EC]"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#57524A]">
@@ -692,7 +855,7 @@ export default function Hero() {
               </span>
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
   );
 }
