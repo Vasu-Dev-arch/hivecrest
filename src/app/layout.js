@@ -1,6 +1,7 @@
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { companyInfo } from "@/data/siteContent";
+import MotionProvider from "@/components/MotionProvider";
 
 const spaceGrotesk = Space_Grotesk({
   weight: ["500", "600", "700"],
@@ -35,8 +36,8 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`scroll-smooth ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans bg-white text-[#0E0F12] antialiased selection:bg-amber-100 selection:text-[#0E0F12] overflow-x-hidden">
-        {children}
+      <body className="font-sans bg-[#FDFCFA] text-[#141210] antialiased selection:bg-[#E2B959]/30 selection:text-[#141210] overflow-x-clip">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

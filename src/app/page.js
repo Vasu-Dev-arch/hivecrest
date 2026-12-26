@@ -8,7 +8,7 @@ import ContactFooter from "@/components/ContactFooter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-[#0E0F12]">
+    <div className="min-h-screen bg-[#FDFCFA] text-[#141210]">
       <Navbar />
 
       <main>

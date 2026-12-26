@@ -7,24 +7,33 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0e0f12;
+  --canvas: #fdfcfa;
+  --canvas-alt: #f6f3ec;
+  --border-light: #e5dfd3;
+  --ink: #141210;
+  --ink-secondary: #57524a;
+  --obsidian: #12110f;
+  --obsidian-elevated: #1a1815;
+  --gold-light: #a8761a;
+  --gold-tint: #fbf6ea;
+  --gold-dark: #e2b959;
+  --gold-solid: #d4a642;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--canvas);
+  color: var(--ink);
 }
 
 .bg-fine-grid {
   background-image: linear-gradient(
       to right,
-      rgba(255, 255, 255, 0.04) 1px,
+      rgba(226, 185, 89, 0.045) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.04) 1px,
+      rgba(226, 185, 89, 0.045) 1px,
       transparent 1px
     );
   background-size: 28px 28px;

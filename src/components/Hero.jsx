@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -54,17 +60,17 @@ function RecognitionBadge({ label, badgeUrl, index }) {
         onError={() => setStatus("error")}
         className={
           status === "loaded"
-            ? "h-6 w-auto object-contain shrink-0"
+            ? "h-7 w-auto object-contain mix-blend-multiply shrink-0"
             : "hidden"
         }
       />
       {status !== "loaded" && (
         <FallbackIcon
-          className="h-4 w-4 text-amber-600 shrink-0"
+          className="h-4 w-4 text-[#A8761A] shrink-0"
           aria-hidden="true"
         />
       )}
-      <span className="text-xs font-medium text-zinc-600">{label}</span>
+      <span className="text-xs font-medium text-[#57524A]">{label}</span>
     </div>
   );
 }
@@ -72,37 +78,36 @@ function RecognitionBadge({ label, badgeUrl, index }) {
 function FleetBlueprint({ prefersReducedMotion }) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-300">
         <span>Architecture // Fleet Operations</span>
-        <span className="text-amber-400">07 Core Modules</span>
+        <span className="text-[#E2B959]">07 Core Modules</span>
       </div>
 
       {/* Node Circuit */}
       <div className="relative space-y-3">
-        {/* Top Row: Vehicle & Trip */}
         <div className="grid sm:grid-cols-2 gap-3 relative z-10">
-          <div className="rounded-xl border border-white/10 bg-[#14161A] p-4">
+          <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4">
             <div className="flex items-center justify-between gap-2">
-              <Truck className="h-4 w-4 text-amber-400" aria-hidden="true" />
-              <span className="font-mono text-[10px] text-zinc-400">01</span>
+              <Truck className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
+              <span className="font-mono text-[10px] text-stone-300">01</span>
             </div>
             <p className="mt-2.5 font-display text-sm font-semibold text-white">
               Vehicle &amp; Fleet
             </p>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-stone-300">
               Registration &middot; Availability &middot; Allocation
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#14161A] p-4">
+          <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4">
             <div className="flex items-center justify-between gap-2">
-              <Users className="h-4 w-4 text-amber-400" aria-hidden="true" />
-              <span className="font-mono text-[10px] text-zinc-400">02</span>
+              <Users className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
+              <span className="font-mono text-[10px] text-stone-300">02</span>
             </div>
             <p className="mt-2.5 font-display text-sm font-semibold text-white">
               Trip &amp; Crew
             </p>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-stone-300">
               Contract &amp; Spot Trips &middot; Settlements
             </p>
           </div>
@@ -117,14 +122,14 @@ function FleetBlueprint({ prefersReducedMotion }) {
           >
             <path
               d="M90 0 V14 H270 V28"
-              stroke="rgba(255,255,255,0.14)"
+              stroke="rgba(226,185,89,0.2)"
               strokeWidth="1.25"
               strokeDasharray="4 4"
             />
             {!prefersReducedMotion && (
               <motion.path
                 d="M90 0 V14 H270 V28"
-                stroke="#F59E0B"
+                stroke="#E2B959"
                 strokeWidth="1.5"
                 strokeDasharray="18 240"
                 animate={{ strokeDashoffset: [258, 0] }}
@@ -134,15 +139,14 @@ function FleetBlueprint({ prefersReducedMotion }) {
           </svg>
         </div>
 
-        {/* Bottom Row: OCR Compliance & Maintenance/Analytics */}
         <div className="grid sm:grid-cols-2 gap-3 relative z-10">
-          <div className="rounded-xl border border-amber-400/25 bg-[#14161A] p-4">
+          <div className="rounded-xl border border-[#D4A642]/30 bg-[#1A1815] p-4">
             <div className="flex items-center justify-between gap-2">
               <FileCheck2
-                className="h-4 w-4 text-amber-400"
+                className="h-4 w-4 text-[#E2B959]"
                 aria-hidden="true"
               />
-              <span className="font-mono text-[10px] text-amber-400">OCR</span>
+              <span className="font-mono text-[10px] text-[#E2B959]">OCR</span>
             </div>
             <p className="mt-2.5 font-display text-sm font-semibold text-white">
               OCR Compliance
@@ -151,11 +155,11 @@ function FleetBlueprint({ prefersReducedMotion }) {
               {["RC", "Insurance", "PUC"].map((doc, i) => (
                 <motion.span
                   key={doc}
-                  initial={prefersReducedMotion ? false : { opacity: 0.55 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0.65 }}
                   animate={
                     prefersReducedMotion
                       ? { opacity: 1 }
-                      : { opacity: [0.65, 1, 0.65] }
+                      : { opacity: [0.7, 1, 0.7] }
                   }
                   transition={
                     prefersReducedMotion
@@ -167,7 +171,7 @@ function FleetBlueprint({ prefersReducedMotion }) {
                           ease: "easeInOut",
                         }
                   }
-                  className="inline-flex items-center gap-1 rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300"
+                  className="inline-flex items-center gap-1 rounded border border-[#D4A642]/35 bg-[#D4A642]/10 px-2 py-0.5 font-mono text-[10px] text-[#E2B959]"
                 >
                   <Check className="h-2.5 w-2.5" aria-hidden="true" />
                   {doc}
@@ -176,15 +180,15 @@ function FleetBlueprint({ prefersReducedMotion }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#14161A] p-4">
+          <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4">
             <div className="flex items-center justify-between gap-2">
-              <Wrench className="h-4 w-4 text-amber-400" aria-hidden="true" />
-              <span className="font-mono text-[10px] text-zinc-400">07</span>
+              <Wrench className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
+              <span className="font-mono text-[10px] text-stone-300">07</span>
             </div>
             <p className="mt-2.5 font-display text-sm font-semibold text-white">
               Maintenance &amp; Analytics
             </p>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-stone-300">
               Work Orders &middot; Freight &amp; Utilization
             </p>
           </div>
@@ -208,40 +212,44 @@ function ServiceDeskBlueprint({ prefersReducedMotion }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-300">
         <span>Architecture // Call Intelligence</span>
-        <span className="text-amber-400">07 Core Modules</span>
+        <span className="text-[#E2B959]">07 Core Modules</span>
       </div>
 
-      {/* Live Audio Waveform + MOM Transcription */}
-      <div className="rounded-xl border border-white/10 bg-[#14161A] p-4 space-y-3">
+      <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Headset className="h-4 w-4 text-amber-400" aria-hidden="true" />
+            <Headset className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
             <span className="font-display text-sm font-semibold text-white">
               MOM AI Transcription
             </span>
           </div>
-          <span className="font-mono text-[10px] text-zinc-400 uppercase">
+          <span className="font-mono text-[10px] text-stone-300 uppercase">
             Searchable Text
           </span>
         </div>
 
         {/* 12-Bar Audio Waveform */}
         <div
-          className="h-10 flex items-end gap-1.5 px-3 py-2 rounded-lg bg-[#0E0F12] border border-white/10"
+          className="h-10 flex items-end gap-1.5 px-3 py-2 rounded-lg bg-[#12110F] border border-white/10"
           aria-hidden="true"
         >
           {waveformBars.map((bar, idx) => (
             <motion.span
               key={idx}
-              className="flex-1 rounded-xs bg-amber-400/80"
+              className="flex-1 rounded-xs bg-[#E2B959]/85"
               style={{ height: `${Math.round(bar * 100)}%` }}
               animate={
                 prefersReducedMotion
                   ? undefined
                   : {
-                      scaleY: [bar, Math.min(1, bar + 0.35), Math.max(0.25, bar - 0.2), bar],
+                      scaleY: [
+                        bar,
+                        Math.min(1, bar + 0.35),
+                        Math.max(0.25, bar - 0.2),
+                        bar,
+                      ],
                     }
               }
               transition={
@@ -258,15 +266,14 @@ function ServiceDeskBlueprint({ prefersReducedMotion }) {
           ))}
         </div>
 
-        <p className="font-mono text-[11px] text-zinc-300 leading-relaxed">
+        <p className="font-mono text-[11px] text-stone-300 leading-relaxed">
           &gt; Converts recorded customer calls into structured, searchable
           call transcripts.
         </p>
       </div>
 
-      {/* Tone Classification + ICRE Insights */}
       <div className="grid sm:grid-cols-2 gap-3">
-        <div className="rounded-xl border border-amber-400/25 bg-[#14161A] p-4">
+        <div className="rounded-xl border border-[#D4A642]/30 bg-[#1A1815] p-4">
           <p className="font-display text-sm font-semibold text-white">
             Tone Classification
           </p>
@@ -278,8 +285,8 @@ function ServiceDeskBlueprint({ prefersReducedMotion }) {
                   key={tone}
                   className={`px-2.5 py-1 rounded font-mono text-[10px] border transition-colors ${
                     selected
-                      ? "bg-amber-400/15 border-amber-400/40 text-amber-300"
-                      : "bg-[#0E0F12] border-white/10 text-zinc-400"
+                      ? "bg-[#D4A642]/15 border-[#D4A642]/45 text-[#E2B959]"
+                      : "bg-[#12110F] border-white/10 text-stone-300"
                   }`}
                 >
                   {tone}
@@ -289,11 +296,11 @@ function ServiceDeskBlueprint({ prefersReducedMotion }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#14161A] p-4">
+        <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4">
           <p className="font-display text-sm font-semibold text-white">
             ICRE Performance Insights
           </p>
-          <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+          <p className="mt-1.5 text-xs text-stone-300 leading-relaxed">
             Call Classification &middot; Repeated Call Prevention
           </p>
         </div>
@@ -322,15 +329,14 @@ function HimsBlueprint({ prefersReducedMotion }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-300">
         <span>Architecture // Connected Hospital</span>
-        <span className="text-amber-400">10 Core Modules</span>
+        <span className="text-[#E2B959]">10 Core Modules</span>
       </div>
 
-      {/* Stepped SVG Topology */}
-      <div className="rounded-xl border border-white/10 bg-[#14161A] p-4 sm:p-5 space-y-3">
+      <div className="rounded-xl border border-white/10 bg-[#1A1815] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <Hospital className="h-4 w-4 text-amber-400" aria-hidden="true" />
+          <Hospital className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
           <span className="font-display text-sm font-semibold text-white">
             Integrated Hospital Operations
           </span>
@@ -344,25 +350,25 @@ function HimsBlueprint({ prefersReducedMotion }) {
                 key={node.step}
                 className={`flex items-center justify-between gap-3 rounded-lg border px-3.5 py-2 transition-colors duration-300 ${
                   lit
-                    ? "border-amber-400/40 bg-amber-400/[0.08]"
-                    : "border-white/10 bg-[#0E0F12]"
+                    ? "border-[#D4A642]/45 bg-[#D4A642]/[0.09]"
+                    : "border-white/10 bg-[#12110F]"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <span
                     className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-                      lit ? "bg-amber-400" : "bg-zinc-600"
+                      lit ? "bg-[#E2B959]" : "bg-stone-600"
                     }`}
                     aria-hidden="true"
                   />
-                  <span className="font-mono text-[10px] text-zinc-400">
+                  <span className="font-mono text-[10px] text-stone-300">
                     {node.step}
                   </span>
                   <span className="text-xs font-medium text-white">
                     {node.title}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-zinc-400 hidden sm:inline">
+                <span className="font-mono text-[10px] text-stone-300 hidden sm:inline">
                   {node.sub}
                 </span>
               </div>
@@ -378,7 +384,18 @@ export default function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
+  const heroRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const leftY = useTransform(scrollYProgress, [0, 1], [0, -14]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.98]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
 
   const autoPaused = isHovered || manualPaused || Boolean(prefersReducedMotion);
 
@@ -412,22 +429,27 @@ export default function Hero() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <section className="bg-white border-b border-zinc-200">
+    <section
+      ref={heroRef}
+      className="relative bg-[#FDFCFA] border-b border-[#E5DFD3] overflow-x-clip"
+    >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Swiss Editorial Statement */}
-            <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-700 flex items-center gap-2.5">
+            <motion.div
+              style={prefersReducedMotion ? undefined : { y: leftY }}
+              className="lg:col-span-6"
+            >
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#A8761A] flex items-center gap-3">
                 <span
-                  className="w-5 h-[1.5px] bg-amber-600 shrink-0"
+                  className="h-[2px] w-12 bg-gradient-to-r from-[#D4A642] to-[#12110F] shrink-0"
                   aria-hidden="true"
                 />
                 <span>ENTERPRISE SOFTWARE ENGINEERING</span>
               </p>
 
               {/* Animated Masked Headline */}
-              <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.04em] leading-[1.02] text-[#0E0F12]">
+              <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.04em] leading-[1.02] text-[#141210]">
                 {headlineLines.map((line, i) => (
                   <span key={line} className="block overflow-hidden pb-0.5">
                     <motion.span
@@ -452,37 +474,41 @@ export default function Hero() {
                 ))}
               </h1>
 
-              <p className="mt-6 text-[16px] sm:text-[17px] text-zinc-600 leading-relaxed max-w-lg">
+              <p className="mt-6 text-[16px] sm:text-[17px] text-[#57524A] leading-relaxed max-w-lg">
                 {firstSentenceAbout}
               </p>
 
               {/* Tactile CTA Row */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
+                <motion.a
                   href="#works"
-                  className="group inline-flex items-center gap-2.5 bg-[#0E0F12] hover:bg-zinc-800 text-white h-12 px-6 rounded-md text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] focus-visible:ring-offset-2"
+                  whileHover={prefersReducedMotion ? undefined : { y: -1 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+                  className="group inline-flex items-center gap-2.5 bg-[#12110F] hover:bg-[#221F1A] text-white h-12 px-6 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
                 >
                   <span>Explore Our Platforms</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
                   href="#contact"
-                  className="group inline-flex items-center gap-2 h-12 px-5 rounded-md border border-zinc-300 hover:border-[#0E0F12] text-[#0E0F12] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] focus-visible:ring-offset-2"
+                  whileHover={prefersReducedMotion ? undefined : { y: -1 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+                  className="group inline-flex items-center gap-2 h-12 px-5 rounded-md border border-[#E5DFD3] hover:border-[#A8761A] text-[#141210] bg-white/50 hover:bg-[#FBF6EA] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
                 >
                   <span>Partner With Us</span>
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 text-[#A8761A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
-                </a>
+                </motion.a>
               </div>
 
               {/* Clean Official Recognition Strip */}
-              <div className="mt-10 pt-6 border-t border-zinc-200 flex flex-wrap items-center gap-6">
+              <div className="mt-10 pt-6 border-t border-[#E5DFD3] flex flex-wrap items-center gap-6">
                 {companyInfo.credentials.map((credential, index) => (
                   <RecognitionBadge
                     key={credential.label}
@@ -492,16 +518,21 @@ export default function Hero() {
                   />
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            {/* Right Column: Kinetic Interactive Obsidian Blueprint Stage */}
-            <div
+            {/* Right Column: Kinetic Warm Obsidian Blueprint Stage */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: stageY, scale: stageScale, opacity: stageOpacity }
+              }
               className="lg:col-span-6"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
-              <div className="relative bg-[#0E0F12] text-white rounded-2xl border border-zinc-800 overflow-hidden shadow-[0_24px_60px_rgba(14,15,18,0.16)] bg-fine-grid">
-                {/* Razor-thin Top Progress Bar */}
+              <div className="relative bg-[#12110F] text-white rounded-2xl border border-[#D4A642]/20 overflow-hidden shadow-[0_24px_60px_rgba(18,17,15,0.18)] bg-fine-grid">
+                {/* Razor-thin Top Brushed-Gold Progress Bar */}
                 <div className="h-[2px] w-full bg-white/10 overflow-hidden">
                   {!autoPaused ? (
                     <motion.div
@@ -510,10 +541,10 @@ export default function Hero() {
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 6.5, ease: "linear" }}
                       style={{ transformOrigin: "left" }}
-                      className="h-full w-full bg-amber-400"
+                      className="h-full w-full bg-[#E2B959]"
                     />
                   ) : (
-                    <div className="h-full w-full bg-amber-400/70" />
+                    <div className="h-full w-full bg-[#E2B959]/70" />
                   )}
                 </div>
 
@@ -521,7 +552,7 @@ export default function Hero() {
                 <div
                   role="tablist"
                   aria-label="Preview flagship systems"
-                  className="grid grid-cols-3 border-b border-white/10 bg-[#14161A]"
+                  className="grid grid-cols-3 border-b border-white/10 bg-[#1A1815]"
                 >
                   {stageTabs.map((tab, idx) => {
                     const isActive = idx === activeIdx;
@@ -535,10 +566,10 @@ export default function Hero() {
                           setActiveIdx(idx);
                           setManualPaused(true);
                         }}
-                        className={`relative px-3 sm:px-4 py-3.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400 ${
+                        className={`relative px-3 sm:px-4 py-3.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E2B959] ${
                           isActive
                             ? "text-white"
-                            : "text-zinc-400 hover:text-zinc-200"
+                            : "text-stone-300 hover:text-white"
                         }`}
                       >
                         {isActive && (
@@ -549,18 +580,18 @@ export default function Hero() {
                               stiffness: 380,
                               damping: 32,
                             }}
-                            className="absolute inset-0 bg-white/[0.07] border-b-2 border-b-amber-400 pointer-events-none"
+                            className="absolute inset-0 bg-[#D4A642]/[0.08] border-b-2 border-b-[#E2B959] pointer-events-none"
                             aria-hidden="true"
                           />
                         )}
                         <div className="relative z-10 flex items-center justify-between gap-2">
                           <span className="text-xs font-medium truncate">
-                            <span className="font-mono text-amber-400 mr-1.5">
+                            <span className="font-mono text-[#E2B959] mr-1.5">
                               {tab.num}
                             </span>
                             {tab.label}
                           </span>
-                          <span className="hidden sm:inline font-mono text-[10px] text-zinc-400 shrink-0">
+                          <span className="hidden sm:inline font-mono text-[10px] text-stone-300 shrink-0">
                             {tab.mod}
                           </span>
                         </div>
@@ -609,39 +640,39 @@ export default function Hero() {
                 </div>
 
                 {/* Stage Footer Bar */}
-                <div className="px-6 py-4 bg-[#14161A] border-t border-white/10 flex items-center justify-between gap-4">
-                  <p className="text-xs text-zinc-300 truncate">
+                <div className="px-6 py-4 bg-[#1A1815] border-t border-white/10 flex items-center justify-between gap-4">
+                  <p className="text-xs text-stone-300 truncate">
                     {activeProduct.tagline}
                   </p>
                   <button
                     type="button"
                     onClick={() => openInspectorDrawer(activeProduct.id)}
-                    className="font-mono text-[11px] uppercase tracking-wider text-amber-400 hover:text-amber-300 whitespace-nowrap transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm"
+                    className="font-mono text-[11px] uppercase tracking-wider text-[#E2B959] hover:text-[#F0CF7B] whitespace-nowrap transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B959] rounded-sm"
                   >
                     Inspect Full Spec &rarr;
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Bottom Ticker Rail */}
-        <div className="border-t border-zinc-200 bg-[#F5F6F8]">
+        <div className="border-t border-[#E5DFD3] bg-[#F6F3EC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#57524A]">
                 In-House Suite
               </span>
-              {inHouseProducts.map((product, idx) => (
+              {inHouseProducts.map((product) => (
                 <span key={product.id} className="inline-flex items-center gap-3">
-                  <span className="text-zinc-300" aria-hidden="true">
+                  <span className="text-[#C99B3B]" aria-hidden="true">
                     &middot;
                   </span>
                   <button
                     type="button"
                     onClick={() => openInspectorDrawer(product.id)}
-                    className="font-medium text-zinc-700 hover:text-[#0E0F12] transition-colors cursor-pointer"
+                    className="font-medium text-[#141210] hover:text-[#A8761A] transition-colors cursor-pointer"
                   >
                     {product.id === "service-desk"
                       ? "Service Desk AI"
@@ -653,7 +684,7 @@ export default function Hero() {
 
             <a
               href="#collaboration"
-              className="font-mono text-[11px] text-amber-700 hover:text-amber-900 transition-colors inline-flex items-center gap-1.5"
+              className="font-mono text-[11px] text-[#A8761A] hover:text-[#141210] transition-colors inline-flex items-center gap-1.5"
             >
               <span>
                 GJ Global Collaboration &middot; {totalPartnerProducts} Products
@@ -663,6 +694,5 @@ export default function Hero() {
           </div>
         </div>
       </section>
-    </MotionConfig>
   );
 }

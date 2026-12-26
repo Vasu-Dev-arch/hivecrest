@@ -1,11 +1,52 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { Award, Building2, ChevronDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Award, Building2 } from "lucide-react";
 import { companyInfo, visionMission } from "@/data/siteContent";
+import {
+  MaskHeading,
+  RevealItem,
+  ScrollCurtainBand,
+  StaggerChild,
+  StaggerGroup,
+  VIEWPORT,
+} from "@/components/MotionPrimitives";
 
-function CredentialCard({ label, badgeUrl, index }) {
+const trimmedMissionPillars = [
+  {
+    number: "01",
+    title: "Transformative Products",
+    description:
+      "Redefining how modern businesses operate, innovate, and scale.",
+  },
+  {
+    number: "02",
+    title: "Accessible Intelligence",
+    description:
+      "Bringing practical, intelligent technologies to organisations of every size.",
+  },
+  {
+    number: "03",
+    title: "Continuous Innovation",
+    description:
+      "Driving forward-thinking solutions through research and engineering excellence.",
+  },
+  {
+    number: "04",
+    title: "Lasting Customer Value",
+    description:
+      "Delivering scalable, reliable, and future-ready enterprise platforms.",
+  },
+  {
+    number: "05",
+    title: "Global Tech Ecosystem",
+    description:
+      "Building competitive technology that creates lasting economic and societal impact.",
+  },
+];
+
+function CredentialRow({ label, badgeUrl, index }) {
   const [status, setStatus] = useState("loading");
   const imgRef = useRef(null);
   const FallbackIcon = index === 0 ? Award : Building2;
@@ -21,8 +62,8 @@ function CredentialCard({ label, badgeUrl, index }) {
   }, []);
 
   return (
-    <div className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-[#14161A] p-3.5">
-      <div className="h-9 w-24 rounded-md bg-white px-2.5 py-1 flex items-center justify-center shrink-0">
+    <div className="bg-[#1A1815] border border-white/10 rounded-xl p-3 flex items-center gap-3.5">
+      <div className="w-20 h-9 bg-white rounded-md px-2 py-1 flex items-center justify-center shrink-0">
         <img
           ref={imgRef}
           src={badgeUrl}
@@ -37,12 +78,12 @@ function CredentialCard({ label, badgeUrl, index }) {
         />
         {status !== "loaded" && (
           <FallbackIcon
-            className="h-4 w-4 text-amber-600"
+            className="h-4 w-4 text-[#A8761A]"
             aria-hidden="true"
           />
         )}
       </div>
-      <span className="text-xs sm:text-sm font-medium text-zinc-200 leading-snug">
+      <span className="text-xs sm:text-sm font-medium text-stone-200 leading-snug">
         {label}
       </span>
     </div>
@@ -50,210 +91,106 @@ function CredentialCard({ label, badgeUrl, index }) {
 }
 
 export default function AboutVision() {
-  const [overviewOpen, setOverviewOpen] = useState(false);
-  const [activePillarIdx, setActivePillarIdx] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
-  const activePillar =
-    visionMission.mission[activePillarIdx] || visionMission.mission[0];
-
   return (
-    <MotionConfig reducedMotion="user">
-      {/* Part A: Editorial Obsidian Vision Band */}
-      <section
-        id="about"
-        className="scroll-mt-16 bg-[#0E0F12] text-white py-20 lg:py-24"
-      >
+    <section
+      id="about"
+      className="scroll-mt-[72px] relative bg-[#F6F3EC] overflow-x-clip"
+    >
+      <ScrollCurtainBand className="bg-[#12110F] text-stone-100 py-20 lg:py-28 border-y border-[#D4A642]/20">
         <div
           id="vision"
-          className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center"
+          className="scroll-mt-[72px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start"
         >
-          {/* Left: Vision Statement */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
-            }
-            className="lg:col-span-8"
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-400">
-              03 / Our Vision
-            </p>
-            <h2 className="mt-4 font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.15] text-white">
-              {visionMission.vision}
-            </h2>
-          </motion.div>
+          {/* Left Column: Vision & Official Recognition */}
+          <div className="lg:col-span-5">
+            <RevealItem>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E2B959]">
+                03 / VISION &amp; MISSION
+              </p>
+            </RevealItem>
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={VIEWPORT}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="mt-3 h-[2px] w-16 origin-left bg-gradient-to-r from-[#E2B959] to-transparent"
+            />
 
-          {/* Right: Credentials + Collapsible Company Overview */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.3, delay: 0.06, ease: [0.16, 1, 0.3, 1] }
-            }
-            className="lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-8 space-y-4"
-          >
-            <div className="space-y-3">
+            <RevealItem delay={0.08}>
+              <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-400">
+                OUR VISION
+              </p>
+            </RevealItem>
+            <MaskHeading delay={0.1} className="mt-3">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold tracking-[-0.025em] leading-[1.2] text-white">
+                {visionMission.vision}
+              </h2>
+            </MaskHeading>
+
+            {/* Recognition Strip */}
+            <StaggerGroup
+              stagger={0.08}
+              delayChildren={0.12}
+              className="mt-8 pt-6 border-t border-white/10 space-y-3"
+            >
               {companyInfo.credentials.map((credential, index) => (
-                <CredentialCard
-                  key={credential.label}
-                  label={credential.label}
-                  badgeUrl={credential.badgeUrl}
-                  index={index}
-                />
+                <StaggerChild key={credential.label} y={14}>
+                  <CredentialRow
+                    label={credential.label}
+                    badgeUrl={credential.badgeUrl}
+                    index={index}
+                  />
+                </StaggerChild>
               ))}
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                aria-expanded={overviewOpen}
-                aria-controls="company-overview-panel"
-                onClick={() => setOverviewOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-amber-400 hover:text-amber-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm"
-              >
-                <span>Company Overview</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    overviewOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <AnimatePresence initial={false}>
-                {overviewOpen && (
-                  <motion.div
-                    id="company-overview-panel"
-                    initial={
-                      prefersReducedMotion
-                        ? false
-                        : { opacity: 0, height: 0 }
-                    }
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, height: 0 }
-                    }
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
-                    }
-                    className="overflow-hidden"
-                  >
-                    <p className="pt-3 text-sm leading-relaxed text-zinc-300">
-                      {companyInfo.about}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Part B: Interactive 5-Pillar Mission Stepper */}
-      <section className="bg-white py-16 lg:py-20 border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700">
-              Our Mission &middot; Five Pillars
-            </p>
-            <p className="font-mono text-[11px] text-zinc-500">
-              Select a pillar to inspect
-            </p>
+            </StaggerGroup>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Mission pillars"
-            className="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-2"
-          >
-            {visionMission.mission.map((pillar, idx) => {
-              const isSelected = activePillarIdx === idx;
-              return (
-                <button
+          {/* Right Column: All 5 Mission Pillars Visible Directly */}
+          <div className="lg:col-span-7">
+            <RevealItem>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone-400 mb-4">
+                OUR MISSION &mdash; FIVE PILLARS
+              </p>
+            </RevealItem>
+
+            <StaggerGroup
+              as="ol"
+              stagger={0.08}
+              delayChildren={0.06}
+              className="divide-y divide-white/10 border-y border-white/10"
+            >
+              {trimmedMissionPillars.map((pillar) => (
+                <StaggerChild
                   key={pillar.number}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActivePillarIdx(idx)}
-                  className={`relative rounded-lg border p-4 text-left transition-colors cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] ${
-                    isSelected
-                      ? "bg-[#F5F6F8] border-zinc-300 text-[#0E0F12]"
-                      : "bg-white border-zinc-200 text-zinc-600 hover:bg-[#F5F6F8]/60 hover:text-[#0E0F12]"
-                  }`}
+                  as="li"
+                  x={-12}
+                  y={0}
+                  className="py-5 flex items-start gap-5"
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="mission-indicator"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-x-0 top-0 h-[2px] bg-amber-600 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span
-                    className={`font-mono text-xs tabular-nums ${
-                      isSelected ? "text-amber-700 font-medium" : "text-zinc-400"
-                    }`}
-                  >
+                  <span className="font-mono text-xs text-[#E2B959] tabular-nums pt-0.5 shrink-0">
                     {pillar.number}
                   </span>
-                  <p className="mt-2 font-display text-sm font-semibold leading-snug">
-                    {pillar.title}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Single Crisp Display Stage */}
-          <div className="mt-6 bg-[#F5F6F8] border border-zinc-200 rounded-xl p-6 sm:p-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePillar.number}
-                role="tabpanel"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={
-                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
-                }
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : { duration: 0.2, ease: [0.16, 1, 0.3, 1] }
-                }
-                className="flex flex-col md:flex-row md:items-center justify-between gap-4"
-              >
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700">
-                    Pillar {activePillar.number} &middot; {activePillar.title}
-                  </p>
-                  <p className="mt-2 font-display text-lg sm:text-2xl font-semibold tracking-tight text-[#0E0F12] max-w-3xl">
-                    {activePillar.description}
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-zinc-500 tabular-nums shrink-0">
-                  {activePillar.number} / 05
-                </span>
-              </motion.div>
-            </AnimatePresence>
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-semibold text-white leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-stone-300 leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </StaggerChild>
+              ))}
+            </StaggerGroup>
           </div>
         </div>
-      </section>
-    </MotionConfig>
+      </ScrollCurtainBand>
+    </section>
   );
 }

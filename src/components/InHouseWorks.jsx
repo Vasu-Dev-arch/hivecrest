@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +12,12 @@ import {
   X,
 } from "lucide-react";
 import { inHouseProducts } from "@/data/siteContent";
+import {
+  MaskHeading,
+  RevealItem,
+  SectionBridge,
+  VIEWPORT,
+} from "@/components/MotionPrimitives";
 
 const platformIcons = {
   Truck,
@@ -23,6 +29,12 @@ const shortTabNames = {
   "fleet-management": "Fleet Management",
   "service-desk": "Service Desk",
   hims: "HIMS",
+};
+
+const moduleSlideVariants = {
+  enter: (dir) => ({ opacity: 0, x: dir * 18 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir) => ({ opacity: 0, x: dir * -14 }),
 };
 
 function matchPlatformId(text) {
@@ -38,6 +50,8 @@ function matchPlatformId(text) {
 export default function InHouseWorks() {
   const [activeId, setActiveId] = useState(inHouseProducts[0].id);
   const [moduleIdx, setModuleIdx] = useState(0);
+  const [moduleDir, setModuleDir] = useState(1);
+  const [summaryExpanded, setSummaryExpanded] = useState(false);
   const [drawerProductId, setDrawerProductId] = useState(null);
   const [drawerTab, setDrawerTab] = useState("modules");
   const prefersReducedMotion = useReducedMotion();
@@ -49,14 +63,17 @@ export default function InHouseWorks() {
 
   const handleSelectPlatform = (id) => {
     setActiveId(id);
+    setModuleDir(1);
     setModuleIdx(0);
+    setSummaryExpanded(false);
   };
 
-  const openDrawer = (id) => {
+  const openDrawer = (id, tab = "modules") => {
     setActiveId(id);
+    setModuleDir(1);
     setModuleIdx(0);
     setDrawerProductId(id);
-    setDrawerTab("modules");
+    setDrawerTab(tab);
   };
 
   const closeDrawer = () => {
@@ -110,86 +127,96 @@ export default function InHouseWorks() {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <section
         id="works"
-        className="scroll-mt-16 bg-white py-20 lg:py-28 border-b border-zinc-200"
+        className="scroll-mt-[72px] relative bg-[#FDFCFA] py-20 lg:py-28 border-b border-[#E5DFD3] overflow-x-clip"
       >
+        <SectionBridge />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
-            }
-            className="max-w-2xl"
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700">
-              01 / In-House Flagship Platforms
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-[#0E0F12] leading-[1.06]">
-              Built in-house for mission-critical scale.
-            </h2>
-          </motion.div>
+          <div className="max-w-2xl">
+            <RevealItem>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8761A]">
+                01 / In-House Flagship Platforms
+              </p>
+            </RevealItem>
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={VIEWPORT}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="mt-3 h-[2px] w-16 origin-left bg-gradient-to-r from-[#E2B959] via-[#A8761A] to-[#12110F]"
+            />
+            <MaskHeading delay={0.05} className="mt-4">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-[#141210] leading-[1.06]">
+                Built in-house for mission-critical scale.
+              </h2>
+            </MaskHeading>
+          </div>
 
           {/* Animated 3-Tab Selector Bar */}
-          <div
-            role="tablist"
-            aria-label="Select in-house platform"
-            className="mt-8 inline-flex flex-wrap p-1 bg-[#F5F6F8] border border-zinc-200 rounded-lg gap-1"
-          >
-            {inHouseProducts.map((product) => {
-              const isSelected = product.id === activeProduct.id;
-              const Icon = platformIcons[product.iconName] || Truck;
-              return (
-                <button
-                  key={product.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleSelectPlatform(product.id)}
-                  className={`relative px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] ${
-                    isSelected
-                      ? "text-white"
-                      : "text-zinc-600 hover:text-[#0E0F12]"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="works-active-tab"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 rounded-md bg-[#0E0F12] pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <Icon
-                    className={`relative z-10 h-4 w-4 ${
-                      isSelected ? "text-amber-400" : "text-zinc-500"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span className="relative z-10">
-                    {shortTabNames[product.id] || product.shortName}
-                  </span>
-                  <span
-                    className={`relative z-10 font-mono text-[11px] tabular-nums ${
-                      isSelected ? "text-zinc-300" : "text-zinc-400"
+          <RevealItem delay={0.12}>
+            <div
+              role="tablist"
+              aria-label="Select in-house platform"
+              className="mt-8 inline-flex flex-wrap p-1 bg-[#F6F3EC] border border-[#E5DFD3] rounded-lg gap-1"
+            >
+              {inHouseProducts.map((product) => {
+                const isSelected = product.id === activeProduct.id;
+                const Icon = platformIcons[product.iconName] || Truck;
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectPlatform(product.id)}
+                    className={`relative px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] ${
+                      isSelected
+                        ? "text-white"
+                        : "text-[#57524A] hover:text-[#141210]"
                     }`}
                   >
-                    ({product.moduleCount} Modules)
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    {isSelected && (
+                      <motion.span
+                        layoutId="works-active-tab"
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-md bg-[#12110F] pointer-events-none"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon
+                      className={`relative z-10 h-4 w-4 ${
+                        isSelected ? "text-[#E2B959]" : "text-[#6B655B]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10">
+                      {shortTabNames[product.id] || product.shortName}
+                    </span>
+                    <span
+                      className={`relative z-10 font-mono text-[11px] tabular-nums ${
+                        isSelected ? "text-stone-300" : "text-[#7A746A]"
+                      }`}
+                    >
+                      ({product.moduleCount} Modules)
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </RevealItem>
 
           {/* Interactive Compact Split */}
           <AnimatePresence mode="wait">
@@ -209,31 +236,43 @@ export default function InHouseWorks() {
             >
               {/* Left Column: Platform Summary & Actions */}
               <div className="lg:col-span-5">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#0E0F12] tracking-tight">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#141210] tracking-tight">
                   {activeProduct.name}
                 </h3>
 
-                <p className="mt-2 text-base font-medium text-amber-700">
+                <p className="mt-2 text-base font-medium text-[#A8761A]">
                   {activeProduct.tagline}
                 </p>
 
-                <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+                <p
+                  className={`mt-4 text-sm sm:text-[15px] leading-relaxed text-[#57524A] ${
+                    summaryExpanded ? "" : "line-clamp-3"
+                  }`}
+                >
                   {activeProduct.summary}
                 </p>
+
+                <button
+                  type="button"
+                  onClick={() => setSummaryExpanded((prev) => !prev)}
+                  className="text-xs font-mono uppercase tracking-wider text-[#A8761A] hover:text-[#7D5710] mt-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] rounded-sm"
+                >
+                  {summaryExpanded ? "Show less" : "Read more"}
+                </button>
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => openDrawer(activeProduct.id)}
-                    className="bg-[#0E0F12] hover:bg-zinc-800 text-white h-11 px-5 rounded-md text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] focus-visible:ring-offset-2"
+                    className="bg-[#12110F] hover:bg-[#221F1A] text-white h-11 px-5 rounded-md text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
                   >
                     <span>Open Full Spec &amp; Business Value</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#E2B959]" aria-hidden="true" />
                   </button>
 
                   <a
                     href="#contact"
-                    className="border border-zinc-300 hover:border-[#0E0F12] text-[#0E0F12] h-11 px-5 rounded-md text-sm font-medium inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] focus-visible:ring-offset-2"
+                    className="border border-[#D8D0C1] hover:border-[#12110F] text-[#141210] bg-[#FDFCFA] h-11 px-5 rounded-md text-sm font-medium inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
                   >
                     Request Demo
                   </a>
@@ -242,7 +281,7 @@ export default function InHouseWorks() {
 
               {/* Right Column: Interactive Module Matrix + Live Reader */}
               <div className="lg:col-span-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B655B]">
                   Click Any Module to Inspect
                 </p>
 
@@ -260,16 +299,19 @@ export default function InHouseWorks() {
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
-                        onClick={() => setModuleIdx(idx)}
-                        className={`px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] ${
+                        onClick={() => {
+                          setModuleDir(idx >= moduleIdx ? 1 : -1);
+                          setModuleIdx(idx);
+                        }}
+                        className={`px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] ${
                           isSelected
-                            ? "bg-[#0E0F12] text-white"
-                            : "bg-[#F5F6F8] text-zinc-700 hover:bg-zinc-200/80"
+                            ? "bg-[#12110F] text-white"
+                            : "bg-[#F6F3EC] text-[#4A463F] border border-[#E5DFD3] hover:bg-[#FBF6EA] hover:border-[#D4A642]/50"
                         }`}
                       >
                         <span
                           className={`font-mono text-[11px] tabular-nums ${
-                            isSelected ? "text-amber-400" : "text-amber-700"
+                            isSelected ? "text-[#E2B959]" : "text-[#A8761A]"
                           }`}
                         >
                           {String(idx + 1).padStart(2, "0")}
@@ -281,75 +323,94 @@ export default function InHouseWorks() {
                 </div>
 
                 {/* Single Focused Module Reader Card */}
-                <div className="mt-5 bg-[#F5F6F8] border border-zinc-200 rounded-xl p-6 min-h-[155px] flex flex-col justify-between">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${activeProduct.id}-${moduleIdx}`}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 4 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: -4 }
-                      }
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
-                      }
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-amber-700 tabular-nums">
-                            Module {String(moduleIdx + 1).padStart(2, "0")} /{" "}
-                            {String(activeProduct.moduleCount).padStart(2, "0")}
-                          </span>
-                          <h4 className="mt-1 font-display text-lg font-bold text-[#0E0F12]">
+                <div className="mt-5 bg-[#F6F3EC] border border-[#E5DFD3] rounded-xl p-6 min-h-[155px] flex flex-col justify-between">
+                  <div>
+                    {/* Top Metadata Bar */}
+                    <div className="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-[#E5DFD3]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#A8761A] font-medium tabular-nums">
+                        MODULE {String(moduleIdx + 1).padStart(2, "0")} /{" "}
+                        {String(activeProduct.moduleCount).padStart(2, "0")}
+                      </span>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          aria-label="Previous module"
+                          onClick={() => {
+                            setModuleDir(-1);
+                            setModuleIdx(
+                              (prev) =>
+                                (prev - 1 + activeProduct.modules.length) %
+                                activeProduct.modules.length
+                            );
+                          }}
+                          className="h-8 w-8 rounded-md bg-[#FDFCFA] border border-[#D8D0C1] hover:border-[#12110F] text-[#4A463F] flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next module"
+                          onClick={() => {
+                            setModuleDir(1);
+                            setModuleIdx(
+                              (prev) =>
+                                (prev + 1) % activeProduct.modules.length
+                            );
+                          }}
+                          className="h-8 w-8 rounded-md bg-[#FDFCFA] border border-[#D8D0C1] hover:border-[#12110F] text-[#4A463F] flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <ArrowRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="overflow-x-hidden">
+                      <AnimatePresence mode="wait" custom={moduleDir}>
+                        <motion.div
+                          key={`${activeProduct.id}-${moduleIdx}`}
+                          custom={moduleDir}
+                          variants={moduleSlideVariants}
+                          initial={prefersReducedMotion ? false : "enter"}
+                          animate="center"
+                          exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+                          }
+                        >
+                          <h4 className="font-display text-lg font-bold text-[#141210]">
                             {activeModule.title}
                           </h4>
-                        </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            aria-label="Previous module"
-                            onClick={() =>
-                              setModuleIdx(
-                                (prev) =>
-                                  (prev - 1 + activeProduct.modules.length) %
-                                  activeProduct.modules.length
-                              )
-                            }
-                            className="h-8 w-8 rounded-md bg-white border border-zinc-200 hover:border-[#0E0F12] text-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
-                          >
-                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Next module"
-                            onClick={() =>
-                              setModuleIdx(
-                                (prev) =>
-                                  (prev + 1) % activeProduct.modules.length
-                              )
-                            }
-                            className="h-8 w-8 rounded-md bg-white border border-zinc-200 hover:border-[#0E0F12] text-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
-                          >
-                            <ArrowRight
-                              className="h-3.5 w-3.5"
-                              aria-hidden="true"
-                            />
-                          </button>
-                        </div>
-                      </div>
+                          <p className="mt-2.5 text-sm text-[#57524A] leading-relaxed">
+                            {activeModule.description}
+                          </p>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
 
-                      <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
-                        {activeModule.description}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
+                  {/* Bottom Shortcut to Business Value Tab */}
+                  <div className="mt-5 pt-3 border-t border-[#E5DFD3]">
+                    <button
+                      type="button"
+                      onClick={() => openDrawer(activeProduct.id, "value")}
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#4A463F] hover:text-[#A8761A] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] rounded-sm"
+                    >
+                      <span>See Business Value &amp; Full Architecture</span>
+                      <span
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      >
+                        &rarr;
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -370,7 +431,7 @@ export default function InHouseWorks() {
                 prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }
               }
               onClick={closeDrawer}
-              className="fixed inset-0 bg-[#0E0F12]/45"
+              className="fixed inset-0 bg-[#12110F]/55"
               aria-hidden="true"
             />
 
@@ -385,12 +446,12 @@ export default function InHouseWorks() {
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
+                  : { type: "spring", stiffness: 340, damping: 34 }
               }
-              className="relative z-10 w-full max-w-2xl bg-white shadow-2xl border-l border-zinc-200 flex flex-col h-full"
+              className="relative z-10 w-full max-w-2xl bg-[#FDFCFA] shadow-2xl border-l border-[#E5DFD3] flex flex-col h-full"
             >
               {/* Sticky Header */}
-              <div className="shrink-0 px-6 sm:px-8 pt-6 pb-5 border-b border-zinc-200 bg-white">
+              <div className="shrink-0 px-6 sm:px-8 pt-6 pb-5 border-b border-[#E5DFD3] bg-[#FDFCFA]">
                 <div className="flex items-start justify-between gap-4">
                   {/* Platform Switcher Tabs */}
                   <div className="flex flex-wrap gap-1.5">
@@ -409,13 +470,13 @@ export default function InHouseWorks() {
                           }}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                             isCurrent
-                              ? "bg-[#0E0F12] text-white"
-                              : "bg-[#F5F6F8] text-zinc-600 hover:bg-zinc-200/80 hover:text-[#0E0F12]"
+                              ? "bg-[#12110F] text-white"
+                              : "bg-[#F6F3EC] text-[#57524A] border border-[#E5DFD3] hover:bg-[#EAE4D8] hover:text-[#141210]"
                           }`}
                         >
                           <Icon
                             className={`h-3.5 w-3.5 ${
-                              isCurrent ? "text-amber-400" : "text-zinc-500"
+                              isCurrent ? "text-[#E2B959]" : "text-[#6B655B]"
                             }`}
                             aria-hidden="true"
                           />
@@ -431,7 +492,7 @@ export default function InHouseWorks() {
                     type="button"
                     onClick={closeDrawer}
                     aria-label="Close specification drawer"
-                    className="h-9 w-9 rounded-md bg-[#F5F6F8] hover:bg-zinc-200/80 text-zinc-700 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+                    className="h-9 w-9 rounded-md bg-[#F6F3EC] border border-[#E5DFD3] hover:bg-[#EAE4D8] text-[#4A463F] flex items-center justify-center shrink-0 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -439,18 +500,18 @@ export default function InHouseWorks() {
 
                 <h3
                   id="drawer-platform-title"
-                  className="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0E0F12]"
+                  className="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141210]"
                 >
                   {drawerProduct.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-amber-700">
+                <p className="mt-1 text-sm font-medium text-[#A8761A]">
                   {drawerProduct.tagline}
                 </p>
               </div>
 
               {/* Scrollable Body */}
               <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-6">
-                <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#57524A]">
                   {drawerProduct.summary}
                 </p>
 
@@ -458,7 +519,7 @@ export default function InHouseWorks() {
                 <div
                   role="tablist"
                   aria-label="Specification view"
-                  className="inline-flex p-1 rounded-lg bg-[#F5F6F8] border border-zinc-200 gap-1"
+                  className="inline-flex p-1 rounded-lg bg-[#F6F3EC] border border-[#E5DFD3] gap-1"
                 >
                   <button
                     type="button"
@@ -467,8 +528,8 @@ export default function InHouseWorks() {
                     onClick={() => setDrawerTab("modules")}
                     className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       drawerTab === "modules"
-                        ? "bg-white text-[#0E0F12] shadow-xs"
-                        : "text-zinc-600 hover:text-[#0E0F12]"
+                        ? "bg-[#FDFCFA] text-[#141210] shadow-xs border border-[#E5DFD3]"
+                        : "text-[#57524A] hover:text-[#141210]"
                     }`}
                   >
                     Modules ({drawerProduct.moduleCount})
@@ -480,8 +541,8 @@ export default function InHouseWorks() {
                     onClick={() => setDrawerTab("value")}
                     className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       drawerTab === "value"
-                        ? "bg-white text-[#0E0F12] shadow-xs"
-                        : "text-zinc-600 hover:text-[#0E0F12]"
+                        ? "bg-[#FDFCFA] text-[#141210] shadow-xs border border-[#E5DFD3]"
+                        : "text-[#57524A] hover:text-[#141210]"
                     }`}
                   >
                     Business Value ({drawerProduct.businessValue.length})
@@ -511,17 +572,17 @@ export default function InHouseWorks() {
                       {drawerProduct.modules.map((mod, idx) => (
                         <div
                           key={mod.title}
-                          className="rounded-xl bg-[#F5F6F8] border border-zinc-200 p-4 sm:p-5"
+                          className="rounded-xl bg-[#F6F3EC] border border-[#E5DFD3] p-4 sm:p-5"
                         >
                           <div className="flex items-baseline gap-2.5">
-                            <span className="font-mono text-xs font-medium text-amber-700 tabular-nums">
+                            <span className="font-mono text-xs font-medium text-[#A8761A] tabular-nums">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <h4 className="font-display text-base font-semibold text-[#0E0F12]">
+                            <h4 className="font-display text-base font-semibold text-[#141210]">
                               {mod.title}
                             </h4>
                           </div>
-                          <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
+                          <p className="mt-2 text-sm text-[#57524A] leading-relaxed">
                             {mod.description}
                           </p>
                         </div>
@@ -544,19 +605,19 @@ export default function InHouseWorks() {
                           ? { duration: 0 }
                           : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
                       }
-                      className="rounded-xl bg-[#F5F6F8] border border-zinc-200 p-5 sm:p-6"
+                      className="rounded-xl bg-[#F6F3EC] border border-[#E5DFD3] p-5 sm:p-6"
                     >
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-4">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#6B655B] mb-4">
                         Why Organizations Choose {drawerProduct.shortName}
                       </p>
                       <ul className="space-y-3.5">
                         {drawerProduct.businessValue.map((point) => (
                           <li
                             key={point}
-                            className="flex items-start gap-2.5 text-sm text-zinc-800 leading-relaxed"
+                            className="flex items-start gap-2.5 text-sm text-[#141210] leading-relaxed"
                           >
                             <CheckCircle2
-                              className="h-4 w-4 text-amber-600 shrink-0 mt-0.5"
+                              className="h-4 w-4 text-[#A8761A] shrink-0 mt-0.5"
                               aria-hidden="true"
                             />
                             <span>{point}</span>
@@ -569,8 +630,8 @@ export default function InHouseWorks() {
               </div>
 
               {/* Sticky Footer */}
-              <div className="shrink-0 px-6 sm:px-8 py-4 border-t border-zinc-200 bg-white flex items-center justify-between gap-4">
-                <span className="hidden sm:inline font-mono text-[11px] text-zinc-500">
+              <div className="shrink-0 px-6 sm:px-8 py-4 border-t border-[#E5DFD3] bg-[#FDFCFA] flex items-center justify-between gap-4">
+                <span className="hidden sm:inline font-mono text-[11px] text-[#6B655B]">
                   {drawerProduct.moduleCount} Modules &middot; Hivecrest In-House
                 </span>
                 <a
@@ -583,7 +644,7 @@ export default function InHouseWorks() {
                       });
                     }, 80);
                   }}
-                  className="w-full sm:w-auto bg-[#0E0F12] hover:bg-zinc-800 text-white h-11 px-6 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+                  className="w-full sm:w-auto bg-[#12110F] hover:bg-[#221F1A] text-white h-11 px-6 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F]"
                 >
                   <span>Discuss This Platform &rarr;</span>
                 </a>
@@ -592,6 +653,6 @@ export default function InHouseWorks() {
           </div>
         )}
       </AnimatePresence>
-    </MotionConfig>
+    </>
   );
 }

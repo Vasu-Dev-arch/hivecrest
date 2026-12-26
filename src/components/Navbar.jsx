@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Layers, Lock, Menu, X } from "lucide-react";
 import { companyInfo } from "@/data/siteContent";
+import { ScrollProgressThread } from "@/components/MotionPrimitives";
 
 const navLinks = [
   { label: "Platforms", href: "#works", id: "works" },
@@ -19,7 +20,17 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const [activeId, setActiveId] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const ids = navLinks.map((item) => item.id);
@@ -74,15 +85,18 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <header className="sticky top-0 z-40 h-[72px] bg-white/92 backdrop-blur-md border-b border-zinc-200/90">
+    <header
+      className={`sticky top-0 z-40 h-[72px] bg-[#FDFCFA]/92 backdrop-blur-md border-b border-[#E5DFD3] transition-shadow duration-200 ${
+        scrolled ? "shadow-[0_4px_20px_rgba(20,18,16,0.05)]" : "shadow-none"
+      }`}
+    >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex h-full items-center justify-between gap-6">
             {/* Left: Logo + Brand */}
             <a
               href="#"
               onClick={() => setActiveId("")}
-              className="flex items-center gap-2.5 shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+              className="flex items-center gap-2.5 shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F]"
             >
               {!logoFailed ? (
                 <img
@@ -92,27 +106,27 @@ export default function Navbar() {
                   className="h-8 w-8 object-contain shrink-0"
                 />
               ) : (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F5F6F8] border border-zinc-200 text-amber-600">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#FBF6EA] border border-[#E5DFD3] text-[#A8761A]">
                   <Layers className="h-4 w-4" aria-hidden="true" />
                 </div>
               )}
 
-              <span className="font-display font-bold text-[15px] tracking-tight text-[#0E0F12] whitespace-nowrap">
+              <span className="font-display font-bold text-[15px] tracking-tight text-[#141210] whitespace-nowrap">
                 {companyInfo.shortName}
               </span>
               <span
-                className="hidden sm:block h-4 w-px bg-zinc-300"
+                className="hidden sm:block h-4 w-px bg-[#E5DFD3]"
                 aria-hidden="true"
               />
-              <span className="hidden sm:block font-mono text-[10px] tracking-[0.16em] text-zinc-500 whitespace-nowrap">
+              <span className="hidden sm:block font-mono text-[10px] tracking-[0.16em] text-[#57524A] whitespace-nowrap">
                 PVT. LTD.
               </span>
             </a>
 
-            {/* Center Links with Sliding Indicator */}
+            {/* Center Links with Sliding Brushed-Gold Indicator */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-zinc-600"
+              className="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-[#57524A]"
             >
               {navLinks.map((link) => {
                 const isActive = activeId === link.id;
@@ -121,10 +135,10 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative py-2 transition-colors whitespace-nowrap rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] ${
+                    className={`relative py-2 transition-colors whitespace-nowrap rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] ${
                       isActive
-                        ? "text-[#0E0F12]"
-                        : "text-zinc-600 hover:text-[#0E0F12]"
+                        ? "text-[#141210]"
+                        : "text-[#57524A] hover:text-[#141210]"
                     }`}
                   >
                     {link.label}
@@ -136,7 +150,7 @@ export default function Navbar() {
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] bg-amber-600"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#B58423]"
                         aria-hidden="true"
                       />
                     )}
@@ -151,15 +165,15 @@ export default function Navbar() {
                 href={employeeLoginUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-[13px] font-medium text-[#57524A] hover:text-[#141210] hover:bg-[#F6F3EC] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F]"
               >
-                <Lock className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+                <Lock className="w-3.5 h-3.5 text-[#A8761A]" aria-hidden="true" />
                 <span>Employee Login</span>
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center bg-[#0E0F12] hover:bg-zinc-800 text-white text-[13px] font-medium px-4 py-2.5 rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center bg-[#12110F] hover:bg-[#221F1A] text-white text-[13px] font-medium px-4 py-2.5 rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFCFA]"
               >
                 Get in Touch
               </a>
@@ -174,7 +188,7 @@ export default function Navbar() {
               aria-label={
                 mobileOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-zinc-200 text-[#0E0F12] hover:bg-[#F5F6F8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E0F12]"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-[#E5DFD3] text-[#141210] hover:bg-[#F6F3EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12110F]"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -199,7 +213,7 @@ export default function Navbar() {
                   ? { duration: 0 }
                   : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }
               }
-              className="lg:hidden bg-white border-b border-zinc-200"
+              className="lg:hidden bg-[#FDFCFA] border-b border-[#E5DFD3]"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1">
                 {navLinks.map((link) => {
@@ -211,8 +225,8 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-[#F5F6F8] text-[#0E0F12]"
-                          : "text-zinc-600 hover:bg-[#F5F6F8] hover:text-[#0E0F12]"
+                          ? "bg-[#F6F3EC] text-[#141210]"
+                          : "text-[#57524A] hover:bg-[#F6F3EC] hover:text-[#141210]"
                       }`}
                     >
                       {link.label}
@@ -220,21 +234,21 @@ export default function Navbar() {
                   );
                 })}
 
-                <div className="pt-3 mt-2 border-t border-zinc-200 flex flex-col sm:flex-row gap-2.5">
+                <div className="pt-3 mt-2 border-t border-[#E5DFD3] flex flex-col sm:flex-row gap-2.5">
                   <a
                     href={employeeLoginUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex w-full sm:flex-1 items-center justify-center gap-1.5 h-11 px-4 rounded-md border border-zinc-200 text-zinc-700 hover:bg-zinc-100 text-sm font-medium transition-colors"
+                    className="inline-flex w-full sm:flex-1 items-center justify-center gap-1.5 h-11 px-4 rounded-md border border-[#E5DFD3] text-[#57524A] hover:bg-[#F6F3EC] hover:text-[#141210] text-sm font-medium transition-colors"
                   >
-                    <Lock className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+                    <Lock className="w-3.5 h-3.5 text-[#A8761A]" aria-hidden="true" />
                     <span>Employee Login</span>
                   </a>
                   <a
                     href="#contact"
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex w-full sm:flex-1 items-center justify-center h-11 px-4 rounded-md bg-[#0E0F12] hover:bg-zinc-800 text-white text-sm font-medium transition-colors"
+                    className="inline-flex w-full sm:flex-1 items-center justify-center h-11 px-4 rounded-md bg-[#12110F] hover:bg-[#221F1A] text-white text-sm font-medium transition-colors"
                   >
                     Get in Touch
                   </a>
@@ -243,7 +257,9 @@ export default function Navbar() {
             </motion.nav>
           )}
         </AnimatePresence>
+
+        {/* Brushed-Gold Scroll Progress Hairline */}
+        <ScrollProgressThread className="absolute inset-x-0 bottom-0" />
       </header>
-    </MotionConfig>
   );
 }
