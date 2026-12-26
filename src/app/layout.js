@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`scroll-smooth ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans bg-[#FDFCFA] text-[#141210] antialiased selection:bg-[#E2B959]/30 selection:text-[#141210] overflow-x-clip">
+      <body className="font-sans bg-canvas text-ink antialiased selection:bg-gold-bright/30 selection:text-ink overflow-x-clip">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

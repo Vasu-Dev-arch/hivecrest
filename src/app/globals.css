@@ -4,6 +4,16 @@
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
+  --color-canvas: #FDFCFA;
+  --color-stone: #F6F3EC;
+  --color-line: #E5DFD3;
+  --color-ink: #141210;
+  --color-body: #57524A;
+  --color-obsidian: #12110F;
+  --color-raised: #1A1815;
+  --color-gold: #A8761A;
+  --color-gold-text: #8A6012;
+  --color-gold-bright: #E2B959;
 }
 
 :root {
