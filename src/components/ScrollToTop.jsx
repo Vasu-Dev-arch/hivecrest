@@ -41,7 +41,7 @@ export default function ScrollToTop() {
           transition={
             prefersReduced ? { duration: 0 } : { duration: 0.22 }
           }
-          className="fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-obsidian text-white shadow-[0_10px_25px_rgba(18,17,15,0.25)] transition-colors duration-300 hover:bg-gold hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-obsidian text-white shadow-[0_10px_25px_rgba(18,17,15,0.25)] transition-colors duration-300 hover:bg-gold hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </motion.button>

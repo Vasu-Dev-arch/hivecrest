@@ -125,7 +125,7 @@ function ContactFormInner() {
                 value={formData.fullName}
                 onChange={handleChange}
                 placeholder="Your full name"
-                className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
+                className="w-full min-h-[48px] rounded-md border border-line bg-canvas px-4 py-3 text-base lg:text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
               />
             </div>
 
@@ -144,7 +144,7 @@ function ContactFormInner() {
                 value={formData.workEmail}
                 onChange={handleChange}
                 placeholder="name@company.com"
-                className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
+                className="w-full min-h-[48px] rounded-md border border-line bg-canvas px-4 py-3 text-base lg:text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
               />
             </div>
           </div>
@@ -165,7 +165,7 @@ function ContactFormInner() {
                 value={formData.organization}
                 onChange={handleChange}
                 placeholder="Company or institution name"
-                className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
+                className="w-full min-h-[48px] rounded-md border border-line bg-canvas px-4 py-3 text-base lg:text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors"
               />
             </div>
 
@@ -182,7 +182,7 @@ function ContactFormInner() {
                 required
                 value={formData.interest}
                 onChange={handleChange}
-                className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none transition-colors"
+                className="w-full min-h-[48px] rounded-md border border-line bg-canvas px-4 py-3 text-base lg:text-sm text-ink focus:border-ink focus:outline-none transition-colors"
               >
                 <option value="" disabled>
                   Select a platform
@@ -211,7 +211,7 @@ function ContactFormInner() {
               value={formData.message}
               onChange={handleChange}
               placeholder="Tell us about your operational requirements or questions..."
-              className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors resize-y"
+              className="w-full min-h-[120px] rounded-md border border-line bg-canvas px-4 py-3 text-base lg:text-sm text-ink placeholder:text-body/60 focus:border-ink focus:outline-none transition-colors resize-y"
             />
           </div>
 
@@ -222,7 +222,7 @@ function ContactFormInner() {
             </p>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-obsidian hover:bg-raised px-6 py-3 text-sm font-medium text-white transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-md bg-obsidian hover:bg-gold active:bg-gold px-6 py-3 text-sm font-medium text-white transition-colors duration-300 cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>Review Enquiry</span>
@@ -291,10 +291,10 @@ function ContactFormInner() {
             </div>
           </dl>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3 pt-1">
             <a
               href={buildMailtoHref(submittedData)}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-obsidian hover:bg-raised px-5 py-3 text-sm font-medium text-white transition-colors"
+              className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-md bg-obsidian hover:bg-gold px-5 py-3 text-sm font-medium text-white transition-colors duration-300"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Open Pre-Filled Email</span>
@@ -302,7 +302,7 @@ function ContactFormInner() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-line bg-canvas hover:bg-stone px-5 py-3 text-sm font-medium text-ink transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-md border border-line bg-canvas hover:bg-stone px-5 py-3 text-sm font-medium text-ink transition-colors cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Send Another Enquiry</span>
@@ -316,15 +316,15 @@ function ContactFormInner() {
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 -mt-6 rounded-t-[24px] overflow-hidden bg-obsidian text-white/70">
+    <footer className="relative z-10 -mt-6 rounded-t-[20px] lg:rounded-t-[24px] overflow-hidden bg-obsidian text-white/70">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[length:260px_auto] sm:bg-[length:340px_auto] lg:bg-[length:420px_auto] bg-center bg-no-repeat opacity-[0.14] lg:bg-fixed"
+        className="hidden lg:block pointer-events-none absolute inset-0 bg-[length:260px_auto] sm:bg-[length:340px_auto] lg:bg-[length:420px_auto] bg-center bg-no-repeat opacity-[0.14] lg:bg-fixed"
         style={{ backgroundImage: "url('/assets/hivecrest.webp')" }}
       />
       <div className="relative z-10">
         {/* Main 4-Column Footer Body */}
-        <div className="mx-auto max-w-[1216px] px-5 py-14 md:px-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-[1216px] px-5 py-12 lg:py-14 md:px-8 grid grid-cols-1 gap-8 lg:gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
@@ -418,16 +418,19 @@ export function SiteFooter() {
 
         {/* 3. Bottom Bar */}
         <div className="border-t border-white/10">
-          <div className="mx-auto max-w-[1216px] px-5 py-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/60">
+          <div className="mx-auto max-w-[1216px] px-5 py-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left text-xs text-white/60">
             <p>&copy; 2026 {companyInfo.name}</p>
             <div className="flex items-center gap-6">
               <Link
                 href="/privacy"
-                className="hover:text-white transition-colors"
+                className="py-1.5 hover:text-white transition-colors"
               >
                 Privacy
               </Link>
-              <Link href="/terms" className="hover:text-white transition-colors">
+              <Link
+                href="/terms"
+                className="py-1.5 hover:text-white transition-colors"
+              >
                 Terms
               </Link>
             </div>
@@ -456,9 +459,9 @@ export default function ContactFooter() {
       {/* Contact Band */}
       <section
         id="contact"
-        className="scroll-mt-[72px] border-t border-line bg-stone pt-20 pb-24 lg:pt-28 lg:pb-32"
+        className="scroll-mt-[72px] border-t border-line bg-stone pt-14 pb-20 lg:pt-28 lg:pb-32"
       >
-        <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 items-start">
+        <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 lg:gap-y-12 items-start">
           {/* Left Column */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
@@ -495,14 +498,14 @@ export default function ContactFooter() {
                   <dd className="mt-1 flex flex-wrap items-center justify-between gap-2">
                     <a
                       href={`mailto:${companyInfo.contact.email}`}
-                      className="text-sm font-medium text-ink hover:text-gold-text transition-colors break-all"
+                      className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors break-all"
                     >
                       {companyInfo.contact.email}
                     </a>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-line bg-canvas hover:bg-stone px-2.5 py-1 font-sans text-xs font-medium text-body transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 rounded-md border border-line bg-canvas hover:bg-stone px-3.5 lg:px-2.5 py-2 lg:py-1 font-sans text-xs font-medium text-body transition-colors cursor-pointer shrink-0"
                     >
                       {copiedEmail ? (
                         <span className="inline-flex items-center gap-1 text-gold-text">
@@ -530,12 +533,12 @@ export default function ContactFooter() {
                   <dt className="font-sans text-xs font-medium text-gold-text">
                     Phone
                   </dt>
-                  <dd className="mt-1 flex flex-col gap-1">
+                  <dd className="mt-1 flex flex-col gap-0.5 lg:gap-1">
                     {companyInfo.contact.phones.map((phone) => (
                       <a
                         key={phone}
                         href={`tel:${phone.replace(/\s+/g, "")}`}
-                        className="text-sm font-medium text-ink hover:text-gold-text transition-colors"
+                        className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors"
                       >
                         {phone}
                       </a>

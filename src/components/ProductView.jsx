@@ -31,15 +31,18 @@ export default function ProductView({ platform, otherProducts }) {
           <>
             <Link
               href={`/?product=${platform.slug}#contact`}
-              className="inline-flex items-center gap-2 rounded-md bg-obsidian px-5 py-3 text-sm font-medium text-white hover:bg-raised transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="group w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-md bg-obsidian px-5 py-3 text-sm font-medium text-white hover:bg-gold active:bg-gold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <span>Request Demo</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
 
             <a
               href="#modules"
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-gold-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] rounded-md border border-line bg-canvas px-4 text-sm font-medium text-ink transition-colors hover:text-gold-text hover:border-gold sm:min-h-0 sm:rounded-sm sm:border-0 sm:bg-transparent sm:p-0 sm:underline sm:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             >
               All Modules
             </a>
@@ -48,7 +51,7 @@ export default function ProductView({ platform, otherProducts }) {
       />
 
       {/* 2. Interactive Module Map (No duplicate descriptions) */}
-      <section className="bg-canvas py-14 lg:py-16">
+      <section className="bg-canvas py-10 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <ProductModuleJump
             slug={platform.slug}
@@ -60,7 +63,7 @@ export default function ProductView({ platform, otherProducts }) {
       {/* 3. All Modules Specification */}
       <section
         id="modules"
-        className="bg-stone border-t border-line pt-20 pb-24 lg:pt-28 lg:pb-32 scroll-mt-[72px]"
+        className="bg-stone border-t border-line pt-14 pb-20 lg:pt-28 lg:pb-32 scroll-mt-[72px]"
       >
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <Rise>
@@ -69,12 +72,12 @@ export default function ProductView({ platform, otherProducts }) {
             </h2>
           </Rise>
 
-          <div className="mt-12 border-t border-line">
+          <div className="mt-10 lg:mt-12 border-t border-line">
             {platform.modules.map((m, i) => (
               <div
                 key={m.title}
                 id={`module-${i + 1}`}
-                className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-8 border-b border-line py-7 items-baseline"
+                className="scroll-mt-24 lg:scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-8 border-b border-line py-6 lg:py-7 items-baseline"
               >
                 <div className="lg:col-span-2">
                   <span className="font-mono text-xs text-gold-text tabular-nums">
@@ -87,7 +90,7 @@ export default function ProductView({ platform, otherProducts }) {
                   </h3>
                 </div>
                 <div className="lg:col-span-7">
-                  <p className="text-[17px] leading-7 font-normal text-body max-w-[65ch]">
+                  <p className="text-base lg:text-[17px] leading-7 font-normal text-body max-w-[65ch]">
                     {m.description}
                   </p>
                 </div>
@@ -98,7 +101,7 @@ export default function ProductView({ platform, otherProducts }) {
       </section>
 
       {/* 4. Operational Value Band (Overlapping Solid Obsidian) */}
-      <section className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white py-20 lg:py-28">
+      <section className="relative z-10 -mt-6 rounded-t-[20px] lg:rounded-t-[24px] overflow-x-clip bg-obsidian text-white py-14 lg:py-28">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <Rise>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em] leading-[1.08] text-white">
@@ -126,7 +129,7 @@ export default function ProductView({ platform, otherProducts }) {
       </section>
 
       {/* 5. Other Platforms */}
-      <section className="bg-canvas py-20 lg:py-24">
+      <section className="bg-canvas py-14 lg:py-24">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <Rise>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em] leading-[1.08] text-ink">

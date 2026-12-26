@@ -18,8 +18,8 @@ export default function ProductModuleJump({ slug, modules }) {
   };
 
   return (
-    <div className="overflow-clip rounded-[12px] bg-obsidian p-5 md:p-8">
-      <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/10 pb-3.5 text-xs">
+    <div className="overflow-clip rounded-[12px] bg-obsidian p-4 sm:p-5 md:p-8">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5 text-xs">
         <span className="font-mono text-gold-bright">
           {modules.length} modules
         </span>

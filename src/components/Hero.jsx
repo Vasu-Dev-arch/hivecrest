@@ -29,12 +29,12 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-x-clip border-b border-line bg-canvas pt-14 pb-12 lg:pt-20 lg:pb-14"
+      className="relative overflow-x-clip border-b border-line bg-canvas pt-8 pb-10 md:pt-14 md:pb-12 lg:pt-20 lg:pb-14"
     >
       <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
         {/* Left Column: Editorial Statement & CTAs */}
         <div className="lg:col-span-6 relative z-10">
-          <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
+          <h1 className="font-display text-[clamp(2.15rem,9.8vw,2.85rem)] md:text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[1.02] md:leading-[0.98] tracking-[-0.04em] text-ink">
             {headlineLines.map((line, i) => (
               <motion.span
                 key={line}
@@ -54,7 +54,7 @@ export default function Hero() {
           </h1>
 
           <motion.p
-            className="mt-6 text-lg leading-8 text-body max-w-[50ch]"
+            className="mt-5 md:mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-body max-w-[50ch]"
             initial={prefersReduced ? false : { y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={
@@ -67,7 +67,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-7 flex flex-wrap items-center gap-5"
+            className="mt-6 lg:mt-7 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5"
             initial={prefersReduced ? false : { y: 14, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={
@@ -78,7 +78,7 @@ export default function Hero() {
           >
             <a
               href="#works"
-              className="group inline-flex items-center gap-2 rounded-md bg-obsidian px-5 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-obsidian px-5 py-3 min-h-[48px] sm:min-h-0 text-sm font-medium text-white transition-colors duration-300 hover:bg-gold active:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <span>Explore Platforms</span>
               <ArrowRight
@@ -89,14 +89,21 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-gold-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] rounded-md border border-line bg-canvas px-4 text-sm font-medium text-ink transition-colors hover:text-gold-text hover:border-gold sm:min-h-0 sm:rounded-sm sm:border-0 sm:bg-transparent sm:p-0 sm:underline sm:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             >
               Request Demo
             </a>
           </motion.div>
+
+          {/* Exclusive Mobile Living HiveSphere Stage */}
+          <div className="mt-8 md:hidden relative flex items-center justify-center rounded-[20px] border border-line bg-stone/60 px-4 py-5 overflow-hidden">
+            <div className="w-[245px] sm:w-[290px] max-w-full">
+              <HiveSphere scrollYProgress={scrollYProgress} />
+            </div>
+          </div>
         </div>
 
-        {/* Right Column: Parametric Honeycomb Sphere */}
+        {/* Right Column: Parametric Honeycomb Sphere (Desktop/Tablet Preserved) */}
         <div className="hidden md:flex lg:col-span-6 items-center justify-center lg:justify-end">
           <div className="w-full max-w-[400px] lg:max-w-[500px] lg:-mr-10 xl:-mr-16">
             <HiveSphere scrollYProgress={scrollYProgress} />

@@ -257,32 +257,56 @@ export default function OurSolutions() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Clean Vertical Fallback */}
-      <div className="lg:hidden mx-auto max-w-[1216px] px-5 pb-16 md:px-8 space-y-6">
-        {platforms.map((platform) => {
+      {/* Mobile & Tablet Vertical Sticky-Stacking Card Deck */}
+      <div className="lg:hidden mx-auto max-w-[1216px] px-5 sm:px-6 pb-8 pt-2 space-y-6">
+        {platforms.map((platform, index) => {
           const lead = getLeadSentence(platform.overview);
+          const stickyOffsets = ["top-[76px]", "top-[90px]", "top-[104px]"];
+          const zClasses = ["z-10", "z-20", "z-30"];
+
           return (
             <article
               key={platform.slug}
-              className="overflow-hidden rounded-[18px] border border-line bg-canvas"
+              className={`sticky ${stickyOffsets[index] || "top-[104px]"} ${
+                zClasses[index] || "z-30"
+              } overflow-hidden rounded-[20px] border border-line bg-canvas shadow-[0_14px_34px_rgba(18,17,15,0.10)]`}
             >
-              <div className="h-48 w-full border-b border-line bg-stone p-3">
+              {/* Top Obsidian Header Bar */}
+              <div className="flex items-center justify-between bg-obsidian px-5 py-3">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] text-gold-bright tabular-nums">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-gold-bright"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(platforms.length).padStart(2, "0")}
+                  </span>
+                </span>
+                <span className="font-mono text-[11px] text-white/60 tabular-nums">
+                  {platform.modules.length} modules
+                </span>
+              </div>
+
+              {/* Visual Frame */}
+              <div className="flex h-44 sm:h-52 w-full items-center justify-center border-b border-line bg-stone p-4">
                 <PlatformArtwork platform={platform} />
               </div>
 
-              <div className="p-6">
-                <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink">
+              {/* Content Body */}
+              <div className="bg-canvas p-5 sm:p-6">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink">
                   {platform.name}
                 </h3>
-                <p className="mt-2 text-sm font-medium text-gold-text">
+                <p className="mt-1.5 text-sm font-medium text-gold-text">
                   {platform.tagline}
                 </p>
                 <p className="mt-3 text-[15px] leading-6 text-body">{lead}</p>
 
-                <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-5 pt-4 border-t border-line flex items-center justify-between gap-3">
                   <Link
                     href={`/products/${platform.slug}`}
-                    className="group/btn inline-flex items-center gap-2 rounded-md bg-obsidian px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                    className="group/btn inline-flex items-center gap-2 rounded-md bg-obsidian px-4 min-h-[44px] text-sm font-medium text-white transition-colors duration-300 hover:bg-gold active:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                   >
                     <span>Explore solution</span>
                     <ArrowRight
@@ -293,7 +317,7 @@ export default function OurSolutions() {
 
                   <Link
                     href={`/?product=${platform.slug}#contact`}
-                    className="text-xs font-medium text-body underline underline-offset-4 hover:text-ink transition-colors"
+                    className="inline-flex items-center min-h-[44px] text-xs font-medium text-body underline underline-offset-4 hover:text-ink transition-colors shrink-0"
                   >
                     Request Demo
                   </Link>

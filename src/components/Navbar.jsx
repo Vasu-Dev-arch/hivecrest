@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { brandAssets } from "@/data/brandAssets";
 import { platforms } from "@/data/platforms";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -53,6 +55,26 @@ export default function Navbar() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock background page scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
+  // Close mobile drawer if viewport crosses lg breakpoint
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const handleMedia = (e) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    mql.addEventListener("change", handleMedia);
+    return () => mql.removeEventListener("change", handleMedia);
   }, []);
 
   // Close menus on route navigation (e.g. browser back/forward)
@@ -155,12 +177,12 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-[72px] bg-canvas/95 backdrop-blur-md border-b border-line transition-shadow duration-200 ${
+      className={`sticky top-0 z-50 h-[64px] lg:h-[72px] bg-canvas/95 backdrop-blur-md border-b border-line transition-shadow duration-200 ${
         scrolled ? "shadow-[0_4px_20px_rgba(20,18,16,0.05)]" : "shadow-none"
       }`}
     >
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8 h-full">
-        <div className="flex h-full items-center justify-between gap-6">
+      <div className="mx-auto max-w-[1216px] px-4 sm:px-5 md:px-8 h-full">
+        <div className="flex h-full items-center justify-between gap-3 lg:gap-6">
           {/* Left: Uniform Brand Lockup */}
           <Link
             href="/"
@@ -169,22 +191,22 @@ export default function Navbar() {
               setMobileOpen(false);
               setHomeActive("");
             }}
-            className="flex items-center gap-2.5 shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="flex items-center gap-2 sm:gap-2.5 shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <Image
               src={brandAssets.logo.src}
               width={brandAssets.logo.width}
               height={brandAssets.logo.height}
               alt={brandAssets.logo.alt}
-              className="h-9 w-auto object-contain"
+              className="h-8 lg:h-9 w-auto object-contain shrink-0"
               priority
             />
-            <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
+            <span className="font-display text-[14px] sm:text-[15px] font-semibold tracking-tight text-ink whitespace-nowrap">
               Hivecrest Technologies
             </span>
           </Link>
 
-          {/* Center: Desktop Navigation */}
+          {/* Center: Desktop Navigation (Preserved) */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7 text-sm font-medium"
@@ -229,7 +251,7 @@ export default function Navbar() {
                     transition={
                       prefersReduced
                         ? { duration: 0 }
-                        : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
+                        : { duration: 0.16, ease: EASE }
                     }
                     className="absolute left-0 top-[calc(100%+10px)] w-80 rounded-[10px] border border-line bg-canvas p-2 shadow-[0_16px_40px_rgba(20,18,16,0.08)]"
                   >
@@ -248,26 +270,9 @@ export default function Navbar() {
                           <span className="text-sm font-semibold text-ink">
                             {p.name}
                           </span>
-                          {/* <span className="font-mono text-[11px] text-gold-text shrink-0">
-                            {p.modules.length} mod
-                          </span> */}
                         </span>
-                        {/* <span className="mt-0.5 block text-xs text-body line-clamp-1">
-                          {p.tagline}
-                        </span> */}
                       </Link>
                     ))}
-
-                    {/* <div className="my-1 border-t border-line" /> */}
-
-                    {/* <Link
-                      href="/#works"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center justify-between rounded-md px-3.5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-gold-text hover:bg-stone/70 transition-colors"
-                    >
-                      <span>All Solutions</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link> */}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -316,7 +321,7 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Right: Single Clean CTA */}
+          {/* Right: Single Clean Desktop CTA */}
           <div className="hidden lg:flex items-center shrink-0">
             <Link
               href="/#contact"
@@ -326,19 +331,19 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Drawer Toggle */}
+          {/* Mobile Drawer Toggle (44x44px target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label="Toggle navigation menu"
-            className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-line text-ink hover:bg-stone transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="lg:hidden inline-flex items-center justify-center h-11 w-11 shrink-0 rounded-md border border-line text-ink hover:bg-stone transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             {mobileOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -350,70 +355,94 @@ export default function Navbar() {
           <motion.nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            initial={prefersReduced ? false : { opacity: 0, y: -6 }}
+            initial={prefersReduced ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={
-              prefersReduced
-                ? { duration: 0 }
-                : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+              prefersReduced ? { duration: 0 } : { duration: 0.22, ease: EASE }
             }
-            className="lg:hidden bg-canvas border-b border-line shadow-sm"
+            className="lg:hidden absolute left-0 right-0 top-full min-h-[calc(100dvh-64px)] max-h-[calc(100dvh-64px)] overflow-y-auto bg-canvas border-b border-line shadow-[0_20px_40px_rgba(20,18,16,0.12)] flex flex-col justify-between"
           >
-            <div className="mx-auto max-w-[1216px] px-5 py-4 space-y-1">
-              <p className="px-3 pt-1 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-gold-text">
+            <div className="mx-auto w-full max-w-[1216px] px-5 pt-4 pb-6 flex-1 flex flex-col">
+              <p className="pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-gold-text">
                 Solutions
               </p>
-              {platforms.map((p) => (
+
+              <div className="divide-y divide-line/60 border-b border-line/60">
+                {platforms.map((p) => {
+                  const isActive = pathname === `/products/${p.slug}`;
+                  return (
+                    <Link
+                      key={p.slug}
+                      href={`/products/${p.slug}`}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center min-h-[46px] py-2.5 text-[15px] font-medium transition-colors ${
+                        isActive
+                          ? "text-gold-text"
+                          : "text-ink hover:text-gold-text"
+                      }`}
+                    >
+                      {p.name}
+                    </Link>
+                  );
+                })}
+
                 <Link
-                  key={p.slug}
-                  href={`/products/${p.slug}`}
+                  href="/#works"
                   onClick={() => setMobileOpen(false)}
-                  className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    pathname === `/products/${p.slug}`
-                      ? "bg-stone text-ink"
-                      : "text-body hover:bg-stone hover:text-ink"
+                  className={`flex items-center min-h-[46px] py-2.5 text-[15px] font-medium transition-colors ${
+                    pathname === "/" && activeTab === "solutions"
+                      ? "text-gold-text"
+                      : "text-ink hover:text-gold-text"
                   }`}
                 >
-                  {p.name}
+                  All Solutions
                 </Link>
-              ))}
+              </div>
 
-              <div className="my-2 border-t border-line" />
+              <div className="mt-2 divide-y divide-line/60 border-b border-line/60">
+                <Link
+                  href="/collaboration"
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center min-h-[46px] py-2.5 text-[15px] font-medium transition-colors ${
+                    pathname === "/collaboration"
+                      ? "text-gold-text"
+                      : "text-ink hover:text-gold-text"
+                  }`}
+                >
+                  Partners
+                </Link>
 
-              <Link
-                href="/collaboration"
-                onClick={() => setMobileOpen(false)}
-                className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
-                  pathname === "/collaboration"
-                    ? "bg-stone text-ink"
-                    : "text-body hover:bg-stone hover:text-ink"
-                }`}
-              >
-                Partners
-              </Link>
+                <Link
+                  href="/#about"
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center min-h-[46px] py-2.5 text-[15px] font-medium transition-colors ${
+                    pathname === "/" && activeTab === "vision"
+                      ? "text-gold-text"
+                      : "text-ink hover:text-gold-text"
+                  }`}
+                >
+                  Vision
+                </Link>
 
-              <Link
-                href="/#about"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-md px-3 py-2.5 text-sm font-medium text-body hover:bg-stone hover:text-ink transition-colors"
-              >
-                Vision
-              </Link>
-
-              <Link
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-md px-3 py-2.5 text-sm font-medium text-body hover:bg-stone hover:text-ink transition-colors"
-              >
-                Contact
-              </Link>
-
-              <div className="pt-3 mt-2 border-t border-line">
                 <Link
                   href="/#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full items-center justify-center h-11 px-4 rounded-md bg-obsidian hover:bg-raised text-white text-sm font-medium transition-colors"
+                  className={`flex items-center min-h-[46px] py-2.5 text-[15px] font-medium transition-colors ${
+                    pathname === "/" && activeTab === "contact"
+                      ? "text-gold-text"
+                      : "text-ink hover:text-gold-text"
+                  }`}
+                >
+                  Contact
+                </Link>
+              </div>
+
+              <div className="mt-auto pt-6">
+                <Link
+                  href="/#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex w-full items-center justify-center min-h-[48px] px-4 rounded-md bg-obsidian hover:bg-gold active:bg-gold text-white text-sm font-medium transition-colors duration-300"
                 >
                   Get in Touch
                 </Link>

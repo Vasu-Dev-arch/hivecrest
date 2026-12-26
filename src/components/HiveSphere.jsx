@@ -169,6 +169,7 @@ function SphereRow({
 
 export default function HiveSphere({ scrollYProgress }) {
   const svgRef = useRef(null);
+  const touchTimerRef = useRef(null);
   const [pointer, setPointer] = useState(null);
   const [hasEntered, setHasEntered] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -182,8 +183,18 @@ export default function HiveSphere({ scrollYProgress }) {
     return () => clearTimeout(timer);
   }, [prefersReduced]);
 
+  useEffect(() => {
+    return () => {
+      if (touchTimerRef.current) {
+        clearTimeout(touchTimerRef.current);
+      }
+    };
+  }, []);
+
   const handlePointerMove = (event) => {
-    if (prefersReduced || !svgRef.current) return;
+    if (prefersReduced || event.pointerType === "touch" || !svgRef.current) {
+      return;
+    }
     const rect = svgRef.current.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
@@ -192,7 +203,28 @@ export default function HiveSphere({ scrollYProgress }) {
     setPointer({ x, y });
   };
 
-  const handlePointerLeave = () => {
+  const handlePointerDown = (event) => {
+    if (prefersReduced || event.pointerType !== "touch" || !svgRef.current) {
+      return;
+    }
+    const rect = svgRef.current.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const x = ((event.clientX - rect.left) / rect.width) * 500;
+    const y = ((event.clientY - rect.top) / rect.height) * 500;
+    setPointer({ x, y });
+
+    if (touchTimerRef.current) {
+      clearTimeout(touchTimerRef.current);
+    }
+    touchTimerRef.current = setTimeout(() => {
+      setPointer(null);
+      touchTimerRef.current = null;
+    }, 650);
+  };
+
+  const handlePointerLeave = (event) => {
+    if (event.pointerType === "touch") return;
     setPointer(null);
   };
 
@@ -203,8 +235,9 @@ export default function HiveSphere({ scrollYProgress }) {
       aria-hidden="true"
       focusable="false"
       onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
       onPointerLeave={handlePointerLeave}
-      className="block h-auto w-full select-none"
+      className="block h-auto w-full select-none touch-manipulation"
     >
       <motion.g
         initial={false}

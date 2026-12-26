@@ -12,11 +12,11 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
-      <main className="bg-canvas pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <main className="bg-canvas pt-14 pb-20 lg:pt-28 lg:pb-32">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="font-mono text-xs uppercase tracking-[0.14em] text-body flex items-center gap-2"
+            className="font-mono text-xs uppercase tracking-[0.14em] text-body flex flex-wrap items-center gap-x-2 gap-y-1.5"
           >
             <Link href="/" className="hover:text-ink transition-colors">
               Home
@@ -39,7 +39,7 @@ export default function TermsPage() {
               contact us at{" "}
               <a
                 href={`mailto:${companyInfo.contact.email}`}
-                className="font-medium text-ink underline underline-offset-4 hover:text-gold-text transition-colors"
+                className="font-medium text-ink underline underline-offset-4 hover:text-gold-text transition-colors break-all sm:break-normal"
               >
                 {companyInfo.contact.email}
               </a>{" "}

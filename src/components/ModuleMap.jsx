@@ -13,7 +13,7 @@ function Node({ index, title, on, onSelect, className = "" }) {
       onClick={() => onSelect(index)}
       onMouseEnter={() => onSelect(index)}
       onFocus={() => onSelect(index)}
-      className={`relative flex min-h-14 w-full items-center gap-3 border px-4 py-3 text-left transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright ${
+      className={`relative flex min-h-14 w-full min-w-0 items-center gap-3 border px-3.5 py-3 sm:px-4 text-left transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright ${
         on
           ? "z-10 border-gold-bright bg-raised text-white"
           : "border-white/10 text-white/70 hover:text-white/90"
@@ -22,7 +22,7 @@ function Node({ index, title, on, onSelect, className = "" }) {
       <span className="font-mono text-xs text-gold-bright shrink-0 tabular-nums">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="text-sm font-medium leading-snug">{title}</span>
+      <span className="text-sm font-medium leading-snug break-words">{title}</span>
     </button>
   );
 }
@@ -35,7 +35,7 @@ export default function ModuleMap({ slug, modules, active, onSelect }) {
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-4 bottom-4 hidden sm:block w-px -translate-x-1/2 bg-gold-bright/30"
         />
-        <div className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
           {modules.map((m, i) => {
             const isLeft = i % 2 === 0;
             return (
@@ -64,7 +64,7 @@ export default function ModuleMap({ slug, modules, active, onSelect }) {
       <div>
         <div
           aria-hidden="true"
-          className="mb-5 flex h-12 items-end gap-1 px-1"
+          className="mb-5 flex h-12 items-end gap-[3px] sm:gap-1 px-1"
         >
           {BARS.map((height, i) => (
             <span
@@ -90,7 +90,7 @@ export default function ModuleMap({ slug, modules, active, onSelect }) {
   }
 
   return (
-    <div className="grid sm:grid-cols-2 pl-px pt-px">
+    <div className="grid grid-cols-1 sm:grid-cols-2 pl-px pt-px">
       {modules.map((m, i) => (
         <div key={m.title} className="-ml-px -mt-px">
           <Node
@@ -98,7 +98,7 @@ export default function ModuleMap({ slug, modules, active, onSelect }) {
             title={m.title}
             on={active === i}
             onSelect={onSelect}
-            className="min-h-20"
+            className="min-h-14 sm:min-h-20"
           />
         </div>
       ))}
