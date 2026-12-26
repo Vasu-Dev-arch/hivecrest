@@ -6,9 +6,9 @@ import ModuleMap from "@/components/ModuleMap";
 export default function ProductModuleJump({ slug, modules }) {
   const [active, setActive] = useState(0);
 
-  const handleSelect = (index) => {
+  const handleSelect = (index, source) => {
     setActive(index);
-    if (typeof window !== "undefined" && window.event?.type !== "click") {
+    if (source !== "click") {
       return;
     }
     const target = document.getElementById(`module-${index + 1}`);

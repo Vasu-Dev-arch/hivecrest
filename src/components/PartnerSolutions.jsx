@@ -48,6 +48,7 @@ function PartnerCard({ product, cardWidthClass = "lg:w-[300px] xl:w-[330px]" }) 
         className="w-full aspect-[16/10] rounded-[18px] overflow-hidden border border-line bg-white flex items-center justify-center transition-colors duration-300 group-hover:border-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <div className="h-full w-full transition-transform duration-150 group-active:scale-[0.98] motion-reduce:transition-none">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.imageMeta.src}
             alt={product.name}

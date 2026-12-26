@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -43,11 +43,8 @@ const initialFormState = {
   message: "",
 };
 
-function ContactFormInner() {
+function ContactFormWithParams() {
   const searchParams = useSearchParams();
-  const [formData, setFormData] = useState(initialFormState);
-  const [submittedData, setSubmittedData] = useState(null);
-
   const slug = searchParams.get("product");
   const preselected =
     slug === "collaboration"
@@ -56,11 +53,20 @@ function ContactFormInner() {
       ? getPlatform(slug)?.name || null
       : null;
 
-  useEffect(() => {
-    if (preselected) {
-      setFormData((prev) => ({ ...prev, interest: preselected }));
-    }
-  }, [preselected]);
+  return (
+    <ContactFormInner
+      key={preselected || "default"}
+      initialInterest={preselected || "Fleet Management System"}
+    />
+  );
+}
+
+function ContactFormInner({ initialInterest }) {
+  const [formData, setFormData] = useState({
+    ...initialFormState,
+    interest: initialInterest,
+  });
+  const [submittedData, setSubmittedData] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -76,7 +82,7 @@ function ContactFormInner() {
     setSubmittedData(null);
     setFormData({
       ...initialFormState,
-      interest: preselected || initialFormState.interest,
+      interest: initialInterest,
     });
   };
 
@@ -572,7 +578,7 @@ export default function ContactFooter() {
                 <div className="min-h-[420px] rounded-[12px] border border-line bg-canvas p-8" />
               }
             >
-              <ContactFormInner />
+              <ContactFormWithParams />
             </Suspense>
           </div>
         </div>

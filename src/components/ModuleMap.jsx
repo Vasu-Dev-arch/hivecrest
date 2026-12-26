@@ -10,9 +10,9 @@ function Node({ index, title, on, onSelect, className = "" }) {
     <button
       type="button"
       aria-pressed={on}
-      onClick={() => onSelect(index)}
-      onMouseEnter={() => onSelect(index)}
-      onFocus={() => onSelect(index)}
+      onClick={() => onSelect(index, "click")}
+      onMouseEnter={() => onSelect(index, "hover")}
+      onFocus={() => onSelect(index, "focus")}
       className={`relative flex min-h-14 w-full min-w-0 items-center gap-3 border px-3.5 py-3 sm:px-4 text-left transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright ${
         on
           ? "z-10 border-gold-bright bg-raised text-white"

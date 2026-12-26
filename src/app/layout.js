@@ -26,9 +26,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://hivecrest.tech"
+  ),
   title:
     "Hivecrest Technologies Private Limited | Turning your problems into remarkable solutions",
   description: companyInfo.about,
+  openGraph: {
+    type: "website",
+    siteName: "Hivecrest Technologies",
+    title: "Hivecrest Technologies Private Limited",
+    description: companyInfo.tagline,
+    images: [
+      {
+        url: "/assets/Hivecrest_Logo.png",
+        width: 85,
+        height: 85,
+        alt: "Hivecrest Technologies",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }) {

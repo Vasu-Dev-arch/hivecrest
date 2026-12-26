@@ -13,10 +13,37 @@ const EASE = [0.22, 1, 0.36, 1];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownPath, setDropdownPath] = useState(null);
+  const [mobilePath, setMobilePath] = useState(null);
   const [homeActive, setHomeActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
+
+  const dropdownOpen = dropdownPath === pathname;
+  const mobileOpen = mobilePath === pathname;
+
+  const setDropdownOpen = (open) => {
+    setDropdownPath((prev) =>
+      typeof open === "function"
+        ? open(prev === pathname)
+          ? pathname
+          : null
+        : open
+        ? pathname
+        : null
+    );
+  };
+
+  const setMobileOpen = (open) => {
+    setMobilePath((prev) =>
+      typeof open === "function"
+        ? open(prev === pathname)
+          ? pathname
+          : null
+        : open
+        ? pathname
+        : null
+    );
+  };
 
   const dropdownRef = useRef(null);
   const closeTimeoutRef = useRef(null);
@@ -27,7 +54,7 @@ export default function Navbar() {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
-    setDropdownOpen(true);
+    setDropdownPath(pathname);
   };
 
   const handleDropdownLeave = () => {
@@ -35,7 +62,7 @@ export default function Navbar() {
       clearTimeout(closeTimeoutRef.current);
     }
     closeTimeoutRef.current = setTimeout(() => {
-      setDropdownOpen(false);
+      setDropdownPath(null);
       closeTimeoutRef.current = null;
     }, 140);
   };
@@ -71,17 +98,11 @@ export default function Navbar() {
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 1024px)");
     const handleMedia = (e) => {
-      if (e.matches) setMobileOpen(false);
+      if (e.matches) setMobilePath(null);
     };
     mql.addEventListener("change", handleMedia);
     return () => mql.removeEventListener("change", handleMedia);
   }, []);
-
-  // Close menus on route navigation (e.g. browser back/forward)
-  useEffect(() => {
-    setDropdownOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   // Outside click & Escape handling for desktop dropdown and mobile drawer
   useEffect(() => {
@@ -89,8 +110,8 @@ export default function Navbar() {
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setDropdownOpen(false);
-        setMobileOpen(false);
+        setDropdownPath(null);
+        setMobilePath(null);
       }
     };
 
@@ -100,7 +121,7 @@ export default function Navbar() {
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target)
       ) {
-        setDropdownOpen(false);
+        setDropdownPath(null);
       }
     };
 
