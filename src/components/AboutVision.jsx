@@ -5,10 +5,15 @@ export default function AboutVision() {
   return (
     <section
       id="about"
-      className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white py-16 lg:py-20 scroll-mt-[72px]"
+      className="relative z-10 -mt-6 rounded-t-[24px] overflow-hidden bg-obsidian text-white py-16 lg:py-20 scroll-mt-[72px]"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[length:260px_auto] sm:bg-[length:340px_auto] lg:bg-[length:420px_auto] bg-center bg-no-repeat opacity-[0.14] lg:bg-fixed"
+        style={{ backgroundImage: "url('/assets/hivecrest.webp')" }}
+      />
       <span id="vision" className="sr-only" />
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
+      <div className="relative z-10 mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
         {/* Left Column: Minimal Vision Block */}
         <div className="lg:col-span-5">
           <Rise>

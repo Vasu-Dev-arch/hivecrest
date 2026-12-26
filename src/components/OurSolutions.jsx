@@ -45,10 +45,13 @@ function CardBody({ platform }) {
         <div className="pt-5 border-t border-line flex items-center justify-between gap-4">
           <Link
             href={`/products/${platform.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-text hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
+            className="group/btn inline-flex items-center gap-2 rounded-md bg-obsidian px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <span>Explore solution</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
 
           <Link
@@ -186,7 +189,7 @@ export default function OurSolutions() {
   };
 
   return (
-    <section id="works" className="scroll-mt-[72px] bg-canvas">
+    <section id="works" className="scroll-mt-[72px] bg-canvas pb-12 lg:pb-16">
       {/* Section Header */}
       <div className="mx-auto max-w-[1216px] px-5 pt-16 pb-8 md:px-8 lg:pt-20 lg:pb-10">
         <Rise>
@@ -279,10 +282,13 @@ export default function OurSolutions() {
                 <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
                   <Link
                     href={`/products/${platform.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gold-text hover:text-ink transition-colors"
+                    className="group/btn inline-flex items-center gap-2 rounded-md bg-obsidian px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                   >
                     <span>Explore solution</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
 
                   <Link

@@ -17,7 +17,34 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const dropdownRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
   const prefersReduced = useReducedMotion();
+
+  const handleDropdownEnter = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setDropdownOpen(true);
+  };
+
+  const handleDropdownLeave = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+      closeTimeoutRef.current = null;
+    }, 140);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -163,13 +190,20 @@ export default function Navbar() {
             className="hidden lg:flex items-center gap-7 text-sm font-medium"
           >
             {/* Solutions Dropdown */}
-            <div ref={dropdownRef} className="relative">
-              <button
-                type="button"
+            <div
+              ref={dropdownRef}
+              onMouseEnter={handleDropdownEnter}
+              onMouseLeave={handleDropdownLeave}
+              className="relative"
+            >
+              <Link
+                href="/#works"
                 aria-expanded={dropdownOpen}
                 aria-haspopup="true"
-                onClick={() => setDropdownOpen((v) => !v)}
-                className={`${linkClass("solutions")} inline-flex items-center gap-1 cursor-pointer`}
+                aria-current={activeTab === "solutions" ? "location" : undefined}
+                onClick={() => setDropdownOpen(false)}
+                onFocus={handleDropdownEnter}
+                className={`${linkClass("solutions")} inline-flex items-center gap-1`}
               >
                 <span>Solutions</span>
                 <ChevronDown
@@ -184,7 +218,7 @@ export default function Navbar() {
                     aria-hidden="true"
                   />
                 )}
-              </button>
+              </Link>
 
               <AnimatePresence>
                 {dropdownOpen && (

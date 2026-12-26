@@ -316,9 +316,15 @@ function ContactFormInner() {
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white/70">
-      {/* Main 4-Column Footer Body */}
-      <div className="mx-auto max-w-[1216px] px-5 py-14 md:px-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative z-10 -mt-6 rounded-t-[24px] overflow-hidden bg-obsidian text-white/70">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[length:260px_auto] sm:bg-[length:340px_auto] lg:bg-[length:420px_auto] bg-center bg-no-repeat opacity-[0.14] lg:bg-fixed"
+        style={{ backgroundImage: "url('/assets/hivecrest.webp')" }}
+      />
+      <div className="relative z-10">
+        {/* Main 4-Column Footer Body */}
+        <div className="mx-auto max-w-[1216px] px-5 py-14 md:px-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
@@ -410,20 +416,21 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* 3. Bottom Bar */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1216px] px-5 py-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/60">
-          <p>&copy; 2026 {companyInfo.name}</p>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/privacy"
-              className="hover:text-white transition-colors"
-            >
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms
-            </Link>
+        {/* 3. Bottom Bar */}
+        <div className="border-t border-white/10">
+          <div className="mx-auto max-w-[1216px] px-5 py-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/60">
+            <p>&copy; 2026 {companyInfo.name}</p>
+            <div className="flex items-center gap-6">
+              <Link
+                href="/privacy"
+                className="hover:text-white transition-colors"
+              >
+                Privacy
+              </Link>
+              <Link href="/terms" className="hover:text-white transition-colors">
+                Terms
+              </Link>
+            </div>
           </div>
         </div>
       </div>

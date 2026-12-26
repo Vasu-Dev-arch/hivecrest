@@ -5,31 +5,31 @@ export default function RecognitionStrip() {
   return (
     <section
       aria-label="Official Recognition"
-      className="border-t border-line bg-canvas py-12 lg:py-16"
+      className="border-t border-line bg-canvas py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8 flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-16 lg:gap-24">
-        <div className="flex flex-col items-center gap-2.5 text-center">
+      <div className="mx-auto max-w-[1216px] px-5 md:px-8 flex flex-col items-center justify-center gap-12 sm:flex-row sm:gap-20 lg:gap-28">
+        <div className="group flex flex-col items-center gap-3 text-center transition-transform duration-300 ease-out hover:-translate-y-1.5">
           <Image
             src={brandAssets.dpiit.src}
             alt={brandAssets.dpiit.alt}
             width={brandAssets.dpiit.width}
             height={brandAssets.dpiit.height}
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-24 sm:h-28 md:h-32 w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105"
           />
-          <span className="text-xs font-medium text-body">
+          <span className="text-sm font-medium text-body transition-colors duration-300 group-hover:text-ink">
             DPIIT &ndash; Recognised Startup
           </span>
         </div>
 
-        <div className="flex flex-col items-center gap-2.5 text-center">
+        <div className="group flex flex-col items-center gap-3 text-center transition-transform duration-300 ease-out hover:-translate-y-1.5">
           <Image
             src={brandAssets.itnt.src}
             alt={brandAssets.itnt.alt}
             width={brandAssets.itnt.width}
             height={brandAssets.itnt.height}
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-24 sm:h-28 md:h-32 w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105"
           />
-          <span className="text-xs font-medium text-body">
+          <span className="text-sm font-medium text-body transition-colors duration-300 group-hover:text-ink">
             Incubated at iTNT Hub
           </span>
         </div>
