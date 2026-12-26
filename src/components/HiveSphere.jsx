@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "framer-motion";
 
 const CENTER = 250;
@@ -70,7 +70,15 @@ const SPHERE_ROWS = Array.from({ length: HALF_ROWS * 2 + 1 }, (_, rowIndex) => {
   return { rowIndex, cells };
 });
 
-function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }) {
+function SphereRow({
+  rowIndex,
+  cells,
+  scrollYProgress,
+  pointer,
+  prefersReduced,
+  isHovering,
+  hasEntered,
+}) {
   const scrollOffsetY = useTransform(
     scrollYProgress,
     [0, 1],
@@ -90,42 +98,70 @@ function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }
             : { duration: 0.58, delay: 0.12 + fromBottom * 0.045, ease: EASE }
         }
       >
-        {cells.map((cell) => {
-          let liftY = 0;
-          let scale = cell.baseScale;
-          let activeFill = cell.fill;
+        <motion.g
+          stroke="#F2D680"
+          strokeWidth={1.15}
+          strokeLinejoin="round"
+          initial={prefersReduced ? false : { y: 0, strokeOpacity: 0 }}
+          animate={
+            prefersReduced || isHovering
+              ? { y: 0, strokeOpacity: 0 }
+              : {
+                  y: [0, -3.5, 0],
+                  strokeOpacity: [0, 0.55, 0],
+                }
+          }
+          transition={
+            prefersReduced
+              ? { duration: 0 }
+              : isHovering
+              ? { duration: 0.28, ease: EASE }
+              : {
+                  duration: 0.95,
+                  delay: (hasEntered ? 0.35 : 1.45) + fromBottom * 0.08,
+                  repeat: Infinity,
+                  repeatDelay: 3.6,
+                  ease: "easeInOut",
+                }
+          }
+        >
+          {cells.map((cell) => {
+            let liftY = 0;
+            let scale = cell.baseScale;
+            let activeFill = cell.fill;
 
-          if (!prefersReduced && pointer) {
-            const dist = Math.hypot(cell.x - pointer.x, cell.y - pointer.y);
-            if (dist < HOVER_RADIUS) {
-              const influence = 1 - dist / HOVER_RADIUS;
-              liftY = -(influence * 5.5);
-              scale = cell.baseScale * (1 + influence * 0.08);
-              if (influence > 0.45) {
-                activeFill = cell.rowIndex <= 5 ? "#F2D680" : "#E2B959";
+            if (!prefersReduced && pointer) {
+              const dist = Math.hypot(cell.x - pointer.x, cell.y - pointer.y);
+              if (dist < HOVER_RADIUS) {
+                const influence = 1 - dist / HOVER_RADIUS;
+                liftY = -(influence * 5.5);
+                scale = cell.baseScale * (1 + influence * 0.08);
+                if (influence > 0.45) {
+                  activeFill = cell.rowIndex <= 5 ? "#F2D680" : "#E2B959";
+                }
               }
             }
-          }
 
-          return (
-            <polygon
-              key={cell.id}
-              points={HEX_POINTS}
-              fill={activeFill}
-              transform={`translate(${cell.x} ${(cell.y + liftY).toFixed(
-                2
-              )}) scale(${scale.toFixed(3)})`}
-              style={
-                prefersReduced
-                  ? undefined
-                  : {
-                      transition:
-                        "transform 220ms cubic-bezier(0.22, 1, 0.36, 1), fill 220ms ease",
-                    }
-              }
-            />
-          );
-        })}
+            return (
+              <polygon
+                key={cell.id}
+                points={HEX_POINTS}
+                fill={activeFill}
+                transform={`translate(${cell.x} ${(cell.y + liftY).toFixed(
+                  2
+                )}) scale(${scale.toFixed(3)})`}
+                style={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        transition:
+                          "transform 220ms cubic-bezier(0.22, 1, 0.36, 1), fill 220ms ease",
+                      }
+                }
+              />
+            );
+          })}
+        </motion.g>
       </motion.g>
     </motion.g>
   );
@@ -134,7 +170,17 @@ function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }
 export default function HiveSphere({ scrollYProgress }) {
   const svgRef = useRef(null);
   const [pointer, setPointer] = useState(null);
+  const [hasEntered, setHasEntered] = useState(false);
   const prefersReduced = useReducedMotion();
+  const isHovering = pointer !== null;
+
+  useEffect(() => {
+    if (prefersReduced) return undefined;
+    const timer = setTimeout(() => {
+      setHasEntered(true);
+    }, 1400);
+    return () => clearTimeout(timer);
+  }, [prefersReduced]);
 
   const handlePointerMove = (event) => {
     if (prefersReduced || !svgRef.current) return;
@@ -160,16 +206,35 @@ export default function HiveSphere({ scrollYProgress }) {
       onPointerLeave={handlePointerLeave}
       className="block h-auto w-full select-none"
     >
-      {SPHERE_ROWS.map(({ rowIndex, cells }) => (
-        <SphereRow
-          key={rowIndex}
-          rowIndex={rowIndex}
-          cells={cells}
-          scrollYProgress={scrollYProgress}
-          pointer={pointer}
-          prefersReduced={Boolean(prefersReduced)}
-        />
-      ))}
+      <motion.g
+        initial={false}
+        animate={prefersReduced || isHovering ? { y: 0 } : { y: [0, -4, 0] }}
+        transition={
+          prefersReduced
+            ? { duration: 0 }
+            : isHovering
+            ? { duration: 0.35, ease: EASE }
+            : {
+                duration: 6,
+                delay: hasEntered ? 0.2 : 1.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
+      >
+        {SPHERE_ROWS.map(({ rowIndex, cells }) => (
+          <SphereRow
+            key={rowIndex}
+            rowIndex={rowIndex}
+            cells={cells}
+            scrollYProgress={scrollYProgress}
+            pointer={pointer}
+            prefersReduced={Boolean(prefersReduced)}
+            isHovering={isHovering}
+            hasEntered={hasEntered}
+          />
+        ))}
+      </motion.g>
     </svg>
   );
 }
