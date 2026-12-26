@@ -39,7 +39,7 @@ const initialFormState = {
   fullName: "",
   workEmail: "",
   organization: "",
-  interest: "Fleet Management System",
+  interest: "",
   message: "",
 };
 
@@ -113,9 +113,9 @@ function ContactFormInner() {
             <div>
               <label
                 htmlFor="fullName"
-                className="block font-mono text-[11px] uppercase tracking-wider text-body mb-1.5"
+                className="block font-sans text-xs font-medium text-body mb-1.5"
               >
-                Full Name <span className="text-gold-text">*</span>
+                Full name <span className="text-gold-text">*</span>
               </label>
               <input
                 id="fullName"
@@ -132,9 +132,9 @@ function ContactFormInner() {
             <div>
               <label
                 htmlFor="workEmail"
-                className="block font-mono text-[11px] uppercase tracking-wider text-body mb-1.5"
+                className="block font-sans text-xs font-medium text-body mb-1.5"
               >
-                Work Email <span className="text-gold-text">*</span>
+                Work email <span className="text-gold-text">*</span>
               </label>
               <input
                 id="workEmail"
@@ -153,10 +153,10 @@ function ContactFormInner() {
             <div>
               <label
                 htmlFor="organization"
-                className="block font-mono text-[11px] uppercase tracking-wider text-body mb-1.5"
+                className="block font-sans text-xs font-medium text-body mb-1.5"
               >
                 Organization{" "}
-                <span className="text-body/70 font-normal">(Optional)</span>
+                <span className="text-body/70 font-normal">(optional)</span>
               </label>
               <input
                 id="organization"
@@ -172,17 +172,21 @@ function ContactFormInner() {
             <div>
               <label
                 htmlFor="interest"
-                className="block font-mono text-[11px] uppercase tracking-wider text-body mb-1.5"
+                className="block font-sans text-xs font-medium text-body mb-1.5"
               >
-                Platform / Interest
+                Platform / interest
               </label>
               <select
                 id="interest"
                 name="interest"
+                required
                 value={formData.interest}
                 onChange={handleChange}
                 className="w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none transition-colors"
               >
+                <option value="" disabled>
+                  Select a platform
+                </option>
                 {areaOptions.map((option) => (
                   <option key={option} value={option}>
                     {option}
@@ -195,7 +199,7 @@ function ContactFormInner() {
           <div>
             <label
               htmlFor="message"
-              className="block font-mono text-[11px] uppercase tracking-wider text-body mb-1.5"
+              className="block font-sans text-xs font-medium text-body mb-1.5"
             >
               Message <span className="text-gold-text">*</span>
             </label>
@@ -244,16 +248,16 @@ function ContactFormInner() {
 
           <dl className="rounded-md border border-line bg-stone p-5 space-y-3 text-sm">
             <div className="grid sm:grid-cols-3 gap-1">
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-body">
-                Full Name
+              <dt className="font-sans text-xs font-medium text-body">
+                Full name
               </dt>
               <dd className="sm:col-span-2 font-medium text-ink">
                 {submittedData.fullName}
               </dd>
             </div>
             <div className="grid sm:grid-cols-3 gap-1">
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-body">
-                Work Email
+              <dt className="font-sans text-xs font-medium text-body">
+                Work email
               </dt>
               <dd className="sm:col-span-2 text-ink">
                 {submittedData.workEmail}
@@ -261,7 +265,7 @@ function ContactFormInner() {
             </div>
             {submittedData.organization && (
               <div className="grid sm:grid-cols-3 gap-1">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-body">
+                <dt className="font-sans text-xs font-medium text-body">
                   Organization
                 </dt>
                 <dd className="sm:col-span-2 text-ink">
@@ -270,7 +274,7 @@ function ContactFormInner() {
               </div>
             )}
             <div className="grid sm:grid-cols-3 gap-1">
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-body">
+              <dt className="font-sans text-xs font-medium text-body">
                 Interest
               </dt>
               <dd className="sm:col-span-2 font-medium text-gold-text">
@@ -278,7 +282,7 @@ function ContactFormInner() {
               </dd>
             </div>
             <div className="grid sm:grid-cols-3 gap-1 pt-2 border-t border-line">
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-body">
+              <dt className="font-sans text-xs font-medium text-body">
                 Message
               </dt>
               <dd className="sm:col-span-2 text-ink whitespace-pre-wrap leading-relaxed">
@@ -312,19 +316,19 @@ function ContactFormInner() {
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 -mt-6 rounded-t-[24px] bg-obsidian text-white/70">
+    <footer className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white/70">
       {/* 1. Dedicated Recognition Strip (only place DPIIT & iTNT appear site-wide) */}
       <div className="border-b border-white/10">
         <div className="mx-auto max-w-[1216px] px-5 py-8 md:px-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-24 items-center justify-center rounded-md bg-white px-2.5 py-1.5 shrink-0">
+              <div className="flex items-center justify-center rounded-md bg-white px-3 py-2 shrink-0">
                 <Image
                   src={brandAssets.dpiit.src}
                   alt={brandAssets.dpiit.alt}
                   width={brandAssets.dpiit.width}
                   height={brandAssets.dpiit.height}
-                  className="h-9 w-auto object-contain"
+                  className="h-12 w-auto object-contain"
                 />
               </div>
               <span className="text-sm font-medium text-white">
@@ -333,13 +337,13 @@ export function SiteFooter() {
             </div>
 
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-24 items-center justify-center rounded-md bg-white px-2.5 py-1.5 shrink-0">
+              <div className="flex items-center justify-center rounded-md bg-white px-3 py-2 shrink-0">
                 <Image
                   src={brandAssets.itnt.src}
                   alt={brandAssets.itnt.alt}
                   width={brandAssets.itnt.width}
                   height={brandAssets.itnt.height}
-                  className="h-9 w-auto object-contain"
+                  className="h-12 w-auto object-contain"
                 />
               </div>
               <span className="text-sm font-medium text-white">
@@ -373,7 +377,7 @@ export function SiteFooter() {
 
         {/* Navigation */}
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
+          <h3 className="font-sans text-sm font-semibold text-white">
             Navigation
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -392,8 +396,8 @@ export function SiteFooter() {
 
         {/* Flagship Platforms */}
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
-            In-House Products
+          <h3 className="font-sans text-sm font-semibold text-white">
+            In-house products
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {platforms.map((p) => (
@@ -411,7 +415,7 @@ export function SiteFooter() {
 
         {/* Contact */}
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-white">
+          <h3 className="font-sans text-sm font-semibold text-white">
             Contact
           </h3>
           <div className="mt-4 space-y-2.5 text-sm text-white/70">
@@ -436,7 +440,7 @@ export function SiteFooter() {
                 </p>
               ))}
             </div>
-            <p className="font-mono text-[11px] text-white/60 pt-1">
+            <p className="font-sans text-xs text-white/60 pt-1">
               {companyInfo.contact.hours}
             </p>
           </div>
@@ -499,8 +503,8 @@ export default function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-text">
-                    Registered Office
+                  <dt className="font-sans text-xs font-medium text-gold-text">
+                    Registered office
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-ink leading-relaxed">
                     {companyInfo.contact.address}
@@ -515,7 +519,7 @@ export default function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-text">
+                  <dt className="font-sans text-xs font-medium text-gold-text">
                     Email
                   </dt>
                   <dd className="mt-1 flex flex-wrap items-center justify-between gap-2">
@@ -528,7 +532,7 @@ export default function ContactFooter() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-line bg-canvas hover:bg-stone px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-body transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-line bg-canvas hover:bg-stone px-2.5 py-1 font-sans text-xs font-medium text-body transition-colors cursor-pointer shrink-0"
                     >
                       {copiedEmail ? (
                         <span className="inline-flex items-center gap-1 text-gold-text">
@@ -553,7 +557,7 @@ export default function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-text">
+                  <dt className="font-sans text-xs font-medium text-gold-text">
                     Phone
                   </dt>
                   <dd className="mt-1 flex flex-col gap-1">
@@ -577,8 +581,8 @@ export default function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-text">
-                    Business Hours
+                  <dt className="font-sans text-xs font-medium text-gold-text">
+                    Business hours
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-ink">
                     {companyInfo.contact.hours}

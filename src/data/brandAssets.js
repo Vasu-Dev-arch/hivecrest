@@ -1,20 +1,20 @@
 export const brandAssets = {
   logo: {
     src: "/assets/Hivecrest_Logo.png",
-    width: 174,
-    height: 121,
+    width: 85,
+    height: 85,
     alt: "Hivecrest Technologies",
   },
   dpiit: {
     src: "/assets/DPIIT.png",
-    width: 400,
-    height: 400,
+    width: 380,
+    height: 145,
     alt: "DPIIT – Recognised Startup",
   },
   itnt: {
     src: "/assets/itnt.png",
-    width: 200,
-    height: 200,
+    width: 121,
+    height: 168,
     alt: "Incubated at iTNT Hub",
   },
   founderPortrait: {

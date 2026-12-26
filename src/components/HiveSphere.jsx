@@ -4,77 +4,80 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "framer-motion";
 
 const CENTER = 250;
-const SPHERE_R = 212;
-const KEEP_R = 198;
-const HEX_R = 17.5;
-const DX = 40.5;
-const DY = 35.5;
-const MID = 5;
-const HOVER_RADIUS = 115;
+const R = 202;
+const S0 = 16.5;
+const DX = 34;
+const DY = 29.5;
+const A = 8;
+const LAMBDA = 210;
+const HALF_ROWS = 6;
+const HOVER_RADIUS = 110;
 const EASE = [0.22, 1, 0.36, 1];
 
-// Pointy-top unit hexagon centered at (0, 0)
+// Pointy-top unit hexagon centered at (0, 0) at centre cell radius S0
 const HEX_POINTS = Array.from({ length: 6 }, (_, k) => {
   const angle = (Math.PI / 3) * k - Math.PI / 2;
-  return `${(HEX_R * Math.cos(angle)).toFixed(2)},${(
-    HEX_R * Math.sin(angle)
-  ).toFixed(2)}`;
+  return `${(S0 * Math.cos(angle)).toFixed(2)},${(S0 * Math.sin(angle)).toFixed(
+    2
+  )}`;
 }).join(" ");
 
-// 11 horizontal strata: crown gold (0) -> solid obsidian base (10)
+// 13 horizontal strata: crown highlight gold (0) -> solid obsidian base (12)
 const ROW_COLORS = [
-  "#EBD083", // 0 - crown highlight gold
-  "#E2B959", // 1 - gold-bright
-  "#D4A43C", // 2
-  "#C28F28", // 3
-  "#A8761A", // 4 - brand gold
-  "#8A6012", // 5 - burnished gold-text
-  "#6B4A12", // 6 - deep bronze
-  "#4A3512", // 7
-  "#2F2516", // 8
-  "#1D1A15", // 9 - warm raised charcoal
-  "#12110F", // 10 - solid obsidian base
+  "#F0D68A", // 0 - crown highlight
+  "#EBD083", // 1
+  "#E2B959", // 2 - gold-bright
+  "#D4A43C", // 3
+  "#C28F28", // 4
+  "#A8761A", // 5 - brand gold
+  "#8A6012", // 6 - gold-text
+  "#6B4A12", // 7 - deep bronze
+  "#4A3512", // 8
+  "#332715", // 9
+  "#231D15", // 10
+  "#191612", // 11 - warm raised charcoal
+  "#12110F", // 12 - solid obsidian base
 ];
 
-// Parametric honeycomb sphere grouped by row (computed once at module load)
-const SPHERE_ROWS = Array.from({ length: 11 }, (_, row) => {
-  const y0 = CENTER + (row - MID) * DY;
+// Parametric honeycomb sphere with tight wave-offset rows & edge scaling:
+//   offset = A * sin(2π * x / λ)
+//   size   = s0 * (0.55 + 0.45 * √(1 − (d / R)²))
+const SPHERE_ROWS = Array.from({ length: HALF_ROWS * 2 + 1 }, (_, rowIndex) => {
+  const row = rowIndex - HALF_ROWS;
+  const y0 = CENTER + row * DY;
   const cells = [];
 
-  for (let col = -6; col <= 6; col += 1) {
-    const x = CENTER + col * DX + (row % 2 === 1 ? DX / 2 : 0);
-    const waveY = Math.sin((x - CENTER) / 72) * 5.5;
-    const y = y0 + waveY;
-    const dist = Math.hypot(x - CENTER, y - CENTER);
+  for (let col = -7; col <= 7; col += 1) {
+    const x = CENTER + col * DX + (Math.abs(row) % 2 === 1 ? DX / 2 : 0);
+    const offset = A * Math.sin((2 * Math.PI * (x - CENTER)) / LAMBDA);
+    const y = y0 + offset;
+    const d = Math.hypot(x - CENTER, y - CENTER);
 
-    if (dist <= KEEP_R) {
-      const baseScale = Number(
-        (0.72 + 0.28 * Math.sqrt(Math.max(0, 1 - (dist / SPHERE_R) ** 2))).toFixed(
-          3
-        )
-      );
+    if (d <= R) {
+      const size = S0 * (0.55 + 0.45 * Math.sqrt(Math.max(0, 1 - (d / R) ** 2)));
+      const baseScale = Number((size / S0).toFixed(3));
       cells.push({
         id: `${row}-${col}`,
-        row,
+        rowIndex,
         x: Number(x.toFixed(2)),
         y: Number(y.toFixed(2)),
         baseScale,
-        fill: ROW_COLORS[row],
+        fill: ROW_COLORS[rowIndex],
       });
     }
   }
 
-  return { rowIndex: row, cells };
+  return { rowIndex, cells };
 });
 
 function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }) {
   const scrollOffsetY = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, (rowIndex - MID) * 5.5]
+    [0, (rowIndex - HALF_ROWS) * 5]
   );
-  const fromBottom = 10 - rowIndex;
-  const startX = rowIndex % 2 === 0 ? -28 : 28;
+  const fromBottom = HALF_ROWS * 2 - rowIndex;
+  const startX = rowIndex % 2 === 0 ? -26 : 26;
 
   return (
     <motion.g style={prefersReduced ? undefined : { y: scrollOffsetY }}>
@@ -84,7 +87,7 @@ function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }
         transition={
           prefersReduced
             ? { duration: 0 }
-            : { duration: 0.62, delay: 0.14 + fromBottom * 0.055, ease: EASE }
+            : { duration: 0.58, delay: 0.12 + fromBottom * 0.045, ease: EASE }
         }
       >
         {cells.map((cell) => {
@@ -93,13 +96,13 @@ function SphereRow({ rowIndex, cells, scrollYProgress, pointer, prefersReduced }
           let activeFill = cell.fill;
 
           if (!prefersReduced && pointer) {
-            const d = Math.hypot(cell.x - pointer.x, cell.y - pointer.y);
-            if (d < HOVER_RADIUS) {
-              const influence = 1 - d / HOVER_RADIUS;
-              liftY = -(influence * 6.5);
-              scale = cell.baseScale * (1 + influence * 0.09);
+            const dist = Math.hypot(cell.x - pointer.x, cell.y - pointer.y);
+            if (dist < HOVER_RADIUS) {
+              const influence = 1 - dist / HOVER_RADIUS;
+              liftY = -(influence * 5.5);
+              scale = cell.baseScale * (1 + influence * 0.08);
               if (influence > 0.45) {
-                activeFill = cell.row <= 4 ? "#F2D680" : "#E2B959";
+                activeFill = cell.rowIndex <= 5 ? "#F2D680" : "#E2B959";
               }
             }
           }

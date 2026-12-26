@@ -5,7 +5,7 @@ export default function AboutVision() {
   return (
     <section
       id="about"
-      className="relative z-10 -mt-6 rounded-t-[24px] bg-obsidian text-white py-16 lg:py-20 scroll-mt-[72px]"
+      className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white py-16 lg:py-20 scroll-mt-[72px]"
     >
       <span id="vision" className="sr-only" />
       <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">

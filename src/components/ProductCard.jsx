@@ -10,14 +10,14 @@ export default function ProductCard({
   const cardClass = `group flex flex-col overflow-hidden rounded-[12px] border border-line bg-canvas transition-colors duration-200 hover:border-gold ${className}`;
 
   const topVisual = product.imageMeta ? (
-    <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-line bg-obsidian">
+    <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-line bg-white">
       <Image
         src={product.imageMeta.src}
         alt={product.name}
         width={product.imageMeta.width}
         height={product.imageMeta.height}
         sizes="(min-width: 1024px) 33vw, 82vw"
-        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+        className="h-full w-full object-contain scale-[1.15] transition-transform duration-300 group-hover:scale-[1.18] motion-reduce:transition-none"
       />
     </div>
   ) : (

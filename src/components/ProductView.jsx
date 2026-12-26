@@ -98,7 +98,7 @@ export default function ProductView({ platform, otherProducts }) {
       </section>
 
       {/* 4. Operational Value Band (Overlapping Solid Obsidian) */}
-      <section className="relative z-10 -mt-6 rounded-t-[24px] bg-obsidian text-white py-20 lg:py-28">
+      <section className="relative z-10 -mt-6 rounded-t-[24px] overflow-x-clip bg-obsidian text-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8">
           <Rise>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em] leading-[1.08] text-white">

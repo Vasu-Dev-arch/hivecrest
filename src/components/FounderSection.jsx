@@ -30,18 +30,18 @@ export default function FounderSection() {
             </h2>
           </Rise>
 
-          <div className="mt-6 overflow-hidden rounded-[12px] border border-line bg-stone aspect-square">
+          <div className="mt-6">
             {portrait ? (
               <Image
                 src={portrait.src}
                 alt={founderMessage.name}
                 width={portrait.width}
                 height={portrait.height}
-                sizes="(min-width: 1024px) 360px, 100vw"
-                className="h-full w-full object-cover object-top"
+                sizes="(min-width: 1024px) 340px, 100vw"
+                className="block h-auto w-full max-w-[340px]"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-stone">
+              <div className="flex aspect-square max-w-[340px] items-center justify-center rounded-full bg-stone">
                 <span className="font-display text-3xl font-semibold text-ink">
                   {initials}
                 </span>
