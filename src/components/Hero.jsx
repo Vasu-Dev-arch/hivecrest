@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award, Building2 } from "lucide-react";
 import { companyInfo } from "@/data/siteContent";
-import { platforms } from "@/data/platforms";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -61,8 +59,8 @@ export default function Hero() {
     companyInfo.about.match(/^[^.!?]+[.!?]/)?.[0]?.trim() || companyInfo.about;
 
   return (
-    <section className="bg-canvas pt-20 pb-0 lg:pt-28">
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 pb-14 lg:pb-16">
+    <section className="bg-canvas border-b border-line pt-20 pb-14 lg:pt-24 lg:pb-14">
+      <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
         {/* Headline */}
         <div className="lg:col-span-10">
           <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
@@ -85,9 +83,9 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Lead Copy & CTAs */}
+        {/* Lead Copy, CTAs & Official Recognition */}
         <motion.div
-          className="lg:col-span-6"
+          className="lg:col-span-8"
           initial={prefersReduced ? false : { y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={
@@ -116,62 +114,18 @@ export default function Hero() {
               Get in Touch
             </a>
           </div>
-        </motion.div>
 
-        {/* Official Recognition */}
-        <motion.div
-          className="lg:col-start-10 lg:col-span-3 flex flex-col justify-end gap-4"
-          initial={prefersReduced ? false : { y: 16, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={
-            prefersReduced
-              ? { duration: 0 }
-              : { duration: 0.5, delay: 0.35, ease: EASE }
-          }
-        >
-          {companyInfo.credentials.map((credential, index) => (
-            <RecognitionBadge
-              key={credential.label}
-              label={credential.label}
-              badgeUrl={credential.badgeUrl}
-              index={index}
-            />
-          ))}
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {companyInfo.credentials.map((credential, index) => (
+              <RecognitionBadge
+                key={credential.label}
+                label={credential.label}
+                badgeUrl={credential.badgeUrl}
+                index={index}
+              />
+            ))}
+          </div>
         </motion.div>
-      </div>
-
-      {/* Bottom 3-Cell Platform Index */}
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 border-y border-line md:divide-x divide-line">
-          {platforms.map((p, i) => (
-            <motion.div
-              key={p.slug}
-              initial={prefersReduced ? false : { y: 12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={
-                prefersReduced
-                  ? { duration: 0 }
-                  : { duration: 0.45, delay: 0.6 + i * 0.08, ease: EASE }
-              }
-            >
-              <Link
-                href={`/products/${p.slug}`}
-                className="group flex h-full flex-col justify-between gap-4 py-6 md:px-6 md:first:pl-0 md:last:pr-0 hover:bg-stone transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-display text-lg font-semibold tracking-tight text-ink">
-                    {p.name}
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 text-gold-text shrink-0 mt-1 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="text-sm leading-6 text-body">{p.tagline}</p>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );
