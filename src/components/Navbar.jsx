@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { brandAssets } from "@/data/brandAssets";
 import { platforms } from "@/data/platforms";
+import { ScrollProgressBeam } from "@/components/MotionFlow";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -304,7 +305,7 @@ export default function Navbar() {
               aria-current={activeTab === "partners" ? "page" : undefined}
               className={linkClass("partners")}
             >
-              <span>Partners</span>
+              <span>Our Collaborations</span>
               {activeTab === "partners" && (
                 <span
                   className="absolute inset-x-0 bottom-0 h-[2px] bg-gold"
@@ -431,7 +432,7 @@ export default function Navbar() {
                       : "text-ink hover:text-gold-text"
                   }`}
                 >
-                  Partners
+                  Our Collaborations
                 </Link>
 
                 <Link
@@ -472,6 +473,8 @@ export default function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
+      <ScrollProgressBeam />
     </header>
   );
 }

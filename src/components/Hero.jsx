@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { companyInfo } from "@/data/siteContent";
 import HiveSphere from "@/components/HiveSphere";
@@ -23,17 +29,38 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
+  const smoothExit = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const copyY = useTransform(smoothExit, [0, 0.9], [0, -64]);
+  const copyOpacity = useTransform(smoothExit, [0, 0.68], [1, 0]);
+  const copyScale = useTransform(smoothExit, [0, 0.9], [1, 0.95]);
+
+  const sphereY = useTransform(smoothExit, [0, 1], [0, 48]);
+  const sphereScale = useTransform(smoothExit, [0, 0.9], [1, 0.9]);
+  const sphereOpacity = useTransform(smoothExit, [0, 0.78], [1, 0]);
+
   const firstSentenceAbout =
     companyInfo.about.match(/^[^.!?]+[.!?]/)?.[0]?.trim() || companyInfo.about;
 
   return (
     <section
       ref={heroRef}
-      className="relative overflow-x-clip border-b border-line bg-canvas pt-8 pb-10 md:pt-14 md:pb-12 lg:pt-20 lg:pb-14"
+      className="relative flex min-h-[calc(100svh-64px+24px)] lg:min-h-[calc(100svh-72px+24px)] items-center overflow-x-clip border-b border-line bg-canvas pt-8 pb-16 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20"
     >
-      <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-        {/* Left Column: Editorial Statement & CTAs */}
-        <div className="lg:col-span-6 relative z-10">
+      <div className="mx-auto max-w-[1216px] w-full px-5 md:px-8 grid grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
+        {/* Left Column: Editorial Statement & CTAs (outer scroll-exit, inner landing) */}
+        <motion.div
+          style={
+            prefersReduced
+              ? undefined
+              : { y: copyY, opacity: copyOpacity, scale: copyScale }
+          }
+          className="lg:col-span-6 relative z-10 will-change-transform"
+        >
           <h1 className="font-display text-[clamp(2.15rem,9.8vw,2.85rem)] md:text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[1.02] md:leading-[0.98] tracking-[-0.04em] text-ink">
             {headlineLines.map((line, i) => (
               <motion.span
@@ -101,14 +128,21 @@ export default function Hero() {
               <HiveSphere scrollYProgress={scrollYProgress} />
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Parametric Honeycomb Sphere (Desktop/Tablet Preserved) */}
-        <div className="hidden md:flex lg:col-span-6 items-center justify-center lg:justify-end">
-          <div className="w-full max-w-[400px] lg:max-w-[500px] lg:-mr-10 xl:-mr-16">
+        <motion.div
+          style={
+            prefersReduced
+              ? undefined
+              : { y: sphereY, scale: sphereScale, opacity: sphereOpacity }
+          }
+          className="hidden md:flex lg:col-span-6 items-center justify-center lg:justify-end will-change-transform"
+        >
+          <div className="w-full max-w-[400px] lg:max-w-[min(500px,64svh)] lg:-mr-10 xl:-mr-16">
             <HiveSphere scrollYProgress={scrollYProgress} />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

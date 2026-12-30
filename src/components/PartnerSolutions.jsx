@@ -23,7 +23,7 @@ import {
   partnerMeta,
   partnerProducts,
 } from "@/data/partnerProducts";
-import Rise from "@/components/Rise";
+import { KineticHeading, StaggerBlock } from "@/components/MotionFlow";
 
 const domainIconMap = {
   "Education Management": GraduationCap,
@@ -168,85 +168,95 @@ export default function PartnerSolutions() {
         <div className="sticky top-[72px] flex min-h-[calc(100svh-72px)] flex-col justify-center py-8">
           {/* Centered Header */}
           <div className="mx-auto w-full max-w-[1216px] px-8 text-center">
-            <Rise>
-              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
-                Partner Solutions
-              </h2>
+            <KineticHeading
+              as="h2"
+              className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink"
+            >
+              Our Collaborations
+            </KineticHeading>
+            <StaggerBlock delay={0.1} y={16}>
               <p className="mt-3 mx-auto text-[17px] leading-7 font-normal text-body max-w-[58ch]">
                 Developed in collaboration with {partnerMeta.partnerName},
                 presented separately from Hivecrest&apos;s in-house products.
               </p>
-            </Rise>
+            </StaggerBlock>
           </div>
 
           {/* Horizontal Card Viewport */}
-          <div
-            ref={viewportRef}
-            className={`relative mt-8 w-full py-2 ${
-              prefersReduced ? "overflow-x-auto" : "overflow-x-clip"
-            }`}
-          >
-            <motion.div
-              ref={railRef}
-              style={{ x: prefersReduced ? 0 : railX }}
-              className="flex w-max items-stretch gap-7 px-[max(2rem,calc((100vw-1216px)/2+2rem))]"
+          <StaggerBlock delay={0.16} y={24} className="w-full">
+            <div
+              ref={viewportRef}
+              className={`relative mt-8 w-full py-2 ${
+                prefersReduced ? "overflow-x-auto" : "overflow-x-clip"
+              }`}
             >
-              {featuredPartnerProducts.map((p) => (
-                <PartnerCard
-                  key={p.slug}
-                  product={p}
-                  cardWidthClass="lg:w-[300px] xl:w-[330px] snap-start"
-                />
-              ))}
-            </motion.div>
-          </div>
+              <motion.div
+                ref={railRef}
+                style={{ x: prefersReduced ? 0 : railX }}
+                className="flex w-max items-stretch gap-7 px-[max(2rem,calc((100vw-1216px)/2+2rem))]"
+              >
+                {featuredPartnerProducts.map((p) => (
+                  <PartnerCard
+                    key={p.slug}
+                    product={p}
+                    cardWidthClass="lg:w-[300px] xl:w-[330px] snap-start"
+                  />
+                ))}
+              </motion.div>
+            </div>
+          </StaggerBlock>
 
           {/* Centered View All Link */}
-          <div className="mt-6 flex justify-center px-8">
+          <StaggerBlock delay={0.2} y={14} className="mt-6 flex justify-center px-8">
             <Link
               href="/collaboration"
               className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 transition-colors hover:text-gold-text focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
             >
-              <span>View all {partnerProducts.length} solutions</span>
+              <span>View all {partnerProducts.length} collaborations</span>
               <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
             </Link>
-          </div>
+          </StaggerBlock>
         </div>
       </div>
 
       {/* Mobile & Tablet Swipe Showcase */}
       <div className="lg:hidden">
         <div className="mx-auto max-w-[1216px] px-5 md:px-8 text-center">
-          <Rise>
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
-              Partner Solutions
-            </h2>
+          <KineticHeading
+            as="h2"
+            className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink"
+          >
+            Our Collaborations
+          </KineticHeading>
+          <StaggerBlock delay={0.1} y={16}>
             <p className="mt-3 mx-auto text-[16px] sm:text-[17px] leading-7 font-normal text-body max-w-[58ch]">
               Developed in collaboration with {partnerMeta.partnerName},
               presented separately from Hivecrest&apos;s in-house products.
             </p>
-          </Rise>
+          </StaggerBlock>
         </div>
 
-        <div
-          ref={mobileScrollerRef}
-          onScroll={handleMobileScroll}
-          className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth px-[9vw] sm:px-8 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {featuredPartnerProducts.map((p) => (
-            <PartnerCard
-              key={p.slug}
-              product={p}
-              cardWidthClass="w-[82vw] max-w-[320px] snap-center"
-            />
-          ))}
-        </div>
+        <StaggerBlock delay={0.15} y={24}>
+          <div
+            ref={mobileScrollerRef}
+            onScroll={handleMobileScroll}
+            className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth px-[9vw] sm:px-8 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {featuredPartnerProducts.map((p) => (
+              <PartnerCard
+                key={p.slug}
+                product={p}
+                cardWidthClass="w-[82vw] max-w-[320px] snap-center"
+              />
+            ))}
+          </div>
+        </StaggerBlock>
 
         {/* Interactive Gold Progress Dots */}
         <div
           className="mt-5 flex items-center justify-center gap-2"
           role="tablist"
-          aria-label="Partner solution slides"
+          aria-label="Our Collaborations slides"
         >
           {featuredPartnerProducts.map((p, idx) => {
             const isActive = idx === activeSlide;
@@ -277,7 +287,7 @@ export default function PartnerSolutions() {
             href="/collaboration"
             className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-ink underline underline-offset-4 transition-colors hover:text-gold-text focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
           >
-            <span>View all {partnerProducts.length} solutions</span>
+            <span>View all {partnerProducts.length} collaborations</span>
             <ArrowRight className="h-4 w-4 text-gold-text" aria-hidden="true" />
           </Link>
         </div>

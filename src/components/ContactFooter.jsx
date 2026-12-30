@@ -18,6 +18,11 @@ import {
 import { brandAssets } from "@/data/brandAssets";
 import { companyInfo } from "@/data/siteContent";
 import { getPlatform, platforms } from "@/data/platforms";
+import {
+  KineticHeading,
+  SectionReveal,
+  StaggerBlock,
+} from "@/components/MotionFlow";
 
 const areaOptions = [
   "Fleet Management System",
@@ -28,9 +33,9 @@ const areaOptions = [
 ];
 
 const footerNavLinks = [
+  { label: "Vision", href: "/#about" },
   { label: "Solutions", href: "/#works" },
-  { label: "Partners", href: "/collaboration" },
-  { label: "Vision & Mission", href: "/#about" },
+  { label: "Our Collaborations", href: "/collaboration" },
   { label: "Founder's Desk", href: "/#founder" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -323,14 +328,10 @@ function ContactFormInner({ initialInterest }) {
 export function SiteFooter() {
   return (
     <footer className="relative z-10 -mt-6 rounded-t-[20px] lg:rounded-t-[24px] overflow-hidden bg-obsidian text-white/70">
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-0 bg-[length:260px_auto] sm:bg-[length:340px_auto] lg:bg-[length:420px_auto] bg-center bg-no-repeat opacity-[0.14] lg:bg-fixed"
-        style={{ backgroundImage: "url('/assets/hivecrest.webp')" }}
-      />
       <div className="relative z-10">
         {/* Main 4-Column Footer Body */}
-        <div className="mx-auto max-w-[1216px] px-5 py-12 lg:py-14 md:px-8 grid grid-cols-1 gap-8 lg:gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerBlock y={20}>
+          <div className="mx-auto max-w-[1216px] px-5 py-12 lg:py-14 md:px-8 grid grid-cols-1 gap-8 lg:gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
@@ -421,6 +422,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+        </StaggerBlock>
 
         {/* 3. Bottom Bar */}
         <div className="border-t border-white/10">
@@ -465,123 +467,128 @@ export default function ContactFooter() {
       {/* Contact Band */}
       <section
         id="contact"
-        className="scroll-mt-[72px] border-t border-line bg-stone pt-14 pb-20 lg:pt-28 lg:pb-32"
+        className="relative scroll-mt-[72px] border-t border-line bg-stone pt-14 pb-20 lg:pt-28 lg:pb-32 overflow-x-clip"
       >
-        <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 lg:gap-y-12 items-start">
-          {/* Left Column */}
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
-              Get in Touch
-            </h2>
+        <SectionReveal dimExit={false}>
+          <div className="mx-auto max-w-[1216px] px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 lg:gap-y-12 items-start">
+            {/* Left Column */}
+            <div className="lg:col-span-5">
+              <KineticHeading
+                as="h2"
+                className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink"
+              >
+                Get in Touch
+              </KineticHeading>
 
-            <dl className="mt-8 border-t border-line divide-y divide-line">
-              {/* Address */}
-              <div className="py-4 flex items-start gap-3.5">
-                <MapPin
-                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="font-sans text-xs font-medium text-gold-text">
-                    Registered office
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-ink leading-relaxed">
-                    {companyInfo.contact.address}
-                  </dd>
-                </div>
-              </div>
+              <dl className="mt-8 border-t border-line divide-y divide-line">
+                {/* Address */}
+                <StaggerBlock delay={0.04} y={16} className="py-4 flex items-start gap-3.5">
+                  <MapPin
+                    className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt className="font-sans text-xs font-medium text-gold-text">
+                      Registered office
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium text-ink leading-relaxed">
+                      {companyInfo.contact.address}
+                    </dd>
+                  </div>
+                </StaggerBlock>
 
-              {/* Email */}
-              <div className="py-4 flex items-start gap-3.5">
-                <Mail
-                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <div className="min-w-0 flex-1">
-                  <dt className="font-sans text-xs font-medium text-gold-text">
-                    Email
-                  </dt>
-                  <dd className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                    <a
-                      href={`mailto:${companyInfo.contact.email}`}
-                      className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors break-all"
-                    >
-                      {companyInfo.contact.email}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 rounded-md border border-line bg-canvas hover:bg-stone px-3.5 lg:px-2.5 py-2 lg:py-1 font-sans text-xs font-medium text-body transition-colors cursor-pointer shrink-0"
-                    >
-                      {copiedEmail ? (
-                        <span className="inline-flex items-center gap-1 text-gold-text">
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                          Copied
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1">
-                          <Copy className="h-3 w-3" aria-hidden="true" />
-                          Copy
-                        </span>
-                      )}
-                    </button>
-                  </dd>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="py-4 flex items-start gap-3.5">
-                <Phone
-                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="font-sans text-xs font-medium text-gold-text">
-                    Phone
-                  </dt>
-                  <dd className="mt-1 flex flex-col gap-0.5 lg:gap-1">
-                    {companyInfo.contact.phones.map((phone) => (
+                {/* Email */}
+                <StaggerBlock delay={0.09} y={16} className="py-4 flex items-start gap-3.5">
+                  <Mail
+                    className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <dt className="font-sans text-xs font-medium text-gold-text">
+                      Email
+                    </dt>
+                    <dd className="mt-1 flex flex-wrap items-center justify-between gap-2">
                       <a
-                        key={phone}
-                        href={`tel:${phone.replace(/\s+/g, "")}`}
-                        className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors"
+                        href={`mailto:${companyInfo.contact.email}`}
+                        className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors break-all"
                       >
-                        {phone}
+                        {companyInfo.contact.email}
                       </a>
-                    ))}
-                  </dd>
-                </div>
-              </div>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 rounded-md border border-line bg-canvas hover:bg-stone px-3.5 lg:px-2.5 py-2 lg:py-1 font-sans text-xs font-medium text-body transition-colors cursor-pointer shrink-0"
+                      >
+                        {copiedEmail ? (
+                          <span className="inline-flex items-center gap-1 text-gold-text">
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            Copied
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1">
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            Copy
+                          </span>
+                        )}
+                      </button>
+                    </dd>
+                  </div>
+                </StaggerBlock>
 
-              {/* Business Hours */}
-              <div className="py-4 flex items-start gap-3.5">
-                <Clock
-                  className="h-4 w-4 text-gold-text shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="font-sans text-xs font-medium text-gold-text">
-                    Business hours
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-ink">
-                    {companyInfo.contact.hours}
-                  </dd>
-                </div>
-              </div>
-            </dl>
-          </div>
+                {/* Phone */}
+                <StaggerBlock delay={0.14} y={16} className="py-4 flex items-start gap-3.5">
+                  <Phone
+                    className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt className="font-sans text-xs font-medium text-gold-text">
+                      Phone
+                    </dt>
+                    <dd className="mt-1 flex flex-col gap-0.5 lg:gap-1">
+                      {companyInfo.contact.phones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={`tel:${phone.replace(/\s+/g, "")}`}
+                          className="inline-flex items-center min-h-[44px] lg:min-h-0 text-sm font-medium text-ink hover:text-gold-text transition-colors"
+                        >
+                          {phone}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                </StaggerBlock>
 
-          {/* Right Column: Suspense-wrapped URL-aware Form */}
-          <div className="lg:col-span-7">
-            <Suspense
-              fallback={
-                <div className="min-h-[420px] rounded-[12px] border border-line bg-canvas p-8" />
-              }
-            >
-              <ContactFormWithParams />
-            </Suspense>
+                {/* Business Hours */}
+                <StaggerBlock delay={0.19} y={16} className="py-4 flex items-start gap-3.5">
+                  <Clock
+                    className="h-4 w-4 text-gold-text shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt className="font-sans text-xs font-medium text-gold-text">
+                      Business hours
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium text-ink">
+                      {companyInfo.contact.hours}
+                    </dd>
+                  </div>
+                </StaggerBlock>
+              </dl>
+            </div>
+
+            {/* Right Column: Suspense-wrapped URL-aware Form */}
+            <StaggerBlock delay={0.12} y={24} className="lg:col-span-7">
+              <Suspense
+                fallback={
+                  <div className="min-h-[420px] rounded-[12px] border border-line bg-canvas p-8" />
+                }
+              >
+                <ContactFormWithParams />
+              </Suspense>
+            </StaggerBlock>
           </div>
-        </div>
+        </SectionReveal>
       </section>
 
       {/* Solid Obsidian Overlapping Footer */}

@@ -14,9 +14,9 @@ export default function Home() {
 
       <main>
         <Hero />
+        <AboutVision />
         <OurSolutions />
         <PartnerSolutions />
-        <AboutVision />
         <FounderSection />
         <RecognitionStrip />
         <ContactFooter />

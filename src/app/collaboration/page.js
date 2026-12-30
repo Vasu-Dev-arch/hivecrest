@@ -6,7 +6,7 @@ import ClosingCta from "@/components/ClosingCta";
 import { SiteFooter } from "@/components/ContactFooter";
 
 export const metadata = {
-  title: `${partnerMeta.sectionTitle} | Hivecrest Technologies`,
+  title: "Our Collaborations | Hivecrest Technologies",
   description: partnerMeta.disclaimer,
 };
 
@@ -19,9 +19,9 @@ export default function CollaborationPage() {
         <PageHero
           breadcrumbs={[
             { label: "Home", href: "/" },
-            { label: "Collaboration" },
+            { label: "Our Collaborations" },
           ]}
-          title={partnerMeta.sectionTitle}
+          title="Our Collaborations"
           lead={`Developed in collaboration with ${partnerMeta.partnerName}, presented separately from Hivecrest's in-house products.`}
         />
 
