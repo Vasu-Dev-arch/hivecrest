@@ -1,51 +1,54 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { buttonClass } from "@/components/button-class";
+import { HeroPreview } from "@/components/hero-preview";
 import { KineticHeading } from "@/components/kinetic-heading";
-import { OperationsPreview } from "@/components/operations-preview";
 import { hero } from "@/content/home";
 import { ui } from "@/content/ui";
-import { routes } from "@/lib/routes";
+import { contactHref, routes } from "@/lib/routes";
+
+const actions = [
+  { href: contactHref(), label: ui.cta, tone: "gold" },
+  { href: routes.products, label: ui.exploreWorks, tone: "outline" },
+] as const;
 
 /** Fills the first screen, with its two columns centred in it. */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-var(--header-h))] flex-col bg-canvas"
+      className="flex min-h-[calc(100svh-var(--header-h))] flex-col bg-canvas"
     >
-      {/* A warm glow behind the preview card. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 right-0 -z-10 hidden size-176 translate-x-1/4 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(200_136_22/0.13),transparent)] lg:block"
-      />
-
-      <div className="wrap grid flex-1 items-center gap-12 py-12 lg:grid-cols-[minmax(0,13fr)_minmax(29rem,12fr)] lg:gap-12 lg:py-14">
+      <div className="wrap grid flex-1 items-center gap-12 py-12 lg:grid-cols-2 lg:py-16">
         <div>
-          {/* Sized so "Turning your problems" (11.3em) fits one line: three lines in all. */}
+          {/* From lg the last line, "remarkable solutions.", is 9.75em wide and fills the column. */}
           <KineticHeading
             id="hero-heading"
             text={hero.heading}
-            className="type-h1 text-[clamp(1.75rem,7.8vw,2.125rem)] lg:text-[clamp(2.25rem,3.8vw,3.125rem)] lg:leading-[1.12] lg:font-stretch-[112%]"
+            breakAfter={hero.headingBreaks}
+            className="type-h1 text-[clamp(1.75rem,7.8vw,2.125rem)] lg:text-[clamp(2.75rem,4.5vw,3.5rem)] lg:leading-[1.08] lg:font-stretch-[104%] lg:tracking-[-0.03em]"
           />
-          <p className="mt-6 max-w-[46ch] text-muted motion-safe:animate-rise motion-safe:[animation-delay:380ms]">
+          <p className="mt-6 max-w-[46ch] text-muted motion-safe:animate-rise motion-safe:[animation-delay:380ms] lg:mt-7">
             {hero.intro}
           </p>
-          <div className="mt-9 motion-safe:animate-rise motion-safe:[animation-delay:480ms]">
-            <Link
-              href={routes.products}
-              className={buttonClass("group h-13 px-8 text-base")}
-            >
-              {ui.exploreWorks}
-              <ArrowRight
-                aria-hidden
-                className="size-4 transition-transform group-hover:translate-x-1"
-              />
-            </Link>
+          <div className="mt-8 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:480ms]">
+            {actions.map(({ href, label, tone }) => (
+              <Link
+                key={href}
+                href={href}
+                className={buttonClass("group h-12 px-5 text-base", tone)}
+              >
+                {label}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            ))}
           </div>
         </div>
 
-        <OperationsPreview className="motion-safe:animate-rise motion-safe:[animation-delay:300ms]" />
+        <HeroPreview className="motion-safe:animate-rise motion-safe:[animation-delay:300ms]" />
       </div>
     </section>
   );

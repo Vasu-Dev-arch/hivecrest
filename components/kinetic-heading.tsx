@@ -5,6 +5,8 @@ type KineticHeadingProps = {
   id?: string;
   text: string;
   className?: string;
+  /** Words that end a line on large screens. Elsewhere the lines fall naturally. */
+  breakAfter?: readonly string[];
   /** Milliseconds before the first word moves. */
   delay?: number;
 };
@@ -18,6 +20,7 @@ export function KineticHeading({
   id,
   text,
   className,
+  breakAfter,
   delay = 0,
 }: KineticHeadingProps) {
   const words = text.split(" ");
@@ -36,6 +39,7 @@ export function KineticHeading({
             </span>
           </span>
           {index < words.length - 1 && " "}
+          {breakAfter?.includes(word) && <br className="hidden lg:inline" />}
         </Fragment>
       ))}
     </Tag>

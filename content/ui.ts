@@ -17,6 +17,11 @@ export const ui = {
   breadcrumb: "Breadcrumb",
   productIndex: "Products on this page",
   preview: (name: string) => `${name}: illustrative interface preview`,
+  previewWindow: {
+    label: "Product previews",
+    pause: "Pause the previews",
+    play: "Play the previews",
+  },
 
   // Product page section labels are the approved headings in Hivecrest_Content.txt.
   product: {
@@ -32,11 +37,9 @@ export const ui = {
   },
 
   collaborationsHeading: "Our Collaborations",
-  /** Dictated by the client for the Home section. */
+  /** Dictated by the client. */
   collaborationsSubtitle:
     "Hivecrest Technologies × GJ Global IT Ventures Private Limited",
-  viewCollaborations: (count: number) => `View all ${count} collaborations`,
-  readMore: "Read more",
   enquire: "Enquire",
   gjTag: "GJ Global",
   productPreview: (name: string) => `${name} product preview`,

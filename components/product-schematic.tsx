@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { PulseLine, VoiceBars } from "@/components/operations-preview";
 import { ProductEmblem } from "@/components/product-emblem";
+import { PulseLine, RouteMap, VoiceBars } from "@/components/product-visuals";
 import type { Product } from "@/content/products";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
@@ -91,52 +91,10 @@ const frame =
 
 /** Trips across a map, then the list they belong to. */
 function FleetVisual() {
-  const route = "M18 118C70 118 62 40 124 44S176 104 226 92 262 34 286 30";
-
   return (
     <div className="grid grid-rows-[1fr_auto] gap-3">
       <div className={cx(frame, "min-h-28")}>
-        <div className="absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-size-[1.5rem_1.5rem] opacity-60" />
-        <svg
-          viewBox="0 0 304 148"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          className="absolute inset-0 size-full text-accent"
-        >
-          <path
-            d="M10 28C80 60 150 8 210 34S270 120 298 126"
-            stroke="currentColor"
-            strokeOpacity="0.16"
-            strokeWidth="1.5"
-            strokeDasharray="3 5"
-          />
-          <path d={route} stroke="currentColor" strokeOpacity="0.32" strokeWidth="1.5" />
-          <path
-            d={route}
-            pathLength="100"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="7 93"
-            className="motion-safe:animate-dash motion-safe:[animation-duration:6s]"
-          />
-          {[
-            [18, 118],
-            [124, 44],
-            [226, 92],
-            [286, 30],
-          ].map(([x, y]) => (
-            <circle
-              key={x}
-              cx={x}
-              cy={y}
-              r="4.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              className="fill-obsidian-900"
-            />
-          ))}
-        </svg>
+        <RouteMap />
       </div>
       <div className="grid gap-2.5">
         {["72%", "54%", "64%"].map((width, index) => (

@@ -3,9 +3,6 @@
 /* Reference code for the port. Delete this line together with the folder. */
 @source not "../_ref";
 
-/* Keep in step with PINNED_QUERY in components/pinned-rail.tsx. */
-@custom-variant pinned (@media (min-width: 64rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
-
 /*
  * Warm Ivory, White, Deep Obsidian and Refined Gold.
  * Tailwind's default palette and breakpoints are cleared on purpose: these are
@@ -45,6 +42,7 @@
   --animate-beacon: beacon 2.4s ease-out infinite;
   --animate-write: write 5.6s var(--ease-settle) infinite;
   --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-fill: fill 6s linear both; /* how long each hero preview stays */
 
   @keyframes rise {
     from {
@@ -128,6 +126,12 @@
     to {
       transform: scaleX(1);
       opacity: 0;
+    }
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
     }
   }
 
@@ -572,64 +576,6 @@
       .explorer[data-view="explore"] .explorer-head {
         display: block;
       }
-    }
-  }
-
-  /*
-   * Collaborations showcase: a swipeable row of cards. Where `pinned` applies, the
-   * stage sticks under the header instead and components/pinned-rail.tsx turns
-   * vertical scrolling into sideways travel, at 1.5 times the scroll speed.
-   */
-  .rail {
-    --rail-gutter: max(1.25rem, (100vw - 78rem) / 2 + 1.5rem);
-    --rail-card: min(82vw, 20rem);
-    --rail-gap: 1rem;
-
-    @variant lg {
-      --rail-card: 18rem;
-      --rail-gap: 1.5rem;
-    }
-
-    @variant pinned {
-      --rail-travel: calc(
-        var(--rail-gutter) * 2 + var(--rail-card) * var(--rail-count) +
-          var(--rail-gap) * (var(--rail-count) - 1) - 100vw
-      );
-      height: calc(
-        100svh - var(--header-h) + max(0px, var(--rail-travel)) / 1.5
-      );
-    }
-  }
-
-  .rail-stage {
-    @variant pinned {
-      position: sticky;
-      top: var(--header-h);
-      display: flex;
-      height: calc(100svh - var(--header-h));
-      flex-direction: column;
-      justify-content: center;
-    }
-  }
-
-  .rail-cards {
-    position: relative;
-    display: flex;
-    gap: var(--rail-gap);
-    padding: 0.5rem var(--rail-gutter);
-    overflow-x: auto;
-    scroll-padding-inline: var(--rail-gutter);
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-
-    /* Without pinning, a mouse needs the scrollbar. */
-    @variant lg {
-      scrollbar-width: thin;
-    }
-
-    @variant pinned {
-      width: max-content;
-      overflow: visible;
     }
   }
 }

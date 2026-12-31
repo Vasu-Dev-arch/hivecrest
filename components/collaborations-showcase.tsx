@@ -1,102 +1,74 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Choreography } from "@/components/choreography";
-import {
-  CategoryIcon,
-  CollaborationVisual,
-} from "@/components/collaboration-visual";
-import { PinnedRail } from "@/components/pinned-rail";
-import { gjCategories, type GjProduct } from "@/content/gj-global";
-import { ui } from "@/content/ui";
+import { CategoryIcon } from "@/components/collaboration-visual";
+import { gjCategories } from "@/content/gj-global";
+import { collaborations } from "@/content/home";
+import { cx } from "@/lib/cx";
 import { routes } from "@/lib/routes";
 
-const entries = gjCategories.flatMap((category) =>
-  category.products.map((product) => ({ product, category: category.name })),
-);
+/** From lg the tiles sit four over three, both rows filling the full width. */
+const FIRST_ROW = 4;
 
-/** Products with artwork lead the row. */
-const cards = [
-  ...entries.filter(({ product }) => product.image),
-  ...entries.filter(({ product }) => !product.image),
-];
-
-/** Home page row of all GJ Global products. */
+/** Home band: the partnership, and the domains it covers. */
 export function CollaborationsShowcase() {
   return (
     <section
       aria-labelledby="collaborations-heading"
-      className="bg-ivory py-16 lg:py-28 pinned:py-0"
+      className="on-dark bg-obsidian-900 py-14 lg:py-20"
     >
-      <PinnedRail
-        count={cards.length}
-        header={
-          <Choreography className="wrap">
-            <h2 id="collaborations-heading" className="type-h2">
-              {ui.collaborationsHeading}
-            </h2>
-            {/* Graphite, not gold: gold marks what Hivecrest built in-house. */}
-            <p className="mt-4 flex items-center gap-4 text-base font-medium text-muted lg:text-lg">
-              <span aria-hidden className="h-px w-10 shrink-0 bg-graphite/60" />
-              {ui.collaborationsSubtitle}
-            </p>
-          </Choreography>
-        }
-        footer={
+      <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-16">
+        <Choreography variant="slide-left">
+          <h2
+            id="collaborations-heading"
+            className="type-h2 lg:text-[clamp(2.25rem,3.4vw,3rem)] lg:leading-[1.1] lg:font-stretch-[104%]"
+          >
+            {collaborations.heading}
+          </h2>
+          <p className="mt-4 text-xl leading-snug font-semibold lg:mt-5 lg:text-2xl">
+            {collaborations.partners}
+          </p>
+          <p className="mt-4 text-muted">{collaborations.summary}</p>
+          {/* Neutral, not gold: gold marks what Hivecrest built in-house. */}
           <Link
             href={routes.collaborations}
-            className="nav-underline group mt-5 inline-flex items-center gap-2 py-1 text-base font-semibold"
+            className="group mt-5 inline-flex items-center gap-2.5 py-1 text-base font-semibold"
           >
-            {ui.viewCollaborations(cards.length)}
-            <ArrowRight
+            {collaborations.link}
+            <ArrowUpRight
               aria-hidden
-              className="size-4 transition-transform group-hover:translate-x-1"
+              className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </Link>
-        }
-      >
-        {cards.map(({ product, category }) => (
-          <ShowcaseCard
-            key={product.slug}
-            product={product}
-            category={category}
-          />
-        ))}
-      </PinnedRail>
-    </section>
-  );
-}
+        </Choreography>
 
-function ShowcaseCard({
-  product,
-  category,
-}: {
-  product: GjProduct;
-  category: string;
-}) {
-  return (
-    <li className="group relative w-(--rail-card) shrink-0 snap-start rounded-xl has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent">
-      <CollaborationVisual
-        product={product}
-        category={category}
-        sizes="(min-width: 64rem) 22rem, 24rem"
-      />
-      <p className="mt-4 flex items-center gap-2 text-[0.8125rem] text-muted">
-        <CategoryIcon category={category} className="size-4 shrink-0" />
-        {category}
-      </p>
-      <h3 className="mt-1.5 text-lg leading-snug font-semibold">
-        {product.name}
-      </h3>
-      <p className="mt-1.5 line-clamp-2 text-sm text-muted">
-        {product.description}
-      </p>
-      <Link
-        href={`${routes.collaborations}#${product.slug}`}
-        className="mt-3 inline-block text-sm font-semibold underline decoration-line decoration-1 underline-offset-[0.3em] transition-colors outline-none group-hover:decoration-foreground after:absolute after:inset-0"
-      >
-        {ui.readMore}
-        <span className="sr-only">: {product.name}</span>
-      </Link>
-    </li>
+        <Choreography
+          as="ul"
+          variant="cascade"
+          className="grid grid-cols-2 gap-2.5 lg:grid-cols-12"
+        >
+          {gjCategories.map(({ slug, name, shortName }, index) => (
+            // The reveal moves the <li>, so hover effects live on the link inside it.
+            <li
+              key={slug}
+              className={cx(
+                "max-lg:last:odd:col-span-2",
+                index < FIRST_ROW ? "lg:col-span-3" : "lg:col-span-4",
+              )}
+            >
+              <Link
+                href={`${routes.collaborations}#${slug}`}
+                className="flex h-full flex-col gap-3 rounded-lg border border-graphite/70 bg-obsidian-800 p-4 transition-colors hover:border-graphite-light hover:bg-obsidian-700"
+              >
+                <CategoryIcon category={name} className="size-5 text-foreground/85" />
+                <span className="text-[0.9375rem] leading-snug font-semibold">
+                  {shortName}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </Choreography>
+      </div>
+    </section>
   );
 }

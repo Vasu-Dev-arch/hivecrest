@@ -11,7 +11,11 @@ export type GjProduct = {
 };
 
 export type GjCategory = {
+  /** Anchor on the collaborations page. */
+  slug: string;
   name: string;
+  /** Label on the Home tiles, from the client's mock-up. */
+  shortName: string;
   products: readonly GjProduct[];
 };
 
@@ -29,7 +33,9 @@ export const gjGlobal = {
 
 export const gjCategories: readonly GjCategory[] = [
   {
+    slug: "education",
     name: "Education Management",
+    shortName: "Education",
     products: [
       {
         slug: "gj-edu",
@@ -48,7 +54,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "hr-and-workforce",
     name: "HR & Workforce Management",
+    shortName: "HR & Workforce",
     products: [
       {
         slug: "attendix",
@@ -67,7 +75,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "retail",
     name: "Retail & Commerce",
+    shortName: "Retail",
     products: [
       {
         slug: "bizpro",
@@ -79,7 +89,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "asset-and-facility",
     name: "Asset & Facility Management",
+    shortName: "Asset & Facility",
     products: [
       {
         slug: "assetpro",
@@ -105,7 +117,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "automotive",
     name: "Automotive",
+    shortName: "Automotive",
     products: [
       {
         slug: "autocare-360",
@@ -117,7 +131,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "smart-parking",
     name: "Smart Parking",
+    shortName: "Smart Parking",
     products: [
       {
         slug: "parkezy",
@@ -129,7 +145,9 @@ export const gjCategories: readonly GjCategory[] = [
     ],
   },
   {
+    slug: "hospitality",
     name: "Hospitality & Guest Services",
+    shortName: "Hospitality",
     products: [
       {
         slug: "gj-concierge",

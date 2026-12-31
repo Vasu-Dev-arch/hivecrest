@@ -30,12 +30,18 @@ export default function HomePage() {
       >
         <PlatformCardGrid />
       </Section>
+      <SectionCurve from="ivory" to="obsidian" shape="ridge" tone="graphite" />
+      <CollaborationsShowcase />
+      <SectionCurve from="obsidian" to="canvas" shape="dip" tone="graphite" />
       <CompanyIntro condensed />
       <SectionCurve from="canvas" to="obsidian" shape="swell" />
       <VisionMission />
-      <SectionCurve from="obsidian" to="ivory" shape="dip" tone="graphite" />
-      <CollaborationsShowcase />
-      <SectionCurve from="ivory" to="obsidian" shape="ridge" flip />
+      {/* Two dark bands meet here, so a rule parts them instead of a curve. */}
+      <div className="on-dark bg-obsidian-900">
+        <div className="wrap">
+          <div aria-hidden className="brass-rule" />
+        </div>
+      </div>
       <FounderTeaser />
       <SectionCurve from="obsidian" to="ivory" shape="swell" flip />
       <ContactSection />

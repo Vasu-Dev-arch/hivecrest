@@ -31,8 +31,9 @@ export function CollaborationCatalog() {
 function CategoryRow({ category }: { category: GjCategory }) {
   return (
     <section
+      id={category.slug}
       aria-label={category.name}
-      className="grid gap-6 py-10 first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-12 lg:py-14"
+      className="grid scroll-mt-(--header-h) gap-6 py-10 first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-12 lg:py-14"
     >
       <div className="lg:col-span-3">
         <Choreography

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 const sizes = {
+  xs: { tile: "size-5 rounded-sm", icon: "size-4", stroke: 3 },
   sm: { tile: "size-9 rounded-lg", icon: "size-6", stroke: 2.2 },
   md: { tile: "size-14 rounded-xl", icon: "size-9", stroke: 1.8 },
   lg: { tile: "size-18 rounded-2xl", icon: "size-12", stroke: 1.6 },

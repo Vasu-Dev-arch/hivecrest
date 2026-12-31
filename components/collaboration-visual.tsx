@@ -1,12 +1,12 @@
 import {
   Building2,
+  CarFront,
   ConciergeBell,
   GraduationCap,
   Layers,
   ShoppingBag,
   SquareParking,
-  Users,
-  Wrench,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -16,10 +16,10 @@ import { cx } from "@/lib/cx";
 
 const categoryIcons: Record<string, LucideIcon> = {
   "Education Management": GraduationCap,
-  "HR & Workforce Management": Users,
+  "HR & Workforce Management": UserRound,
   "Retail & Commerce": ShoppingBag,
   "Asset & Facility Management": Building2,
-  Automotive: Wrench,
+  Automotive: CarFront,
   "Smart Parking": SquareParking,
   "Hospitality & Guest Services": ConciergeBell,
 };
