@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import {
   useEffect,
@@ -11,8 +11,10 @@ import {
   type PointerEvent,
 } from "react";
 import type { NavProduct } from "@/components/nav-links";
+import { ProductEmblem } from "@/components/product-emblem";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
+import { routes } from "@/lib/routes";
 
 const OPEN_DELAY = 120;
 const CLOSE_DELAY = 250;
@@ -40,7 +42,9 @@ export function ProductsMenu({
     setOpen(false);
   }
 
-  const isCurrentSection = products.some(({ href }) => href === pathname);
+  const isOverview = pathname === routes.products;
+  const isCurrentSection =
+    isOverview || products.some(({ href }) => href === pathname);
 
   function show(next: boolean) {
     clearTimeout(timer.current);
@@ -125,41 +129,60 @@ export function ProductsMenu({
         />
       </button>
 
-      <ul
+      <div
         id={panelId}
         className={cx(
-          "absolute top-full -left-6 w-md rounded-xl border border-line bg-white p-2 shadow-[0_24px_48px_-24px_rgb(20_17_14/0.35)]",
+          "absolute top-full -left-6 w-116 origin-top rounded-xl border border-line bg-white p-2 shadow-[0_24px_48px_-24px_rgb(17_17_19/0.35)]",
           // Visibility only animates on the way out, so the panel is usable at once.
           open
-            ? "visible opacity-100 transition-opacity"
-            : "invisible opacity-0 transition-[opacity,visibility]",
+            ? "visible translate-y-0 opacity-100 transition-[opacity,translate] duration-200"
+            : "invisible -translate-y-1.5 opacity-0 transition-[opacity,translate,visibility] duration-200",
         )}
       >
-        {products.map((product) => {
-          const isCurrent = product.href === pathname;
-          return (
-            <li key={product.slug}>
-              <Link
-                href={product.href}
-                aria-current={isCurrent ? "page" : undefined}
-                onClick={() => show(false)}
-                className="relative flex min-h-14 flex-col justify-center rounded-md px-4 py-2.5 transition-colors hover:bg-ivory"
-              >
-                {isCurrent && (
-                  <span
-                    aria-hidden
-                    className="absolute inset-y-2.5 left-0 w-0.5 bg-gold"
-                  />
-                )}
-                <span className="text-base leading-snug font-semibold">
-                  {product.name}
-                </span>
-                <span className="text-sm text-muted">{product.audience}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+        <ul>
+          {products.map((product) => {
+            const isCurrent = product.href === pathname;
+            return (
+              <li key={product.slug}>
+                <Link
+                  href={product.href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onClick={() => show(false)}
+                  className="relative flex min-h-14 items-center gap-3.5 rounded-md px-3 py-2.5 transition-colors hover:bg-ivory"
+                >
+                  {isCurrent && (
+                    <span
+                      aria-hidden
+                      className="absolute inset-y-2.5 left-0 w-0.5 bg-gold"
+                    />
+                  )}
+                  <ProductEmblem slug={product.slug} size="sm" />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-base leading-snug font-semibold">
+                      {product.name}
+                    </span>
+                    <span className="text-sm text-muted">
+                      {product.audience}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link
+          href={routes.products}
+          aria-current={isOverview ? "page" : undefined}
+          onClick={() => show(false)}
+          className="group mt-2 flex min-h-12 items-center justify-between rounded-md border-t border-line px-3 text-base font-semibold transition-colors hover:bg-ivory"
+        >
+          {ui.productsOverview}
+          <ArrowRight
+            aria-hidden
+            className="size-4 text-accent transition-transform group-hover:translate-x-1"
+          />
+        </Link>
+      </div>
     </div>
   );
 }

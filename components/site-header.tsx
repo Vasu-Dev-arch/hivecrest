@@ -18,18 +18,21 @@ export function SiteHeader({ products }: { products: readonly NavProduct[] }) {
   const interest = products.find(({ href }) => href === pathname)?.slug;
 
   return (
+    // On product pages, components/product-subnav.tsx sets `data-bar` on <html> to
+    // slide this bar away while its own bar takes the top of the screen.
     <header
+      data-site-header
       className={cx(
-        "sticky top-0 z-40 h-(--header-h) border-b bg-canvas transition-colors",
+        "sticky top-0 z-40 h-(--header-h) border-b bg-canvas transition-[translate,border-color] duration-300 ease-settle in-data-[bar=product]:-translate-y-full",
         isScrolled ? "border-foreground/15" : "border-line",
       )}
     >
-      <div className="wrap flex h-full items-center">
+      <div className="wrap flex h-full items-center gap-3 max-[22.5rem]:gap-2">
         <Logo />
 
         <nav
           aria-label={ui.mainNav}
-          className="ml-auto hidden h-full items-center gap-8 lg:flex"
+          className="ml-auto hidden h-full items-center gap-7 lg:flex"
         >
           <ProductsMenu products={products} pathname={pathname} />
           {navLinks.map(({ href, label }) => {
@@ -55,13 +58,13 @@ export function SiteHeader({ products }: { products: readonly NavProduct[] }) {
         <Link
           href={contactHref(interest)}
           className={buttonClass(
-            "ml-auto h-10 px-4 text-[0.9375rem] after:absolute after:-inset-1 max-[22.5rem]:px-3 max-[22.5rem]:text-sm lg:ml-9 lg:h-11 lg:px-5 lg:text-base",
+            "ml-auto h-10 shrink-0 px-3.5 text-[0.9375rem] after:absolute after:-inset-1 max-[22.5rem]:px-3 max-[22.5rem]:text-sm lg:ml-5 lg:h-11 lg:px-5 lg:text-base",
           )}
         >
           {ui.cta}
         </Link>
 
-        <div className="ml-2 lg:hidden">
+        <div className="-ml-1 shrink-0 lg:hidden">
           <MobileMenu
             products={products}
             pathname={pathname}

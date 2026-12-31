@@ -1,46 +1,57 @@
-import { ArrowRight, Hospital, Truck, Wrench } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { GetInTouch } from "@/components/get-in-touch";
+import { buttonClass } from "@/components/button-class";
+import { KineticHeading } from "@/components/kinetic-heading";
 import { OperationsPreview } from "@/components/operations-preview";
-import { company } from "@/content/company";
+import { ProductEmblem } from "@/components/product-emblem";
 import { hero } from "@/content/home";
+import {
+  fleetManagementSystem,
+  hims,
+  productPath,
+  serviceDesk,
+} from "@/content/products";
 import { ui } from "@/content/ui";
 import { routes } from "@/lib/routes";
 
 const sectors = [
-  { icon: Truck, label: hero.sectors.fleet },
-  { icon: Wrench, label: hero.sectors.workshops },
-  { icon: Hospital, label: hero.sectors.hospitals },
+  { product: fleetManagementSystem, label: hero.sectors.fleet },
+  { product: serviceDesk, label: hero.sectors.workshops },
+  { product: hims, label: hero.sectors.hospitals },
 ];
 
+/** Fills the first screen exactly: the industry strip is its bottom edge. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="bg-canvas">
-      <div className="wrap grid items-center gap-12 py-12 lg:grid-cols-2 lg:gap-14 lg:py-14">
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate flex min-h-[calc(100svh-var(--header-h))] flex-col bg-canvas"
+    >
+      {/* A warm glow behind the preview card. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 right-0 -z-10 hidden size-176 translate-x-1/4 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(200_136_22/0.13),transparent)] lg:block"
+      />
+
+      <div className="wrap grid flex-1 items-center gap-12 py-12 lg:grid-cols-[minmax(0,11fr)_minmax(0,12fr)] lg:gap-14 lg:py-10">
         <div>
-          {/* Not uppercase: that would turn "iTNT" into "ITNT". */}
-          <p className="text-[0.9375rem] font-semibold text-accent motion-safe:animate-rise">
-            {company.credentials.join(" · ")}
-          </p>
-          <h1
+          <KineticHeading
             id="hero-heading"
-            className="type-h1 mt-5 motion-safe:animate-rise motion-safe:[animation-delay:100ms] lg:text-[clamp(2.5rem,3.5vw,3.25rem)] lg:font-stretch-[112%]"
-          >
-            {hero.heading}
-          </h1>
-          <p className="mt-6 max-w-[46ch] text-muted motion-safe:animate-rise motion-safe:[animation-delay:200ms]">
+            text={hero.heading}
+            className="type-h1 lg:text-[clamp(2.5rem,3.6vw,3.5rem)] lg:font-stretch-[112%]"
+          />
+          <p className="mt-6 max-w-[46ch] text-muted motion-safe:animate-rise motion-safe:[animation-delay:380ms]">
             {hero.intro}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 motion-safe:animate-rise motion-safe:[animation-delay:300ms]">
-            <GetInTouch />
+          <div className="mt-9 motion-safe:animate-rise motion-safe:[animation-delay:480ms]">
             <Link
-              href={routes.works}
-              className="nav-underline group inline-flex items-center gap-2 py-2 text-base font-semibold"
+              href={routes.products}
+              className={buttonClass("group h-13 px-8 text-base")}
             >
               {ui.exploreWorks}
               <ArrowRight
                 aria-hidden
-                className="size-4 text-accent transition-transform group-hover:translate-x-1"
+                className="size-4 transition-transform group-hover:translate-x-1"
               />
             </Link>
           </div>
@@ -49,15 +60,17 @@ export function Hero() {
         <OperationsPreview className="motion-safe:animate-rise motion-safe:[animation-delay:300ms]" />
       </div>
 
-      <div className="border-t border-line">
+      <div className="border-t border-line motion-safe:animate-rise motion-safe:[animation-delay:620ms]">
         <ul className="wrap grid divide-y divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-          {sectors.map(({ icon: Icon, label }) => (
-            <li
-              key={label}
-              className="flex items-center gap-3 py-4 text-base font-medium lg:justify-center lg:px-6"
-            >
-              <Icon aria-hidden className="size-5 shrink-0 text-accent" />
-              {label}
+          {sectors.map(({ product, label }) => (
+            <li key={label}>
+              <Link
+                href={productPath(product)}
+                className="group flex items-center gap-3 py-3.5 text-base font-medium transition-colors hover:text-accent lg:justify-center lg:px-6 lg:py-4"
+              >
+                <ProductEmblem slug={product.slug} size="sm" />
+                {label}
+              </Link>
             </li>
           ))}
         </ul>

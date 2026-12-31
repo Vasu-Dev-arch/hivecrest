@@ -4,7 +4,8 @@ export const company = {
   legalName: "Hivecrest Technologies Private Limited",
   tagline: "Turning your problems into remarkable solutions.",
   about: {
-    heading: "About the company",
+    // The source file says "About the company"; the client renamed the section.
+    heading: "About Us",
     /** The approved paragraph, split into its two sentences. Sentence 1 is the Home sub-line. */
     sentences: [
       "Hivecrest Technologies Private Limited is a technology-driven startup specialising in intelligent software, automation systems, and enterprise platforms.",

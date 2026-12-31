@@ -13,14 +13,18 @@
  */
 @theme {
   --color-*: initial;
-  --color-white: #ffffff; /* cards */
-  --color-canvas: #fdfcfa; /* page and header */
-  --color-ivory: #f6f3ec; /* alternate light bands */
-  --color-obsidian-950: #0e0c0a; /* footer */
-  --color-obsidian-900: #14110e; /* dark bands, buttons, text on light */
-  --color-obsidian-800: #1f1a15; /* panels on dark */
-  --color-gold: #c88816; /* rules, markers and button hover; not for text */
+  --color-white: #ffffff; /* Crisp White: cards */
+  --color-canvas: #faf8f4; /* Warm Ivory: page and header */
+  --color-ivory: #f2eee6; /* deeper ivory: alternate light bands */
+  --color-obsidian-950: #0a0a0c; /* footer */
+  --color-obsidian-900: #111113; /* Deep Obsidian: dark bands, buttons, text on light */
+  --color-obsidian-800: #1b1b1f; /* panels on dark */
+  --color-obsidian-700: #26262b; /* raised details on dark */
+  --color-gold: #c88816; /* Refined Gold: rules, markers and button hover; not for text */
+  --color-graphite: #5b544d; /* Collaborations: rules and tags; never gold there */
+  --color-graphite-light: #9c928a; /* the same, on dark */
   --color-field: #8f887c; /* form field borders */
+  --color-danger: #b3261e; /* form errors only */
 
   --breakpoint-*: initial;
   --breakpoint-lg: 64rem;
@@ -32,8 +36,15 @@
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-rise: rise 700ms var(--ease-settle) both;
+  --animate-word: word-rise 900ms var(--ease-settle) both;
   --animate-dash: dash 9s linear infinite;
   --animate-voice: voice 900ms ease-in-out infinite alternate;
+  --animate-orbit: orbit 90s linear infinite;
+  --animate-float: float 7s ease-in-out infinite alternate;
+  --animate-emanate: emanate 7.5s linear infinite;
+  --animate-beacon: beacon 2.4s ease-out infinite;
+  --animate-write: write 5.6s var(--ease-settle) infinite;
+  --animate-sheen: sheen 7s ease-in-out infinite;
 
   @keyframes rise {
     from {
@@ -53,6 +64,101 @@
     to {
       transform: scaleY(0.35);
     }
+  }
+
+  /* One word of a page title, rising out of its own clipped line. */
+  @keyframes word-rise {
+    from {
+      transform: translateY(108%);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes float {
+    from {
+      translate: 0 -0.3125rem;
+    }
+    to {
+      translate: 0 0.3125rem;
+    }
+  }
+
+  /* A ring leaving the emblem and fading as it goes. */
+  @keyframes emanate {
+    from {
+      scale: 0.62;
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.55;
+    }
+    to {
+      scale: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes beacon {
+    from {
+      scale: 1;
+      opacity: 0.7;
+    }
+    70%,
+    to {
+      scale: 2.6;
+      opacity: 0;
+    }
+  }
+
+  /* A line being written, held, then cleared. */
+  @keyframes write {
+    from {
+      transform: scaleX(0);
+    }
+    38%,
+    86% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheen {
+    from,
+    35% {
+      translate: -120% 0;
+    }
+    75%,
+    to {
+      translate: 220% 0;
+    }
+  }
+}
+
+/*
+ * Kept outside @theme: these read custom properties from the element they run on,
+ * which a theme variable resolved at :root cannot do.
+ */
+@keyframes scan-step {
+  to {
+    transform: translateY(calc((var(--rows) - 1) * var(--row-h)));
+  }
+}
+
+@keyframes orbit-scroll {
+  from {
+    rotate: -28deg;
+  }
+  to {
+    rotate: 28deg;
   }
 }
 
@@ -175,6 +281,297 @@
     [data-motion="mask-quote"]:not([data-visible]) {
       clip-path: inset(-10% -5% 12%);
       transform: translateY(1.625rem);
+    }
+
+    /* Children arrive one after another. Keep hover transitions off the children. */
+    [data-motion="cascade"]:not([data-visible]) {
+      opacity: 1;
+    }
+
+    [data-motion="cascade"] > * {
+      transition:
+        opacity 620ms ease,
+        transform 820ms var(--ease-settle);
+      transition-delay: calc(var(--motion-delay, 0ms) + var(--i, 0) * 90ms);
+    }
+
+    [data-motion="cascade"]:not([data-visible]) > * {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+
+    [data-motion="cascade"] > :nth-child(2) { --i: 1; }
+    [data-motion="cascade"] > :nth-child(3) { --i: 2; }
+    [data-motion="cascade"] > :nth-child(4) { --i: 3; }
+    [data-motion="cascade"] > :nth-child(5) { --i: 4; }
+    [data-motion="cascade"] > :nth-child(6) { --i: 5; }
+    [data-motion="cascade"] > :nth-child(7) { --i: 6; }
+    [data-motion="cascade"] > :nth-child(8) { --i: 7; }
+
+    /* A ruled row: its hairline draws across, then the text settles under it. */
+    [data-motion="ledger"]:not([data-visible]) {
+      opacity: 1;
+    }
+
+    [data-motion="ledger"]::before {
+      transform-origin: left;
+      transition: transform 1000ms var(--ease-settle);
+      transition-delay: var(--motion-delay, 0ms);
+    }
+
+    [data-motion="ledger"]:not([data-visible])::before {
+      transform: scaleX(0);
+    }
+
+    [data-motion="ledger"] > * {
+      transition:
+        opacity 620ms ease,
+        transform 780ms var(--ease-settle);
+      transition-delay: calc(var(--motion-delay, 0ms) + 140ms);
+    }
+
+    [data-motion="ledger"]:not([data-visible]) > * {
+      opacity: 0;
+      transform: translateY(1.125rem);
+    }
+
+    /* Section curves stay in place; only their contour lines are drawn in. */
+    [data-motion="curve"]:not([data-visible]) {
+      opacity: 1;
+    }
+
+    [data-motion="curve"] .curve-lines {
+      clip-path: inset(-20% 0);
+      transition: clip-path 1600ms var(--ease-settle) 80ms;
+    }
+
+    [data-motion="curve"]:not([data-visible]) .curve-lines {
+      clip-path: inset(-20% 100% -20% 0);
+    }
+
+    /* A gold rule inside any reveal draws out after its heading lands. */
+    [data-motion] .brass-rule {
+      transform-origin: left;
+      transition: transform 1000ms var(--ease-settle);
+      transition-delay: calc(var(--motion-delay, 0ms) + 240ms);
+    }
+
+    [data-motion]:not([data-visible]) .brass-rule {
+      transform: scaleX(0);
+    }
+
+    /* Selection that steps through a list of `--rows` rows, each `--row-h` tall. */
+    .scan-bar {
+      animation: scan-step calc(var(--rows) * var(--scan-beat, 1.7s))
+        steps(var(--rows), jump-none) infinite;
+    }
+
+    /* The About emblem also turns with the page, where the browser can link the two. */
+    @supports (animation-timeline: view()) {
+      .orbit-scroll {
+        animation: orbit-scroll linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  [data-motion="ledger"] {
+    position: relative;
+  }
+
+  [data-motion="ledger"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /*
+   * Brand lockup: symbol plus the full legal name. On narrow bars the name stacks
+   * into three short lines so it never crowds the button beside it. Below `lg` the
+   * link is a size container (components/logo.tsx), and each font size is capped by
+   * the room that is left beside the 2rem symbol, so the name cannot overflow.
+   */
+  .lockup {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.12;
+  }
+
+  .lockup-name {
+    font-size: min(0.9375rem, (100cqw - 2.75rem) / 5.6);
+    font-weight: 600;
+    font-stretch: 114%;
+    letter-spacing: -0.01em;
+  }
+
+  .lockup-tech,
+  .lockup-legal {
+    display: block;
+    color: var(--muted);
+    font-size: min(0.625rem, (100cqw - 2.75rem) / 8.2);
+    font-weight: 500;
+    font-stretch: 100%;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+
+  .lockup-tech {
+    margin-top: 0.0625rem;
+  }
+
+  .lockup-wide .lockup-name {
+    font-size: min(1.0625rem, (100cqw - 2.75rem) / 13);
+  }
+
+  .lockup-wide .lockup-tech {
+    display: inline;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .lockup-wide .lockup-legal {
+    margin-top: 0.1875rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  @media (min-width: 30rem) {
+    .lockup-name {
+      font-size: min(1rem, (100cqw - 2.75rem) / 13);
+    }
+
+    .lockup-tech {
+      display: inline;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    .lockup-legal {
+      margin-top: 0.1875rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lockup-name,
+    .lockup-wide .lockup-name {
+      font-size: 1.125rem;
+      font-stretch: 116%;
+    }
+
+    .lockup-legal,
+    .lockup-wide .lockup-legal {
+      font-size: 0.75rem;
+    }
+  }
+
+  /*
+   * Module explorer (components/module-explorer.tsx). The base layout is the full
+   * list, every module open in two columns: that is what print, no-script and
+   * "Show all modules" get. The explorer itself needs a script, so it is scoped to one.
+   */
+  .explorer {
+    display: grid;
+    gap: 1.25rem;
+
+    @variant lg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .explorer-tabs {
+    display: none;
+  }
+
+  @media screen and (scripting: enabled) {
+    /* Below lg: a single-open accordion. `order` slots each panel under its own tab. */
+    .explorer[data-view="explore"] {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .explorer[data-view="explore"] .explorer-tabs {
+      display: contents;
+    }
+
+    .explorer[data-view="explore"] .explorer-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      border-bottom: 1px solid var(--line);
+      transition:
+        grid-template-rows 240ms var(--ease-settle),
+        visibility 0s 240ms;
+    }
+
+    .explorer[data-view="explore"] .explorer-panel[data-active] {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .explorer[data-view="explore"] .explorer-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .explorer[data-view="explore"] .explorer-head {
+      display: none;
+    }
+
+    /* From lg: tabs on the left, every panel stacked in one cell on the right, so the
+       cell is always as tall as the longest module and switching never moves the page. */
+    @media (min-width: 64rem) {
+      .explorer[data-view="explore"] {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        border-top: 0;
+      }
+
+      .explorer[data-view="explore"] .explorer-tabs {
+        display: flex;
+        flex-direction: column;
+        grid-area: 1 / 1;
+        align-self: start;
+      }
+
+      .explorer[data-view="explore"] .explorer-panel {
+        display: block;
+        grid-area: 1 / 2;
+        border-bottom: 0;
+        opacity: 0;
+        transition:
+          opacity 280ms ease,
+          visibility 0s 280ms;
+      }
+
+      .explorer[data-view="explore"] .explorer-panel[data-active] {
+        opacity: 1;
+        transition-delay: 0s;
+      }
+
+      .explorer[data-view="explore"] .explorer-clip {
+        height: 100%;
+        overflow: visible;
+      }
+
+      .explorer[data-view="explore"] .explorer-head {
+        display: block;
+      }
     }
   }
 

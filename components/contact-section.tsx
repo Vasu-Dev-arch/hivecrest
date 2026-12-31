@@ -15,9 +15,9 @@ const toOption = ({ slug, name }: { slug: string; name: string }) => ({
 });
 
 const interests: InterestGroup[] = [
-  { label: ui.nav.products, options: products.map(toOption) },
+  { label: ui.form.hivecrestGroup, options: products.map(toOption) },
   {
-    label: ui.nav.collaborations,
+    label: ui.form.gjGroup,
     options: [
       { value: gjGlobal.slug, label: gjGlobal.title },
       ...gjProducts.map(toOption),
@@ -36,11 +36,12 @@ export function ContactSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
       className="bg-ivory py-16 lg:py-28"
     >
       <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:col-span-5">
           <Choreography>
             <Heading id={headingId} className="type-h2">
               {ui.cta}
             </Heading>
+            <div aria-hidden className="brass-rule mt-5 w-24" />
           </Choreography>
           <Choreography delay={80}>
             <dl className="mt-8 divide-y divide-line border-y border-line text-base">

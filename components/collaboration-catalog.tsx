@@ -17,7 +17,7 @@ import { contactHref } from "@/lib/routes";
 /** All GJ Global products, grouped into their categories. */
 export function CollaborationCatalog() {
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="bg-ivory pt-10 pb-16 lg:pt-14 lg:pb-24">
       <HashHighlighter />
       <div className="wrap divide-y divide-line">
         {gjCategories.map((category) => (
@@ -39,7 +39,7 @@ function CategoryRow({ category }: { category: GjCategory }) {
           variant="slide-left"
           className="flex items-center gap-3 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:flex-col lg:items-start lg:gap-4"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-muted">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-graphite/40 bg-white text-graphite">
             <CategoryIcon category={category.name} className="size-5" />
           </span>
           <h2 className="type-h3">{category.name}</h2>
@@ -71,7 +71,7 @@ function CatalogCard({
   category: string;
 }) {
   return (
-    <article className="group grid gap-6 rounded-xl border border-line bg-white p-4 min-[40rem]:grid-cols-[2fr_3fr] min-[40rem]:items-center lg:gap-10 lg:p-5">
+    <article className="group grid gap-6 rounded-xl border border-line bg-white p-4 transition-[border-color,box-shadow] duration-300 hover:border-graphite/60 hover:shadow-[0_24px_44px_-32px_rgb(17_17_19/0.35)] min-[40rem]:grid-cols-[2fr_3fr] min-[40rem]:items-center lg:gap-10 lg:p-5">
       <CollaborationVisual
         product={product}
         category={category}

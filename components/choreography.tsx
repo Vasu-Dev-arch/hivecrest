@@ -15,7 +15,14 @@ type ChoreographyProps = {
     | "slide-left"
     | "slide-right"
     | "shutter-x"
-    | "mask-quote";
+    | "mask-quote"
+    /** Direct children arrive in turn. */
+    | "cascade"
+    /** A ruled row whose hairline draws in before its content. */
+    | "ledger"
+    /** Used by SectionCurve. */
+    | "curve";
+  as?: "div" | "ul" | "ol" | "li";
   /** Milliseconds, to stagger neighbours. */
   delay?: number;
   className?: string;
@@ -25,18 +32,21 @@ type ChoreographyProps = {
 /** Reveals its children once, the first time they scroll into view. */
 export function Choreography({
   variant = "strata-up",
+  as = "div",
   delay = 0,
   className,
   children,
 }: ChoreographyProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // Every allowed tag takes the same props, so one element type covers them all.
+  const Tag = as as "div";
 
   useEffect(() => {
     if (ref.current) return revealOnScroll(ref.current);
   }, []);
 
   return (
-    <div
+    <Tag
       ref={ref}
       data-motion={variant}
       style={
@@ -47,7 +57,7 @@ export function Choreography({
       className={className}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 

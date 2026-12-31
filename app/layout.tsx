@@ -13,13 +13,30 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
+const brandName = company.legalName.replace(" Private Limited", "");
+
 export const metadata: Metadata = {
-  title: company.legalName,
+  metadataBase: new URL("https://hivecrest.tech"),
+  title: {
+    default: company.legalName,
+    template: `%s | ${brandName}`,
+  },
   description: company.about.sentences[0],
+  applicationName: brandName,
+  // The site icon is the logo itself, served from public/.
+  icons: {
+    icon: { url: "/assets/logo.png", type: "image/png", sizes: "512x512" },
+    apple: { url: "/assets/logo.png", type: "image/png", sizes: "512x512" },
+  },
+  openGraph: {
+    type: "website",
+    siteName: company.legalName,
+    locale: "en_IN",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdfcfa",
+  themeColor: "#faf8f4",
 };
 
 const navProducts = products.map((product) => ({

@@ -6,11 +6,7 @@ import {
   CollaborationVisual,
 } from "@/components/collaboration-visual";
 import { PinnedRail } from "@/components/pinned-rail";
-import {
-  gjCategories,
-  gjGlobal,
-  type GjProduct,
-} from "@/content/gj-global";
+import { gjCategories, type GjProduct } from "@/content/gj-global";
 import { ui } from "@/content/ui";
 import { routes } from "@/lib/routes";
 
@@ -34,15 +30,14 @@ export function CollaborationsShowcase() {
       <PinnedRail
         count={cards.length}
         header={
-          <Choreography className="wrap grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <h2
-              id="collaborations-heading"
-              className="type-h2 lg:col-span-5"
-            >
+          <Choreography className="wrap">
+            <h2 id="collaborations-heading" className="type-h2">
               {ui.collaborationsHeading}
             </h2>
-            <p className="text-base text-muted lg:col-span-7">
-              {gjGlobal.intro.join(" ")}
+            {/* Graphite, not gold: gold marks what Hivecrest built in-house. */}
+            <p className="mt-4 flex items-center gap-4 text-base font-medium text-muted lg:text-lg">
+              <span aria-hidden className="h-px w-10 shrink-0 bg-graphite/60" />
+              {ui.collaborationsSubtitle}
             </p>
           </Choreography>
         }

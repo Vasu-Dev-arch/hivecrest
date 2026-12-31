@@ -64,7 +64,7 @@ export function PinnedRail({ count, header, footer, children }: PinnedRailProps)
         cards.style.transform = "";
       }
 
-      progressBar.style.transform = `scaleX(${progress})`;
+      progressBar.style.scale = `${progress} 1`;
     };
 
     const schedule = () => {

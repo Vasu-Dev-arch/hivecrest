@@ -1,6 +1,6 @@
 export const routes = {
   home: "/",
-  works: "/#products",
+  products: "/products",
   collaborations: "/collaborations",
   about: "/about",
   founder: "/about#founder",

@@ -1,7 +1,7 @@
 // Approved hero copy. It is not part of Hivecrest_Content.txt. Do not edit the wording here.
 
 export const hero = {
-  heading: "Enterprise software for fleets, workshops, and hospitals.",
+  heading: "Turning your problems into remarkable solutions.",
   intro:
     "Hivecrest Technologies Private Limited — intelligent software, automation systems, and enterprise platforms.",
   previewTitle: "Operations Overview",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { EmailLink } from "@/components/email-link";
 import { Logo } from "@/components/logo";
+import { SectionCurve } from "@/components/section-curve";
 import { company } from "@/content/company";
 import { productPath, products, productsHeading } from "@/content/products";
 import { ui } from "@/content/ui";
@@ -10,6 +11,7 @@ import { routes } from "@/lib/routes";
 
 const exploreLinks = [
   { href: routes.home, label: ui.nav.home },
+  { href: routes.products, label: ui.nav.products },
   { href: routes.collaborations, label: ui.nav.collaborations },
   { href: routes.about, label: ui.nav.about },
   { href: routes.contact, label: ui.nav.contact },
@@ -20,11 +22,12 @@ const linkClass = "inline-block py-1.5 transition-colors hover:text-accent";
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-obsidian-950 text-base">
-      <div aria-hidden className="brass-rule" />
-      <div className="wrap pt-16 pb-10 lg:pt-20">
+      {/* Every page ends on an ivory band, which this curve hands over to the footer. */}
+      <SectionCurve from="ivory" to="footer" shape="ridge" />
+      <div className="wrap pt-12 pb-10 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo />
+            <Logo wide />
             <p className="mt-4 max-w-xs text-muted">{company.tagline}</p>
           </div>
 

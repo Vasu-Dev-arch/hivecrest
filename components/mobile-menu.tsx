@@ -1,14 +1,16 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { EmailLink } from "@/components/email-link";
 import { GetInTouch } from "@/components/get-in-touch";
 import { Logo } from "@/components/logo";
 import { navLinks, type NavProduct } from "@/components/nav-links";
+import { ProductEmblem } from "@/components/product-emblem";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
+import { routes } from "@/lib/routes";
 
 /**
  * Full-screen menu below `lg`. A native modal dialog keeps focus inside, makes the
@@ -92,13 +94,32 @@ export function MobileMenu({
                   isCurrent={product.href === pathname}
                   onClick={close}
                 >
-                  <span className="leading-snug font-semibold">
-                    {product.name}
+                  <span className="flex items-center gap-3.5">
+                    <ProductEmblem slug={product.slug} size="sm" />
+                    <span className="flex min-w-0 flex-col">
+                      <span className="leading-snug font-semibold">
+                        {product.name}
+                      </span>
+                      <span className="text-sm text-muted">
+                        {product.audience}
+                      </span>
+                    </span>
                   </span>
-                  <span className="text-sm text-muted">{product.audience}</span>
                 </MenuLink>
               </li>
             ))}
+            <li>
+              <MenuLink
+                href={routes.products}
+                isCurrent={pathname === routes.products}
+                onClick={close}
+              >
+                <span className="flex items-center gap-2 font-semibold">
+                  {ui.productsOverview}
+                  <ArrowRight aria-hidden className="size-4 text-accent" />
+                </span>
+              </MenuLink>
+            </li>
           </ul>
           <ul className="divide-y divide-line border-t border-line">
             {navLinks.map(({ href, label }) => (

@@ -19,6 +19,7 @@ export function VisionMission() {
             <h2 id={visionId} className="type-h2">
               {vision.heading}
             </h2>
+            <div aria-hidden className="brass-rule mt-5 w-24" />
           </Choreography>
           <Choreography delay={110} className="lg:col-span-8">
             <p className="type-statement">{vision.text}</p>
@@ -42,14 +43,16 @@ export function VisionMission() {
               <h2 id={missionId} className="type-h2">
                 {mission.heading}
               </h2>
+              <div aria-hidden className="brass-rule mt-5 w-24" />
             </Choreography>
           </div>
-          <ol className="divide-y divide-line lg:col-span-8">
+          <ol className="lg:col-span-8">
             {mission.points.map((point, index) => (
-              <li key={point} className="py-6 first:pt-0 last:pb-0 lg:py-7">
+              <li key={point}>
                 <Choreography
-                  delay={index * 75}
-                  className="flex items-baseline gap-6 lg:gap-10"
+                  variant="ledger"
+                  delay={index * 90}
+                  className="flex items-baseline gap-6 py-6 lg:gap-10 lg:py-7"
                 >
                   <span
                     aria-hidden
