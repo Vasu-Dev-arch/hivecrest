@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
+/* Reference code for the port. Delete this line together with the folder. */
+@source not "../_ref";
+
+/* Keep in step with PINNED_QUERY in components/pinned-rail.tsx. */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
 /*
- * Obsidian & Gold (UX_DECISIONS.md §3.3).
+ * Warm Ivory, White, Deep Obsidian and Refined Gold.
  * Tailwind's default palette and breakpoints are cleared on purpose: these are
  * the only colours on the site, and `lg` is the only layout breakpoint.
  */
 @theme {
   --color-*: initial;
-  --color-obsidian-900: #0b0b0d; /* page background; text on gold */
-  --color-obsidian-800: #17171a; /* alternate bands, panels */
-  --color-obsidian-700: #222226; /* hover and raised states */
-  --color-line: rgb(255 255 255 / 0.08); /* 1px borders */
-  --color-foreground: #f2eee6; /* spec --text */
-  --color-muted: #a9a39a; /* spec --text-muted */
-  --color-gold: #fab20e; /* CTA fill, active markers, eyebrows */
-  --color-amber: #db7604; /* CTA hover, gradient stop */
-  --color-copper: #c57728; /* gradient stop */
-  --color-graphite-light: #9c928a; /* GJ Global accents */
-  --color-graphite: #5b544d; /* borders and tags only, never text */
+  --color-white: #ffffff; /* cards */
+  --color-canvas: #fdfcfa; /* page and header */
+  --color-ivory: #f6f3ec; /* alternate light bands */
+  --color-obsidian-950: #0e0c0a; /* footer */
+  --color-obsidian-900: #14110e; /* dark bands, buttons, text on light */
+  --color-obsidian-800: #1f1a15; /* panels on dark */
+  --color-gold: #c88816; /* rules, markers and button hover; not for text */
+  --color-field: #8f887c; /* form field borders */
 
   --breakpoint-*: initial;
   --breakpoint-lg: 64rem;
@@ -25,11 +28,49 @@
   --font-*: initial;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 
-  --default-transition-duration: 150ms;
+  --default-transition-duration: 200ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 700ms var(--ease-settle) both;
+  --animate-dash: dash 9s linear infinite;
+  --animate-voice: voice 900ms ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.375rem);
+    }
+  }
+
+  /* For paths with pathLength="100". */
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  @keyframes voice {
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+}
+
+/* These follow the surface they sit on. `on-dark` swaps them for a whole section. */
+@theme inline {
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent); /* gold that is readable as text */
 }
 
 @layer base {
   :root {
+    --foreground: var(--color-obsidian-900);
+    --muted: #57524a;
+    --line: #e5dfd3;
+    --accent: #8a6012;
+
     --header-h: 3.75rem;
 
     @variant lg {
@@ -38,10 +79,11 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scrollbar-gutter: stable;
-    background: var(--color-obsidian-900);
-    color: var(--color-foreground);
+    scroll-behavior: smooth;
+    background: var(--color-canvas);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -61,7 +103,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -76,10 +118,134 @@
     ::after,
     ::backdrop {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+@layer components {
+  /*
+   * Section reveals, driven by components/choreography.tsx. Content is only ever
+   * hidden when a script is there to show it again and motion is welcome.
+   */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-motion] {
+      transition:
+        opacity 640ms ease,
+        transform 780ms var(--ease-settle),
+        clip-path 780ms var(--ease-settle);
+      transition-delay: var(--motion-delay, 0ms);
+    }
+
+    [data-motion]:not([data-visible]) {
+      opacity: 0;
+    }
+
+    [data-motion="strata-up"]:not([data-visible]) {
+      transform: translateY(2rem);
+    }
+
+    [data-motion="aperture"]:not([data-visible]) {
+      transform: translateY(1.625rem) scale(0.97);
+    }
+
+    [data-motion="slide-left"]:not([data-visible]) {
+      transform: translateX(-2.125rem);
+    }
+
+    [data-motion="slide-right"]:not([data-visible]) {
+      transform: translateX(2.125rem);
+    }
+
+    [data-motion="shutter-x"] {
+      transform-origin: left;
+    }
+
+    [data-motion="shutter-x"]:not([data-visible]) {
+      transform: scaleX(0.08);
+    }
+
+    /* The negative insets leave room for overhanging glyphs once revealed. */
+    [data-motion="mask-quote"] {
+      clip-path: inset(-10% -5%);
+    }
+
+    [data-motion="mask-quote"]:not([data-visible]) {
+      clip-path: inset(-10% -5% 12%);
+      transform: translateY(1.625rem);
+    }
+  }
+
+  /*
+   * Collaborations showcase: a swipeable row of cards. Where `pinned` applies, the
+   * stage sticks under the header instead and components/pinned-rail.tsx turns
+   * vertical scrolling into sideways travel, at 1.5 times the scroll speed.
+   */
+  .rail {
+    --rail-gutter: max(1.25rem, (100vw - 78rem) / 2 + 1.5rem);
+    --rail-card: min(82vw, 20rem);
+    --rail-gap: 1rem;
+
+    @variant lg {
+      --rail-card: 18rem;
+      --rail-gap: 1.5rem;
+    }
+
+    @variant pinned {
+      --rail-travel: calc(
+        var(--rail-gutter) * 2 + var(--rail-card) * var(--rail-count) +
+          var(--rail-gap) * (var(--rail-count) - 1) - 100vw
+      );
+      height: calc(
+        100svh - var(--header-h) + max(0px, var(--rail-travel)) / 1.5
+      );
+    }
+  }
+
+  .rail-stage {
+    @variant pinned {
+      position: sticky;
+      top: var(--header-h);
+      display: flex;
+      height: calc(100svh - var(--header-h));
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  .rail-cards {
+    position: relative;
+    display: flex;
+    gap: var(--rail-gap);
+    padding: 0.5rem var(--rail-gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--rail-gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    /* Without pinning, a mouse needs the scrollbar. */
+    @variant lg {
+      scrollbar-width: thin;
+    }
+
+    @variant pinned {
+      width: max-content;
+      overflow: visible;
+    }
+  }
+}
+
+/* Put this on any dark section, next to its background. */
+@utility on-dark {
+  --foreground: #f5f2ec;
+  --muted: #b6aca0;
+  --line: rgb(255 255 255 / 0.12);
+  --accent: #e9b12a;
+
+  color: var(--foreground);
+  color-scheme: dark;
 }
 
 /* 1200px content width plus side gutters. */
@@ -137,12 +303,58 @@
   }
 }
 
+/* Vision statement and founder's quote. */
+@utility type-statement {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  font-stretch: 106%;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+
+  @variant lg {
+    font-size: 2.125rem;
+    line-height: 1.32;
+  }
+}
+
 @utility type-eyebrow {
   font-size: 0.8125rem;
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Gold hairline that fades out to the right. */
+@utility brass-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--color-gold) 52%,
+    transparent
+  );
+}
+
+/* Underline that draws in from the left on hover and stays for the current page. */
+@utility nav-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.25rem;
+    height: 1.5px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-settle);
+  }
+
+  &:hover::after,
+  &[data-active="true"]::after {
+    transform: scaleX(1);
+  }
 }
 
 /* Full-screen menu: fades in and out while entering and leaving the top layer. */

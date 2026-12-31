@@ -1,16 +1,14 @@
+import { CompanyIntro } from "@/components/company-intro";
 import { ContactBand } from "@/components/contact-band";
-import { Section } from "@/components/section";
-import { company } from "@/content/company";
+import { FounderMessage } from "@/components/founder-message";
+import { VisionMission } from "@/components/vision-mission";
 
-// Stage 2 adds vision, mission, credentials and the founder's message.
 export default function AboutPage() {
   return (
     <>
-      <Section
-        heading={company.about.heading}
-        headingLevel={1}
-        intro={company.about.sentences.join(" ")}
-      />
+      <CompanyIntro headingLevel={1} />
+      <VisionMission />
+      <FounderMessage />
       <ContactBand />
     </>
   );

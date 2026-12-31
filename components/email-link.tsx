@@ -9,7 +9,7 @@ export function EmailLink({ className }: { className?: string }) {
     <a
       href={`mailto:${company.email}`}
       className={cx(
-        "underline decoration-graphite decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-foreground",
+        "underline decoration-accent decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-foreground",
         className,
       )}
     >

@@ -6,6 +6,8 @@ export type GjProduct = {
   /** The text after the dash in the approved product heading. */
   type: string;
   description: string;
+  /** Product artwork in public/, or null where none has been supplied. */
+  image: string | null;
 };
 
 export type GjCategory = {
@@ -15,7 +17,7 @@ export type GjCategory = {
 
 export const gjGlobal = {
   /** Contact form interest for the portfolio as a whole. */
-  slug: "gj-global-portfolio",
+  slug: "collaborations",
   eyebrow: "Development Collaboration",
   title: "GJ Global Product Portfolio",
   heading: "Expanding Enterprise Technology Capabilities Through Collaboration",
@@ -34,12 +36,14 @@ export const gjCategories: readonly GjCategory[] = [
         name: "GJ Edu",
         type: "Education Management System",
         description: "A digital platform designed to support educational institution administration, including admissions, student records, attendance and academic management.",
+        image: "/assets/portfolio/gj_edu.webp",
       },
       {
         slug: "gj-lms",
         name: "GJ LMS",
         type: "Learning Management System",
         description: "A digital learning platform designed to support online learning activities, academic content delivery and learning management.",
+        image: null,
       },
     ],
   },
@@ -51,12 +55,14 @@ export const gjCategories: readonly GjCategory[] = [
         name: "Attendix",
         type: "Smart Attendance Management",
         description: "A workforce attendance management solution designed to support employee attendance tracking and organizational workforce monitoring.",
+        image: "/assets/portfolio/attendix.webp",
       },
       {
         slug: "peopleops-pro",
         name: "PeopleOps Pro",
         type: "HR & Workforce Management",
         description: "An enterprise platform designed to support human resource administration, employee management and workforce operations.",
+        image: null,
       },
     ],
   },
@@ -68,6 +74,7 @@ export const gjCategories: readonly GjCategory[] = [
         name: "BizPro",
         type: "Retail & Business Management",
         description: "A business management solution designed to support digital retail operations and day-to-day business management activities.",
+        image: null,
       },
     ],
   },
@@ -79,18 +86,21 @@ export const gjCategories: readonly GjCategory[] = [
         name: "AssetPro",
         type: "Asset Management System",
         description: "A centralized solution designed to support asset tracking, asset records and maintenance-related management.",
+        image: "/assets/portfolio/assetpro.webp",
       },
       {
         slug: "pms360",
         name: "PMS360",
         type: "Property Management System",
         description: "A property management solution designed to support property-related administration and operational management.",
+        image: null,
       },
       {
         slug: "bms360",
         name: "BMS360",
         type: "Building Management System",
         description: "A building management solution designed to support building operations and facility management activities.",
+        image: null,
       },
     ],
   },
@@ -102,6 +112,7 @@ export const gjCategories: readonly GjCategory[] = [
         name: "AutoCare 360",
         type: "Garage Management System",
         description: "A digital platform designed for automotive garages and service centres to manage service bookings, job cards, inventory, billing and customer service operations.",
+        image: "/assets/portfolio/autocare_360.webp",
       },
     ],
   },
@@ -113,6 +124,7 @@ export const gjCategories: readonly GjCategory[] = [
         name: "ParkEZY",
         type: "Smart Parking Management System",
         description: "A smart parking solution designed to support parking access, parking slot availability, automated allocation and digital payment management.",
+        image: "/assets/portfolio/parkezy.webp",
       },
     ],
   },
@@ -124,7 +136,12 @@ export const gjCategories: readonly GjCategory[] = [
         name: "GJ Concierge",
         type: "Hospitality & Service Management",
         description: "A digital hospitality solution designed to streamline guest services, service requests, QR-based interactions and operational coordination.",
+        image: "/assets/portfolio/gj_concierge.webp",
       },
     ],
   },
 ];
+
+export const gjProducts: readonly GjProduct[] = gjCategories.flatMap(
+  (category) => category.products,
+);

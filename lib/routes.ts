@@ -1,7 +1,9 @@
 export const routes = {
   home: "/",
-  gjGlobal: "/gj-global-portfolio",
+  works: "/#products",
+  collaborations: "/collaborations",
   about: "/about",
+  founder: "/about#founder",
   contact: "/contact",
 } as const;
 

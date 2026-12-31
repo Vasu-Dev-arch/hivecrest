@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0d",
+  themeColor: "#fdfcfa",
 };
 
 const navProducts = products.map((product) => ({
@@ -31,16 +31,20 @@ const navProducts = products.map((product) => ({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={archivo.variable}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-sm bg-obsidian-700 px-4 py-3 text-base focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-md bg-obsidian-900 px-4 py-3 text-base text-canvas focus:translate-y-0"
         >
           {ui.skipToContent}
         </a>
         <SiteHeader products={navProducts} />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
           {children}
         </main>
         <SiteFooter />

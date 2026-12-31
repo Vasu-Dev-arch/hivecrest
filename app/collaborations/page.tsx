@@ -1,19 +1,20 @@
+import { CollaborationCatalog } from "@/components/collaboration-catalog";
 import { ContactBand } from "@/components/contact-band";
 import { Section } from "@/components/section";
 import { gjGlobal } from "@/content/gj-global";
 
-// Stage 2 adds the seven category rows.
-export default function GjGlobalPortfolioPage() {
+export default function CollaborationsPage() {
   return (
     <>
       <Section
-        tone="graphite"
+        tone="neutral"
         eyebrow={gjGlobal.eyebrow}
         heading={gjGlobal.heading}
         headingLevel={1}
         intro={gjGlobal.intro.join(" ")}
       />
-      <ContactBand interest={gjGlobal.slug} tone="neutral" />
+      <CollaborationCatalog />
+      <ContactBand interest={gjGlobal.slug} />
     </>
   );
 }

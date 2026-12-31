@@ -10,7 +10,7 @@ import {
   type FocusEvent,
   type PointerEvent,
 } from "react";
-import type { NavProduct } from "@/components/site-header";
+import type { NavProduct } from "@/components/nav-links";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 
@@ -101,7 +101,7 @@ export function ProductsMenu({
   return (
     <div
       ref={rootRef}
-      className="relative h-full"
+      className="relative flex h-full items-center"
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       onBlur={onBlur}
@@ -112,11 +112,10 @@ export function ProductsMenu({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => show(openedByHover.current || !open)}
+        data-active={isCurrentSection}
         className={cx(
-          "relative flex h-full cursor-pointer items-center gap-1.5 px-4 text-base font-medium transition-colors hover:text-foreground",
+          "nav-underline flex cursor-pointer items-center gap-1.5 py-2 text-base font-medium transition-colors hover:text-foreground",
           open || isCurrentSection ? "text-foreground" : "text-muted",
-          isCurrentSection &&
-            "after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-gold",
         )}
       >
         {ui.nav.products}
@@ -129,7 +128,7 @@ export function ProductsMenu({
       <ul
         id={panelId}
         className={cx(
-          "absolute top-full right-0 w-md rounded-sm border border-line bg-obsidian-800 p-2",
+          "absolute top-full -left-6 w-md rounded-xl border border-line bg-white p-2 shadow-[0_24px_48px_-24px_rgb(20_17_14/0.35)]",
           // Visibility only animates on the way out, so the panel is usable at once.
           open
             ? "visible opacity-100 transition-opacity"
@@ -144,7 +143,7 @@ export function ProductsMenu({
                 href={product.href}
                 aria-current={isCurrent ? "page" : undefined}
                 onClick={() => show(false)}
-                className="relative flex min-h-14 flex-col justify-center rounded-sm px-4 py-2.5 transition-colors hover:bg-obsidian-700"
+                className="relative flex min-h-14 flex-col justify-center rounded-md px-4 py-2.5 transition-colors hover:bg-ivory"
               >
                 {isCurrent && (
                   <span

@@ -6,10 +6,9 @@ import { useEffect, useRef } from "react";
 import { EmailLink } from "@/components/email-link";
 import { GetInTouch } from "@/components/get-in-touch";
 import { Logo } from "@/components/logo";
-import type { NavProduct } from "@/components/site-header";
+import { navLinks, type NavProduct } from "@/components/nav-links";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
-import { routes } from "@/lib/routes";
 
 /**
  * Full-screen menu below `lg`. A native modal dialog keeps focus inside, makes the
@@ -48,11 +47,6 @@ export function MobileMenu({
     return () => desktop.removeEventListener("change", close);
   }, []);
 
-  const links = [
-    { href: routes.gjGlobal, label: ui.nav.gjGlobal },
-    { href: routes.about, label: ui.nav.about },
-  ];
-
   return (
     <>
       <button
@@ -68,7 +62,7 @@ export function MobileMenu({
       <dialog
         ref={dialogRef}
         aria-label={ui.menu}
-        className="menu-dialog m-0 h-dvh max-h-none w-full max-w-none flex-col bg-obsidian-900 text-foreground open:flex lg:hidden"
+        className="menu-dialog m-0 h-dvh max-h-none w-full max-w-none flex-col bg-canvas text-foreground open:flex lg:hidden"
       >
         <div className="wrap flex h-(--header-h) shrink-0 items-center justify-between">
           <Logo onClick={close} />
@@ -90,7 +84,7 @@ export function MobileMenu({
           <p id="mobile-products" className="py-2 text-sm text-muted">
             {ui.nav.products}
           </p>
-          <ul aria-labelledby="mobile-products">
+          <ul aria-labelledby="mobile-products" className="divide-y divide-line">
             {products.map((product) => (
               <li key={product.slug}>
                 <MenuLink
@@ -106,8 +100,8 @@ export function MobileMenu({
               </li>
             ))}
           </ul>
-          <ul className="mt-3 border-t border-line pt-3">
-            {links.map(({ href, label }) => (
+          <ul className="divide-y divide-line border-t border-line">
+            {navLinks.map(({ href, label }) => (
               <li key={href}>
                 <MenuLink
                   href={href}
@@ -149,8 +143,9 @@ function MenuLink({
       aria-current={isCurrent ? "page" : undefined}
       onClick={onClick}
       className={cx(
-        "-mx-3.5 flex min-h-13 flex-col justify-center rounded-sm border-l-2 px-3 py-2 transition-colors active:bg-obsidian-700",
-        isCurrent ? "border-gold" : "border-transparent",
+        "relative flex min-h-13 flex-col justify-center py-2.5 pr-10 transition-colors active:bg-ivory",
+        isCurrent &&
+          "after:absolute after:right-0 after:h-0.5 after:w-6 after:bg-gold",
       )}
     >
       {children}

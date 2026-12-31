@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference code for the port. Delete this line together with the folder.
+    "_ref/**",
   ]),
 ]);
 

@@ -1,12 +1,13 @@
 import { useId, type ReactNode } from "react";
+import { Choreography } from "@/components/choreography";
 import { cx } from "@/lib/cx";
 
 type SectionProps = {
   id?: string;
-  /** Neighbouring sections alternate between the two surfaces. */
-  surface?: 900 | 800;
-  /** `graphite` for anything GJ Global. Gold means Hivecrest-built. */
-  tone?: "gold" | "graphite";
+  /** Neighbouring sections alternate surfaces. */
+  surface?: "canvas" | "ivory";
+  /** `neutral` for anything GJ Global. A gold eyebrow means Hivecrest-built. */
+  tone?: "gold" | "neutral";
   /** Only where approved copy exists for it. */
   eyebrow?: string;
   heading: string;
@@ -16,10 +17,10 @@ type SectionProps = {
   children?: ReactNode;
 };
 
-/** The shared rhythm for every section: eyebrow, heading, intro, then content. */
+/** The shared rhythm for a light section: eyebrow, heading, intro, then content. */
 export function Section({
   id,
-  surface = 900,
+  surface = "canvas",
   tone = "gold",
   eyebrow,
   heading,
@@ -30,33 +31,44 @@ export function Section({
   const headingId = useId();
   const Heading = headingLevel === 1 ? "h1" : "h2";
 
+  const header = (
+    <>
+      {eyebrow && (
+        <p
+          className={cx(
+            "type-eyebrow mb-4",
+            tone === "neutral" ? "text-muted" : "text-accent",
+          )}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <Heading
+        id={headingId}
+        className={headingLevel === 1 ? "type-h1 max-w-5xl" : "type-h2 max-w-4xl"}
+      >
+        {heading}
+      </Heading>
+      {intro && <p className="mt-5 max-w-[68ch] text-muted">{intro}</p>}
+    </>
+  );
+
   return (
     <section
       id={id}
       aria-labelledby={headingId}
       className={cx(
         "scroll-mt-(--header-h) py-16 lg:py-28",
-        surface === 800 ? "bg-obsidian-800" : "bg-obsidian-900",
+        surface === "ivory" ? "bg-ivory" : "bg-canvas",
       )}
     >
       <div className="wrap">
-        {eyebrow && (
-          <p
-            className={cx(
-              "type-eyebrow mb-4",
-              tone === "graphite" ? "text-graphite-light" : "text-gold",
-            )}
-          >
-            {eyebrow}
-          </p>
+        {/* A page title is on screen at load, so it doesn't wait for a script. */}
+        {headingLevel === 1 ? (
+          <div className="motion-safe:animate-rise">{header}</div>
+        ) : (
+          <Choreography>{header}</Choreography>
         )}
-        <Heading
-          id={headingId}
-          className={headingLevel === 1 ? "type-h1 max-w-5xl" : "type-h2 max-w-4xl"}
-        >
-          {heading}
-        </Heading>
-        {intro && <p className="mt-5 max-w-[68ch] text-muted">{intro}</p>}
         {children && <div className="mt-10 lg:mt-12">{children}</div>}
       </div>
     </section>
